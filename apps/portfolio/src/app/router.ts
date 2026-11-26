@@ -17,9 +17,9 @@ export const ROUTES = {
     id: 'home',
     path: '/',
     meta: {
-      title: '陈成｜前端技术负责人 · 全栈与复杂系统工程',
+      title: '陈成｜AI Agent 应用研发 · 前端技术负责人',
       description:
-        '陈成，拥有 10+ 年前端与全栈经验，覆盖复杂前端架构、百度地图数据作业、PHP / Python 服务、业务 SDK、跨端应用与团队管理。',
+        '陈成，AI Agent 应用研发与前端技术负责人。案例包括美餐运营后台的自然语言操作 Agent、多智能体对话前端与编排服务，以及语音记录应用 Telliary。',
     },
   },
   MEICAN_PLATFORM: {
@@ -50,8 +50,24 @@ export const ROUTES = {
     id: 'layered-agent',
     path: '/work/layered-agent',
     meta: {
-      title: 'Layered Route × Verified Agent｜陈成作品集',
-      description: '从源码生成页面动作清单，让 Agent 按规则规划、执行并检查复杂 Web 应用操作。',
+      title: 'Layered Route × Agent：运营后台操作 Agent｜陈成作品集',
+      description: '美餐运营后台的自然语言操作 Agent：操作图谱约束模型输出、叠层页面执行器与 E2E 回归，以及基于合成数据的公开重建实验。',
+    },
+  },
+  INTELLIGENT_WORKSPACE: {
+    id: 'intelligent-workspace',
+    path: '/work/intelligent-workspace',
+    meta: {
+      title: '通用智能工作台｜陈成作品集',
+      description: '多智能体对话前端与本地编排服务：SSE 分层处理、子智能体事件合并、业务卡片与待确认节点续跑。',
+    },
+  },
+  TELLIARY: {
+    id: 'telliary',
+    path: '/work/telliary',
+    meta: {
+      title: 'Telliary 语音记录应用｜陈成作品集',
+      description: '独立开发的 iOS / macOS / watchOS 应用：LLM 结构化解析、基于个人记录的问答、本地降级与自建模型网关。',
     },
   },
   ELPIS: {
@@ -67,7 +83,7 @@ export const ROUTES = {
     path: '/experience',
     meta: {
       title: '职业经历｜陈成作品集',
-      description: '陈成从前后端完整交付到复杂前端架构与团队管理的职业经历。',
+      description: '陈成从前后端完整交付、复杂前端架构与团队管理，到 AI Agent 应用研发的职业经历。',
     },
   },
   ARCHIVE: {
@@ -138,7 +154,7 @@ export const ROUTES = {
     id: 'demo',
     path: '/demo',
     meta: {
-      title: '交互体验播放器｜陈成作品集',
+      title: '项目演示｜陈成作品集',
       description: '在受限的全窗口播放器中体验经过登记的公开交互案例。',
     },
   },
@@ -155,7 +171,7 @@ export const ROUTES = {
     path: '/resume',
     meta: {
       title: '个人简历｜陈成',
-      description: '陈成的前端技术负责人、全栈交付经历、核心能力与公开版简历。',
+      description: '陈成的 AI Agent 应用研发、前端技术负责人与全栈交付经历、核心能力与公开版简历。',
     },
   },
   NOT_FOUND: {

@@ -8,6 +8,8 @@ import {
   layeredAgentProject,
   meicanPlatformProject,
   portfolioProjectBySlug,
+  telliaryProject,
+  intelligentWorkspaceProject,
 } from '../data'
 import { ArchivePage } from '../pages/ArchivePage'
 import { CaseStudyPage } from '../pages/CaseStudyPage'
@@ -53,6 +55,10 @@ export function RoutePage({ route }: { route: ReturnType<typeof useCurrentRoute>
       return <CaseStudyPage project={localized(baijiahaoEditorProject)} pathname={route.pathname} />
     case ROUTES.LAYERED_AGENT.id:
       return <CaseStudyPage project={localized(layeredAgentProject)} pathname={route.pathname} />
+    case ROUTES.INTELLIGENT_WORKSPACE.id:
+      return <CaseStudyPage project={localized(intelligentWorkspaceProject)} pathname={route.pathname} />
+    case ROUTES.TELLIARY.id:
+      return <CaseStudyPage project={localized(telliaryProject)} pathname={route.pathname} />
     case ROUTES.ELPIS.id:
       return <CaseStudyPage project={localized(elpisProject)} pathname={route.pathname} />
     case ROUTES.EXPERIENCE.id:

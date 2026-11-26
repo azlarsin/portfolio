@@ -345,7 +345,7 @@
 /* Experience */
 .growth-track {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   margin: 64px 0 90px;
   padding: 0;
   border-block: 1px solid var(--line);
@@ -897,6 +897,19 @@
   .case-body-layout {
     grid-template-columns: minmax(0, 1fr) 190px;
     gap: 44px;
+  }
+
+  .growth-track {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .growth-track li:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .growth-track li:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
   }
 
   .archive-list {

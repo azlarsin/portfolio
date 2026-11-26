@@ -2,7 +2,7 @@ import type { PortfolioProject } from '../types'
 
 export const meicanPlatformProject = {
   slug: 'meican-platform',
-  order: 1,
+  order: 4,
   tier: 'featured',
   provenance: 'production',
   title: '企业后台架构改造：公共宿主、独立应用与业务 SDK',

@@ -14,11 +14,21 @@ import { LanguageToggle } from '../common/LanguageToggle'
 import { ThemeToggle } from '../common/ThemeToggle'
 import { useLanguage } from '../../i18n/LanguageContext'
 
-const selectedWork = [
-  { to: '/work/meican-platform', index: '01', labelIndex: 0 },
-  { to: '/work/baidu-map-workbench', index: '02', labelIndex: 1 },
-  { to: '/work/baijiahao-editor', index: '03', labelIndex: 2 },
-  { to: '/work/layered-agent', index: '04', labelIndex: 3 },
+const agentWork = [
+  { to: '/work/layered-agent', index: '01', labelIndex: 0 },
+  { to: '/work/intelligent-workspace', index: '02', labelIndex: 1 },
+  { to: '/work/telliary', index: '03', labelIndex: 2 },
+] as const
+
+const foundationWork = [
+  { to: '/work/meican-platform', index: '04', labelIndex: 3 },
+  { to: '/work/baidu-map-workbench', index: '05', labelIndex: 4 },
+  { to: '/work/baijiahao-editor', index: '06', labelIndex: 5 },
+] as const
+
+const selectedWorkClusters = [
+  { id: 'agent', items: agentWork },
+  { id: 'foundation', items: foundationWork },
 ] as const
 
 function isCurrent(pathname: string, to: string) {
@@ -72,21 +82,29 @@ export function PortfolioNavigationContent({
           {copy.navigation.overview}
         </AppLink>
 
-        <div className="nav-cluster">
-          <span>{copy.navigation.selectedWork}</span>
-          {selectedWork.map((item) => (
-            <AppLink
-              key={item.to}
-              to={item.to}
-              onClick={onNavigate}
-              aria-current={
-                isCurrent(currentPath, item.to) ? 'page' : undefined
-              }
-              className="nav-case"
-            >
-              <small>{item.index}</small>
-              <span>{copy.navigation.selectedCases[item.labelIndex]}</span>
-            </AppLink>
+        <div className="nav-cluster" aria-label={copy.navigation.selectedWork}>
+          {selectedWorkClusters.map((cluster) => (
+            <div key={cluster.id} className="nav-cluster-group">
+              <span>
+                {cluster.id === 'agent'
+                  ? copy.navigation.agentWork
+                  : copy.navigation.foundationWork}
+              </span>
+              {cluster.items.map((item) => (
+                <AppLink
+                  key={item.to}
+                  to={item.to}
+                  onClick={onNavigate}
+                  aria-current={
+                    isCurrent(currentPath, item.to) ? 'page' : undefined
+                  }
+                  className="nav-case"
+                >
+                  <small>{item.index}</small>
+                  <span>{copy.navigation.selectedCases[item.labelIndex]}</span>
+                </AppLink>
+              ))}
+            </div>
           ))}
         </div>
 

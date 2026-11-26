@@ -1,5 +1,20 @@
 import { test, expect } from '@playwright/test'
 
+test('the résumé preview and contact download use their respective PDFs', async ({ page }) => {
+  await page.goto('/resume#pdf-preview')
+  const previewLink = page.getByRole('link', { name: '新窗口预览' })
+  await expect(previewLink).toHaveAttribute('href', /resume-preview[^/]*\.pdf$/)
+  const previewUrl = await previewLink.getAttribute('href')
+  const embedded = page.locator('#pdf-preview-content object')
+  await expect(embedded).toHaveAttribute('data', `${previewUrl}#zoom=page-width`)
+  await expect(embedded.locator('a')).toHaveAttribute('href', previewUrl!)
+
+  const download = page.getByRole('link', { name: '下载含联系方式的简历' })
+  await expect(download).toHaveAttribute('href', /resume-public[^/]*\.pdf$/)
+  const [file] = await Promise.all([page.waitForEvent('download'), download.click()])
+  expect(await file.failure()).toBeNull()
+})
+
 test('mobile navigation contains focus, restores it on dismissal, and closes on resize', async ({
   page,
 }) => {

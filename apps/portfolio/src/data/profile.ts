@@ -7,6 +7,7 @@ export interface ProfileHighlightGroup {
 
 export interface ProfileExperience {
   company: string
+  demoLink?: { path: string; label: string }
   role: string
   start: string
   end: string

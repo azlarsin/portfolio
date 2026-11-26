@@ -1,12 +1,13 @@
 import type { ResolvedRoute, RouteId, RouteMeta } from '../app/router'
+import { getDemoExperience } from '../data/demoExperiences'
 import type { Language } from './LanguageContext'
 
 const englishRouteMeta: Record<RouteId, RouteMeta> = {
   baby: { title: 'Little Universe | Family Album', description: 'A universe of little moments.' },
   home: {
-    title: 'Chen Cheng | Frontend Tech Lead · Full-Stack & Complex Systems',
+    title: 'Chen Cheng | AI Agent Engineer · Frontend Tech Lead',
     description:
-      'Chen Cheng is a frontend and full-stack engineer with 10+ years of experience across complex frontend systems, Baidu Maps data operations, backend services, business SDKs, cross-platform applications, and team leadership.',
+      'Chen Cheng, AI agent engineer and frontend tech lead. Cases include a natural-language operations agent for Meican’s console, a multi-agent conversation frontend and orchestration service, and the voice capture app Telliary.',
   },
   'meican-platform': {
     title: 'Enterprise Console Architecture | Chen Cheng Portfolio',
@@ -24,9 +25,19 @@ const englishRouteMeta: Record<RouteId, RouteMeta> = {
       'Evolving a deeply customized UEditor codebase into an internal reusable editor package.',
   },
   'layered-agent': {
-    title: 'Layered Route × Verified Agent | Chen Cheng Portfolio',
+    title: 'Layered Route × Agent: Console Operations Agent | Chen Cheng Portfolio',
     description:
-      'A public research prototype that generates a behavior manifest from source for constrained, verifiable Agent operations.',
+      'A natural-language operations agent for Meican’s operations console—an action graph that constrains model output, a layered-page executor, and E2E regression—plus a public reconstruction on synthetic data.',
+  },
+  'intelligent-workspace': {
+    title: 'General-Purpose Intelligent Workspace | Chen Cheng Portfolio',
+    description:
+      'A multi-agent conversation frontend and local orchestration service: layered SSE handling, sub-agent event merging, business cards, and resumable confirmation steps.',
+  },
+  telliary: {
+    title: 'Telliary Voice Capture App | Chen Cheng Portfolio',
+    description:
+      'An independently built iOS, macOS, and watchOS app: LLM structured parsing, answers grounded in personal records, local fallbacks, and a self-hosted model gateway.',
   },
   elpis: {
     title: 'Elpis Personal Product | Personal Projects',
@@ -36,7 +47,7 @@ const englishRouteMeta: Record<RouteId, RouteMeta> = {
   experience: {
     title: 'Experience | Chen Cheng Portfolio',
     description:
-      'Chen Cheng’s career progression from end-to-end full-stack delivery to complex frontend architecture and team leadership.',
+      'Chen Cheng’s career progression from end-to-end full-stack delivery and complex frontend leadership to AI agent application engineering.',
   },
   archive: {
     title: 'Personal Projects | Chen Cheng Portfolio',
@@ -79,7 +90,7 @@ const englishRouteMeta: Record<RouteId, RouteMeta> = {
       'A clean-room public reconstruction of sampled SVG-boundary geometry, bounded radial search, and neighboring-angle refinement.',
   },
   demo: {
-    title: 'Interactive Experience Player | Chen Cheng Portfolio',
+    title: 'Project Demo | Chen Cheng Portfolio',
     description: 'A full-window player for registered public interactive experiences.',
   },
   'poke-render': {
@@ -90,7 +101,7 @@ const englishRouteMeta: Record<RouteId, RouteMeta> = {
   resume: {
     title: 'Résumé | Chen Cheng',
     description:
-      'Chen Cheng’s frontend leadership, full-stack delivery experience, core strengths, and public résumé.',
+      'Chen Cheng’s AI agent engineering, frontend leadership, full-stack delivery experience, core strengths, and public résumé.',
   },
   'not-found': {
     title: 'Page Not Found | Chen Cheng Portfolio',
@@ -102,5 +113,14 @@ export function getLocalizedRouteMeta(
   route: ResolvedRoute,
   language: Language,
 ): RouteMeta {
-  return language === 'en' ? englishRouteMeta[route.id] : route.meta
+  const meta = language === 'en' ? englishRouteMeta[route.id] : route.meta
+  if (route.id !== 'demo') return meta
+
+  const experience = getDemoExperience(new URLSearchParams(route.search).get('experience'))
+  if (!experience) return meta
+
+  const title = language === 'zh'
+    ? `${experience.name.zh}｜陈成作品集`
+    : `${experience.name.en} | Chen Cheng Portfolio`
+  return { ...meta, title }
 }

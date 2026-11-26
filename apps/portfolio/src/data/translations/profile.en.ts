@@ -2,21 +2,50 @@ import type { ProfileTranslation } from '../profile'
 
 export const profileEn: ProfileTranslation = {
   name: 'Chen Cheng',
-  headline: 'Frontend Tech Lead | Complex Systems & Full-Stack Delivery',
-  headlineEn: 'Frontend Tech Lead / Full Stack Engineer',
+  headline: 'AI Agent Engineer | Frontend Tech Lead · Full-Stack Delivery',
+  headlineEn: 'AI Agent Engineer / Frontend Tech Lead',
   summary: [
-    'Frontend and full-stack engineer with 10+ years of experience and a long-term track record of leading frontend teams of 4–8 people. Earlier roles covered end-to-end ownership across clients, services, databases, and deployment; recent work has focused on architecture and core development for large operations consoles, business SDKs, cross-platform applications, and internal platforms.',
-    'React is my primary stack, complemented by hands-on Node.js, Python, PHP, Go, database, container, and deployment experience. I can own API design, data processing, service deployment, and frontend–backend integration.',
+    'Frontend and full-stack engineer with 10+ years of experience and a long-term track record of leading frontend teams of 4–8 people. I built an internal AI chat tool at Meican in 2024 and began developing agent applications in early 2025. My work spans natural-language console operations, a multi-agent workspace, and a personal voice capture app.',
+    'Earlier roles covered end-to-end ownership across clients, services, databases, and deployment; later work focused on architecture and core development for large operations consoles, business SDKs, cross-platform applications, and internal platforms. React is my primary stack, complemented by hands-on Vue, Node.js, Python, PHP, Go, Swift, database, container, and deployment experience.',
   ],
   availability:
     'Currently considering AI Agent engineering, Full Stack Engineer, and frontend opportunities.',
   strengths: [
+    'Build agents for knowledge retrieval, business operations, and multi-agent workflows using retrieval-augmented generation (RAG), tool calling, structured output, and human confirmation.',
     'Taking over, analyzing, incrementally migrating, and modernizing large B2B systems.',
-    'Able to expand into adjacent technologies as product needs change: React work in a part-time travel project in 2015, a frontend-tool startup in 2017, then React Native, PHP / Python services, and spatial statistics during the Baidu period and concurrent team projects.',
+    'Able to expand into adjacent technologies as product needs change: React work in a part-time travel project in 2015, a frontend-tool startup in 2017, then React Native, PHP / Python services, and spatial statistics during the Baidu period and concurrent team projects. Recent projects use AG-UI, A2UI, and SwiftUI.',
+    'Hard problems: element targeting in stacked layers, SSE chunking and dropped streams, interrupt resumption, browser compatibility, and production stability.',
     'Design and development of React systems, micro-frontends, reusable components, and business SDKs.',
     'Long-term leadership of frontend teams of 4–8, including requirements breakdown, technical design, code review, and cross-team collaboration.',
   ],
   experience: [
+    {
+      company: 'Fintech company (name withheld)',
+      role: 'Senior R&D Engineer',
+      start: '2026.09',
+      end: 'Present',
+      period: '2026.09—Present',
+      overview:
+        'Built the workspace frontend and local orchestration service, defined the team’s A2UI card specification, and designed an MCP service for integration testing.',
+      highlights: [
+        {
+          title: 'General-purpose intelligent workspace',
+          bullets: [
+            'Five-layer SSE pipeline: transport, framing, protocol adaptation, event reduction, and rendering. An AG-UI adapter turns run events, text chunks, and business results into sequenced internal events, and sub-agent output is written to one message by ownership.',
+            'Business cards registered by type and version; confirmation steps bound to the original workflow and resumed after submission; voice input (AudioWorklet) and object-storage attachments.',
+            'Exposed catalog discovery, card composition, and message replay as MCP tools. Frontend and agent developers can work on separate feature versions and inspect data bindings, rendering, and action payloads in the matching browser preview.',
+            'Local orchestration service (Node.js): structured supervisor routing, up to three parallel sub-tasks sharing one cancellation signal, and output validated against a JSON Schema and an allow-list.',
+          ],
+        },
+        {
+          title: 'Business systems and collaboration',
+          bullets: [
+            'Module development, API integration, and legacy upgrades for financial business systems.',
+            'Agent requirement reviews and hiring interviews.',
+          ],
+        },
+      ],
+    },
     {
       company: 'Meican',
       role: 'Frontend Lead',
@@ -26,6 +55,15 @@ export const profileEn: ProfileTranslation = {
       overview:
         'Led the frontend team at Meican and owned architecture and core development for large operations consoles, cross-platform payments, business SDKs, and internal platforms.',
       highlights: [
+        {
+          title: 'AI chat and agent applications',
+          bullets: [
+            'Built an internal AI chat tool on open-source NextChat in 2024 and adapted its conversation features for Meican staff.',
+            'Began building agent applications in early 2025. In the operations console prototype, the model generates JSON actions from the action graph and current page state. The frontend provides navigation, tab switching, and layered-page controls.',
+            'Designed graph-driven E2E tests that generate natural-language requests and expected actions from page paths, then run them in the browser. Gaps found during regression inform graph updates and the next set of cases.',
+            'Used reverse lookup in the action graph to generate replayable links to layered pages without their own routes.',
+          ],
+        },
         {
           title: 'Large consoles and architecture modernization',
           bullets: [
@@ -48,7 +86,6 @@ export const profileEn: ProfileTranslation = {
           bullets: [
             'Led frontend teams of 4–8 over the long term: decomposed requirements, assigned work, set technical direction, reviewed code, and helped other teams solve technical problems.',
             'Introduced branch conventions, quality checks, automated builds, and release workflows to reduce rework in multi-person delivery.',
-            'Built internal prototypes that used LLMs for workflow analysis, test-path generation, and knowledge organization.',
           ],
         },
       ],
@@ -82,6 +119,7 @@ export const profileEn: ProfileTranslation = {
     },
     {
       company: 'Beijing Dujia Technology Co., Ltd.',
+      demoLink: { path: '/demo?experience=poke-prototype-editor', label: 'Open the Poke prototype editor demo' },
       role: 'Lead Desktop App / Full-Stack Engineer',
       start: '2017.03',
       end: '2017.11',
@@ -147,6 +185,10 @@ export const profileEn: ProfileTranslation = {
   ],
   skills: [
     {
+      label: 'AI / Agents',
+      items: ['RAG', 'MCP', 'AG-UI', 'A2UI', 'LLM structured output', 'Prompt caching', 'Multi-agent orchestration', 'SSE', 'Claude Code / Codex'],
+    },
+    {
       label: 'Frontend',
       items: ['React', 'Redux', 'Vue', 'JavaScript', 'TypeScript', 'Webpack', 'Rollup', 'Next.js'],
     },
@@ -156,7 +198,7 @@ export const profileEn: ProfileTranslation = {
     },
     {
       label: 'Cross-platform and engineering',
-      items: ['Electron', 'React Native', 'Docker', 'Linux', 'Nginx', 'Elasticsearch (project experience)', 'Kafka (project experience)'],
+      items: ['Electron', 'React Native', 'SwiftUI', 'Docker', 'Linux', 'Nginx', 'Elasticsearch (project experience)', 'Kafka (project experience)'],
     },
   ],
   selfEvaluation: [

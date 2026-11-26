@@ -1,5 +1,5 @@
 import { layeredAgentProject } from '../../data'
-import { ArrowDown, ArrowRight, ArrowUpRight, FileText } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, FileText } from 'lucide-react'
 import { demoPlayerPath } from '../../data/demoExperiences'
 import { getLocalizedProfile, getLocalizedProject } from '../../data/localized'
 import { useLanguage } from '../../i18n/LanguageContext'
@@ -48,19 +48,6 @@ export function HomeHero() {
           {copy.navigation.availability}
         </p>
       </div>
-      <aside className="home-profile" aria-label={copy.home.profileLabel}>
-        <dl>
-          {copy.home.facts.slice(0, 2).map(([value, label]) => (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
-        <AppLink className="text-link" to="/experience">
-          {copy.navigation.experience} <ArrowRight size={16} aria-hidden="true" />
-        </AppLink>
-      </aside>
       {PUBLIC_COMPANION_ENABLED && <CompanionHomeSlot />}
     </section>
   )

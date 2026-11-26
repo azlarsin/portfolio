@@ -7,11 +7,13 @@ import assert from 'node:assert/strict'
 const appRoot = resolve(fileURLToPath(new URL('..', import.meta.url)))
 const distRoot = join(appRoot, 'dist')
 const indexedRoutes = new Map([
-  ['/', '陈成｜前端技术负责人 · 全栈与复杂系统工程'],
+  ['/', '陈成｜AI Agent 应用研发 · 前端技术负责人'],
   ['/work/meican-platform', '企业后台架构改造｜陈成作品集'],
   ['/work/baidu-map-workbench', '百度地图数据作业｜陈成作品集'],
   ['/work/baijiahao-editor', '百家号编辑器演进｜陈成作品集'],
-  ['/work/layered-agent', 'Layered Route × Verified Agent｜陈成作品集'],
+  ['/work/layered-agent', 'Layered Route × Agent：运营后台操作 Agent｜陈成作品集'],
+  ['/work/intelligent-workspace', '通用智能工作台｜陈成作品集'],
+  ['/work/telliary', 'Telliary 语音记录应用｜陈成作品集'],
   ['/archive/elpis', 'Elpis 独立产品｜个人项目集'],
   ['/experience', '职业经历｜陈成作品集'],
   ['/archive', '个人项目集｜陈成作品集'],
@@ -29,6 +31,8 @@ const caseStudyRoutes = new Set([
   '/work/baidu-map-workbench',
   '/work/baijiahao-editor',
   '/work/layered-agent',
+  '/work/intelligent-workspace',
+  '/work/telliary',
   '/archive/elpis',
   '/archive/coco-wallet',
   '/archive/poke-prototype-editor',

@@ -11,6 +11,8 @@ const caseStudyRouteIds = new Set<RouteId>([
   'baidu-map-workbench',
   'baijiahao-editor',
   'layered-agent',
+  'intelligent-workspace',
+  'telliary',
   'elpis',
   'archive-coco-wallet',
   'archive-poke-prototype-editor',
@@ -70,8 +72,8 @@ function createJsonLd(
     url: PORTFOLIO_ORIGIN,
     jobTitle:
       language === 'zh'
-        ? '前端技术负责人 / 全栈工程师'
-        : 'Frontend Tech Lead / Full-Stack Engineer',
+        ? 'AI Agent 应用研发 / 前端技术负责人'
+        : 'AI Agent Engineer / Frontend Tech Lead',
     sameAs: ['https://github.com/azlarsin'],
   }
   const schemaType = pageSchemaType(route)
@@ -111,8 +113,8 @@ export function getPortfolioSeo(
     imageAlt: isCaseStudy || route.id === 'baby'
       ? null
       : language === 'zh'
-        ? '陈成｜前端技术负责人 · 全栈与复杂系统工程'
-        : 'Chen Cheng | Frontend Tech Lead · Full-Stack & Complex Systems',
+        ? '陈成｜AI Agent 应用研发 · 前端技术负责人'
+        : 'Chen Cheng | AI Agent Engineer · Frontend Tech Lead',
     siteName: language === 'zh' ? '陈成作品集' : 'Chen Cheng Portfolio',
     locale: language === 'zh' ? 'zh_CN' : 'en_US',
     openGraphType: isCaseStudy ? 'article' : 'website',

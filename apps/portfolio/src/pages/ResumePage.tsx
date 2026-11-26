@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { AppLink } from '../components/common/AppLink'
 import type { ResolvedRoute } from '../app/router'
 import { flattenExperienceHighlights } from '../data/profile'
 import { resumeDocument } from '../data/resume'
@@ -29,7 +30,7 @@ export function ResumePage({ route }: { route: ResolvedRoute }) {
         <div className="resume-actions">
           <a
             className="button button-primary"
-            href={resumeDocument.source}
+            href={resumeDocument.download}
             download={
               language === 'en'
                 ? 'Chen-Cheng-Frontend-Tech-Lead-Resume-CN.pdf'
@@ -38,7 +39,7 @@ export function ResumePage({ route }: { route: ResolvedRoute }) {
           >
             {copy.resume.downloadPdf}
           </a>
-          <a className="button button-secondary" href={resumeDocument.source} target="_blank" rel="noreferrer">
+          <a className="button button-secondary" href={resumeDocument.preview} target="_blank" rel="noreferrer">
             {copy.resume.previewWindow}
           </a>
         </div>
@@ -68,13 +69,13 @@ export function ResumePage({ route }: { route: ResolvedRoute }) {
           <div id="pdf-preview-content" hidden={!isPreviewOpen}>
             {isPreviewOpen ? (
               <object
-                data={`${resumeDocument.source}#zoom=page-width`}
+                data={`${resumeDocument.preview}#zoom=page-width`}
                 type="application/pdf"
                 aria-label={copy.resume.pdfAria}
               >
                 <p>
                   {copy.resume.pdfFallbackBefore}
-                  <a href={resumeDocument.source} target="_blank" rel="noreferrer">{copy.resume.pdfFallbackLink}</a>。
+                  <a href={resumeDocument.preview} target="_blank" rel="noreferrer">{copy.resume.pdfFallbackLink}</a>。
                 </p>
               </object>
             ) : null}
@@ -109,6 +110,11 @@ export function ResumePage({ route }: { route: ResolvedRoute }) {
                 <p>{experience.role}</p>
               </div>
               <time>{experience.period}</time>
+              {experience.demoLink && (
+                <AppLink className="timeline-case-link" to={experience.demoLink.path}>
+                  {experience.demoLink.label} <span aria-hidden="true">→</span>
+                </AppLink>
+              )}
             </header>
             {experience.overview ? <p>{experience.overview}</p> : null}
             <ul>

@@ -240,7 +240,18 @@
   border-block: 1px solid var(--line);
 }
 
-.nav-cluster > span {
+.nav-cluster-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav-cluster-group + .nav-cluster-group {
+  margin-top: 10px;
+}
+
+.nav-cluster > span,
+.nav-cluster-group > span {
   padding: 0 11px 7px;
   color: var(--text-tertiary);
   font-size: 0.66rem;

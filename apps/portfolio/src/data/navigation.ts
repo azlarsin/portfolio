@@ -3,6 +3,8 @@ import { baijiahaoEditorProject } from './featured/baijiahaoEditor'
 import { baiduMapWorkbenchProject } from './featured/baiduMapWorkbench'
 import { layeredAgentProject } from './featured/layeredAgent'
 import { meicanPlatformProject } from './featured/meicanPlatform'
+import { telliaryProject } from './featured/telliary'
+import { intelligentWorkspaceProject } from './featured/intelligentWorkspace'
 import type { PortfolioProject, ProjectNavigationGroup } from './types'
 
 function toNavigationItem(project: PortfolioProject) {
@@ -22,10 +24,12 @@ export const projectNavigation: ProjectNavigationGroup[] = [
     id: 'featured',
     label: '精选案例',
     items: [
+      layeredAgentProject,
+      intelligentWorkspaceProject,
+      telliaryProject,
       meicanPlatformProject,
       baiduMapWorkbenchProject,
       baijiahaoEditorProject,
-      layeredAgentProject,
     ].map(toNavigationItem),
   },
   {

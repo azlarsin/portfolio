@@ -4,18 +4,27 @@ import { baiduMapWorkbenchProject } from './featured/baiduMapWorkbench'
 import { elpisProject } from './featured/elpis'
 import { layeredAgentProject } from './featured/layeredAgent'
 import { meicanPlatformProject } from './featured/meicanPlatform'
+import { telliaryProject } from './featured/telliary'
+import { intelligentWorkspaceProject } from './featured/intelligentWorkspace'
 import type { PortfolioProject } from './types'
 
-export const featuredProjects: readonly [
-  PortfolioProject,
-  PortfolioProject,
-  PortfolioProject,
-  PortfolioProject,
-] = [
+/** AI Agent work leads the homepage; the lead case renders full width. */
+export const agentProjects: readonly [PortfolioProject, PortfolioProject, PortfolioProject] = [
+  layeredAgentProject,
+  intelligentWorkspaceProject,
+  telliaryProject,
+]
+
+/** Earlier production cases kept as the engineering foundation. */
+export const foundationProjects: readonly [PortfolioProject, PortfolioProject, PortfolioProject] = [
   meicanPlatformProject,
   baiduMapWorkbenchProject,
   baijiahaoEditorProject,
-  layeredAgentProject,
+]
+
+export const featuredProjects: readonly PortfolioProject[] = [
+  ...agentProjects,
+  ...foundationProjects,
 ]
 
 export const portfolioProjects: PortfolioProject[] = [
@@ -39,6 +48,8 @@ export {
   layeredAgentProject,
 } from './featured/layeredAgent'
 export { meicanPlatformProject } from './featured/meicanPlatform'
+export { telliaryProject } from './featured/telliary'
+export { intelligentWorkspaceProject } from './featured/intelligentWorkspace'
 export { projectNavigation, projectNavigationBySlug } from './navigation'
 export type {
   CaseChapter,

@@ -6,6 +6,8 @@ import {
   FileText,
   GitBranch,
   Layers,
+  MessagesSquare,
+  Mic,
   Route,
 } from 'lucide-react'
 import type { PortfolioProject } from '../../data'
@@ -34,13 +36,30 @@ const studies = {
     detail: 'UEditor / Content / Package',
   },
   'layered-agent': {
-    name: 'LAYERED ROUTE × AGENT',
+    name: 'MEICAN · LAYERED ROUTE × AGENT',
     icon: Route,
-    center: ['行为清单', 'Behavior manifest'],
+    center: ['操作图谱', 'Action graph'],
     nodes: ['Plan', 'Execute', 'Verify'],
-    detail: 'Route AST / Typed actions / State',
+    detail: 'ActionGraph / Constrained LLM / E2E',
+  },
+  'intelligent-workspace': {
+    name: 'INTELLIGENT WORKSPACE',
+    icon: MessagesSquare,
+    center: ['主控智能体', 'Supervisor agent'],
+    nodes: ['Route', 'Stream', 'Confirm'],
+    detail: 'AG-UI / A2UI / Human-in-the-loop',
+  },
+  telliary: {
+    name: 'TELLIARY',
+    icon: Mic,
+    center: ['语音记录', 'Voice capture'],
+    nodes: ['Speak', 'Parse', 'Ask'],
+    detail: 'Speech / LLM parsing / Embedding recall',
   },
 } as const
+
+const flowSlugs = new Set(['layered-agent', 'intelligent-workspace', 'telliary', 'baidu-map-workbench'])
+const agentSlugs = new Set(['layered-agent', 'intelligent-workspace', 'telliary'])
 
 export function CaseCover({
   project,
@@ -53,10 +72,9 @@ export function CaseCover({
   const study = studies[project.slug as keyof typeof studies]
   if (!study) return null
   const Icon = study.icon
-  const isFlow =
-    project.slug === 'layered-agent' || project.slug === 'baidu-map-workbench'
+  const isFlow = flowSlugs.has(project.slug)
   const NodeIcon =
-    project.slug === 'layered-agent'
+    agentSlugs.has(project.slug)
       ? CheckCheck
       : project.slug === 'baidu-map-workbench'
         ? Database

@@ -34,7 +34,7 @@ except ModuleNotFoundError as exc:
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE_PATH = ROOT / "apps" / "portfolio" / "src" / "data" / "profile.json"
 ADDITIONS_PATH = ROOT / "scripts" / "resume-additions.json"
-OUTPUT = ROOT / "output" / "pdf" / "resume-public.pdf"
+OUTPUT_DIR = ROOT / "output" / "pdf"
 
 REGULAR_FONT_CANDIDATES = (
     Path("/Library/Fonts/Microsoft/Microsoft Yahei.ttf"),
@@ -94,15 +94,24 @@ def load_profile() -> dict[str, Any]:
     # Resume-specific wording and recent roles do not affect portfolio pages.
     if "strengths" in additions:
         profile["strengths"] = additions["strengths"]
-    for company, highlights in additions.get("prependHighlights", {}).items():
-        experience = next(
-            (item for item in profile["experience"] if item["company"] == company),
-            None,
-        )
-        if experience is None:
-            raise ValueError(f"Resume highlights refer to an unknown company: {company}")
-        experience["highlights"] = highlights + experience["highlights"]
-    profile["experience"] = additions["experience"] + profile["experience"]
+    for key, prepend in (("prependHighlights", True), ("appendHighlights", False)):
+        for company, highlights in additions.get(key, {}).items():
+            experience = next(
+                (item for item in profile["experience"] if item["company"] == company),
+                None,
+            )
+            if experience is None:
+                raise ValueError(f"Resume highlights refer to an unknown company: {company}")
+            experience["highlights"] = (
+                highlights + experience["highlights"]
+                if prepend
+                else experience["highlights"] + highlights
+            )
+    # A resume-specific entry replaces the portfolio entry that starts on the same date.
+    replaced_starts = {item["start"] for item in additions["experience"]}
+    profile["experience"] = additions["experience"] + [
+        item for item in profile["experience"] if item["start"] not in replaced_starts
+    ]
 
     missing_contact_fields = [
         field for field in ("github", "email", "phone") if not profile["contact"].get(field)
@@ -150,6 +159,20 @@ def _font_candidates(
     return unique
 
 
+def _simplified_subfont_index(path: Path) -> int:
+    # Font collections such as STHeiti list the Traditional face first.
+    if path.suffix.lower() != ".ttc":
+        return 0
+    for index in range(8):
+        try:
+            face_name = TTFont(f"ResumeProbe{index}", str(path), subfontIndex=index).face.name
+        except Exception:
+            break
+        if b"SC" in face_name or b"GB" in face_name:
+            return index
+    return 0
+
+
 def _register_font(
     font_name: str,
     environment_name: str,
@@ -163,7 +186,9 @@ def _register_font(
             continue
 
         try:
-            pdfmetrics.registerFont(TTFont(font_name, str(path)))
+            pdfmetrics.registerFont(
+                TTFont(font_name, str(path), subfontIndex=_simplified_subfont_index(path))
+            )
         except Exception as exc:  # ReportLab exposes several font parser exceptions.
             attempts.append(f"- {source}: {path} ({type(exc).__name__}: {exc})")
             continue
@@ -206,10 +231,10 @@ def build_styles() -> dict[str, ParagraphStyle]:
         parent=sample["BodyText"],
         fontName="ResumeSans",
         fontSize=8.7,
-        leading=12.2,
+        leading=12,
         textColor=colors.HexColor("#242424"),
         wordWrap="CJK",
-        spaceBefore=1.5,
+        spaceBefore=1,
         spaceAfter=2,
     )
     return {
@@ -237,7 +262,7 @@ def build_styles() -> dict[str, ParagraphStyle]:
             parent=base,
             leftIndent=11,
             firstLineIndent=-9,
-            spaceAfter=1.5,
+            spaceAfter=1,
         ),
         "section": ParagraphStyle(
             "Section",
@@ -280,6 +305,7 @@ def build_styles() -> dict[str, ParagraphStyle]:
             fontName="ResumeSans-Bold",
             fontSize=9.4,
             leading=12.5,
+            keepWithNext=True,
             spaceBefore=3,
             spaceAfter=1,
         ),
@@ -353,20 +379,17 @@ def make_footer(note: str, website: str):
     return footer
 
 
-def build_resume() -> None:
-    profile = load_profile()
-    regular_font, bold_font = register_fonts()
+def build_resume(profile: dict[str, Any], output: Path, *, include_contact: bool) -> None:
     styles = build_styles()
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
 
     document = profile["document"]
     doc = SimpleDocTemplate(
-        str(OUTPUT),
+        str(output),
         pagesize=A4,
         leftMargin=17 * mm,
         rightMargin=17 * mm,
         topMargin=13 * mm,
-        bottomMargin=27 * mm,
+        bottomMargin=18 * mm,
         title=document["title"],
         author=document["author"],
         subject=document["subject"],
@@ -423,8 +446,15 @@ def build_resume() -> None:
                 width,
             )
         )
-        if experience["overview"]:
-            story.append(Paragraph(plain_text(experience["overview"]), styles["body"]))
+        overview = plain_text(experience["overview"])
+        if demo := experience.get("demoLink"):
+            demo_url = profile["contact"]["website"].rstrip("/") + demo["path"]
+            overview += (
+                f'<br/><link href="{escape(demo_url, quote=True)}">'
+                f'<u>{plain_text(demo["label"])}</u></link>'
+            )
+        if overview:
+            story.append(Paragraph(overview, styles["body"]))
 
         for highlight in experience["highlights"]:
             if highlight["title"]:
@@ -440,28 +470,36 @@ def build_resume() -> None:
     story.extend(bullet(text, styles) for text in profile["selfEvaluation"])
 
     contact = profile["contact"]
-    phone_uri = "tel:" + "".join(contact["phone"].split())
-    story.extend(
-        [
-            Spacer(1, 8),
-            section("与我联系", styles, width),
-            Spacer(1, 4),
-            Paragraph(
-                f'手机：<link href="{escape(phone_uri, quote=True)}">'
-                f"<u>{plain_text(contact['phone'])}</u></link>"
-                f" &nbsp;&nbsp;|&nbsp;&nbsp; 邮箱：{plain_text(contact['email'])}"
-                f" &nbsp;&nbsp;|&nbsp;&nbsp; GitHub：{plain_text(contact['github'])}",
-                styles["body"],
-            ),
-        ]
-    )
+    if include_contact:
+        phone_uri = "tel:" + "".join(contact["phone"].split())
+        contact_text = (
+            f'手机：<link href="{escape(phone_uri, quote=True)}">'
+            f"<u>{plain_text(contact['phone'])}</u></link>"
+            f" &nbsp;&nbsp;|&nbsp;&nbsp; 邮箱：{plain_text(contact['email'])}"
+            f" &nbsp;&nbsp;|&nbsp;&nbsp; GitHub：{plain_text(contact['github'])}"
+        )
+    else:
+        resume_url = contact["website"].rstrip("/") + "/resume"
+        contact_text = (
+            f'如需联系，可在<link href="{escape(resume_url, quote=True)}">'
+            "<u>简历页面</u></link>下载含联系方式的简历。"
+        )
+    story.extend([
+        Spacer(1, 8),
+        section("与我联系", styles, width),
+        Spacer(1, 4),
+        Paragraph(contact_text, styles["body"]),
+    ])
 
     footer = make_footer(document["footer"], contact["website"])
-    print(f"Using regular font: {regular_font}")
-    print(f"Using bold font: {bold_font}")
-    print(f"Writing resume to: {OUTPUT}")
+    print(f"Writing resume to: {output}")
     doc.build(story, onFirstPage=footer, onLaterPages=footer)
 
 
 if __name__ == "__main__":
-    build_resume()
+    profile = load_profile()
+    regular_font, bold_font = register_fonts()
+    print(f"Using fonts: {regular_font}, {bold_font}")
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    build_resume(profile, OUTPUT_DIR / "resume-preview.pdf", include_contact=False)
+    build_resume(profile, OUTPUT_DIR / "resume-public.pdf", include_contact=True)

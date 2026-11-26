@@ -16,16 +16,20 @@ import {
   createGtag,
 } from '../src/app/analytics'
 import {
+  agentProjects,
   archiveProjects,
   baijiahaoEditorProject,
   baiduMapWorkbenchProject,
   cocoWalletProject,
   featuredProjects,
+  foundationProjects,
   layeredAgentProject,
   meicanPlatformProject,
   portfolioProjectBySlug,
   portfolioProjects,
   projectNavigation,
+  telliaryProject,
+  intelligentWorkspaceProject,
   demoExperiences,
   demoPlayerPath,
   getDemoExperience,
@@ -111,11 +115,13 @@ describe('portfolio acceptance contracts', () => {
   it('1. exposes the complete canonical route set with stable SEO metadata', () => {
     const expectedTitles = new Map([
       ['/baby', '小小宇宙｜家庭相册'],
-      ['/', '陈成｜前端技术负责人 · 全栈与复杂系统工程'],
+      ['/', '陈成｜AI Agent 应用研发 · 前端技术负责人'],
       ['/work/meican-platform', '企业后台架构改造｜陈成作品集'],
       ['/work/baidu-map-workbench', '百度地图数据作业｜陈成作品集'],
       ['/work/baijiahao-editor', '百家号编辑器演进｜陈成作品集'],
-      ['/work/layered-agent', 'Layered Route × Verified Agent｜陈成作品集'],
+      ['/work/layered-agent', 'Layered Route × Agent：运营后台操作 Agent｜陈成作品集'],
+      ['/work/intelligent-workspace', '通用智能工作台｜陈成作品集'],
+      ['/work/telliary', 'Telliary 语音记录应用｜陈成作品集'],
       ['/archive/elpis', 'Elpis 独立产品｜个人项目集'],
       ['/experience', '职业经历｜陈成作品集'],
       ['/archive', '个人项目集｜陈成作品集'],
@@ -126,7 +132,7 @@ describe('portfolio acceptance contracts', () => {
       ['/archive/bezier-easing-picker', 'Bezier Easing Picker｜项目档案'],
       ['/archive/merchant-commerce', '移动电商独立全栈项目｜项目档案'],
       ['/archive/irregular-shape-layout', '不规则形状布局实验｜项目档案'],
-      ['/demo', '交互体验播放器｜陈成作品集'],
+      ['/demo', '项目演示｜陈成作品集'],
       ['/poke/render', 'Poke 手机预览'],
       ['/resume', '个人简历｜陈成'],
       ['/not-found', '页面未找到｜陈成作品集'],
@@ -144,7 +150,7 @@ describe('portfolio acceptance contracts', () => {
     }
 
     expect(ROUTES.HOME.meta.description).toBe(
-      '陈成，拥有 10+ 年前端与全栈经验，覆盖复杂前端架构、百度地图数据作业、PHP / Python 服务、业务 SDK、跨端应用与团队管理。',
+      '陈成，AI Agent 应用研发与前端技术负责人。案例包括美餐运营后台的自然语言操作 Agent、多智能体对话前端与编排服务，以及语音记录应用 Telliary。',
     )
 
     const anchored = resolveRoute('/work/layered-agent?from=home#demo')
@@ -189,6 +195,10 @@ describe('portfolio acceptance contracts', () => {
     expect(englishSeo.locale).toBe('en_US')
     expect(englishSeo.title).toBe('Experience | Chen Cheng Portfolio')
     expect(isIndexableRoute(demoRoute)).toBe(false)
+    expect(getPortfolioSeo(demoRoute).title).toBe('Layered Route × Agent｜陈成作品集')
+    expect(getPortfolioSeo(resolveRoute('/demo?experience=poke-prototype-editor'), 'en').title)
+      .toBe('Poke Prototype Editor | Chen Cheng Portfolio')
+    expect(getPortfolioSeo(resolveRoute('/demo?experience=unknown')).title).toBe('项目演示｜陈成作品集')
     expect(getPortfolioSeo(demoRoute).robots).toBe('noindex,follow')
     expect(isIndexableRoute(resolveRoute('/poke/render'))).toBe(false)
     expect(isIndexableRoute(resolveRoute('/not-found'))).toBe(false)
@@ -387,14 +397,74 @@ describe('portfolio acceptance contracts', () => {
     }
   })
 
-  it('5. keeps the four selected projects in the intended order', () => {
-    expect(featuredProjects.map((project) => project.slug)).toEqual([
+  it('5. leads with AI Agent work, then the engineering foundation cases', () => {
+    expect(agentProjects.map((project) => project.slug)).toEqual([
+      'layered-agent',
+      'intelligent-workspace',
+      'telliary',
+    ])
+    expect(foundationProjects.map((project) => project.slug)).toEqual([
       'meican-platform',
       'baidu-map-workbench',
       'baijiahao-editor',
-      'layered-agent',
+    ])
+    expect(featuredProjects.map((project) => project.slug)).toEqual([
+      ...agentProjects.map((project) => project.slug),
+      ...foundationProjects.map((project) => project.slug),
     ])
     expect(featuredProjects.every((project) => project.tier === 'featured')).toBe(true)
+    expect(featuredProjects.map((project) => project.order)).toEqual([1, 2, 3, 4, 5, 6])
+  })
+
+  it('keeps the Agent cases evidence-bounded and their ownership explicit', () => {
+    expect(layeredAgentProject.provenance).toBe('production')
+    expect(layeredAgentProject.status).toContain('沙箱环境验证')
+    expect(layeredAgentProject.facts?.map((fact) => fact.value).join('')).toContain('图谱生成用例 · 浏览器回归验证')
+    expect(layeredAgentProject.provenanceNote).toContain('数据全部为合成数据')
+    expect(layeredAgentProject.demo?.provenanceLabel).toBe('PUBLIC RESEARCH DEMO · SYNTHETIC DATA')
+
+    expect(intelligentWorkspaceProject.provenance).toBe('production')
+    expect(intelligentWorkspaceProject.shortTitle).toBe('通用智能工作台')
+    expect(intelligentWorkspaceProject.facts?.map((fact) => fact.value)).toContain(
+      '独立开发（前端与本地编排服务）',
+    )
+    expect(intelligentWorkspaceProject.provenanceNote).toContain('项目与公司名称未公开')
+    expect(intelligentWorkspaceProject.chapters.map((chapter) => chapter.id)).toEqual(
+      expect.arrayContaining(['agui', 'a2ui']),
+    )
+    expect(JSON.stringify(intelligentWorkspaceProject)).not.toMatch(
+      /10000da|codeup|feishu|https?:\/\/|次提交|非合并提交|设计中/,
+    )
+
+    expect(telliaryProject.provenance).toBe('personal-product')
+    expect(telliaryProject.status).toContain('TestFlight')
+    expect(JSON.stringify(telliaryProject)).not.toMatch(/下载量|用户数|万用户|日活/)
+
+    const internalMeicanTerms = /planetmeican|Planet OPS|sandbox\.|gitlab|337980181878682288/i
+    expect(JSON.stringify(layeredAgentProject)).not.toMatch(internalMeicanTerms)
+  })
+
+  it('keeps the current employer and internal project name out of public sources', () => {
+    const repoRoot = fileURLToPath(new URL('../../../', import.meta.url))
+    const publicSources = [
+      'apps/portfolio/src/data/profile.json',
+      'apps/portfolio/src/data/translations/profile.en.ts',
+      'apps/portfolio/src/data/translations/projects.en.ts',
+      'apps/portfolio/src/data/featured/intelligentWorkspace.ts',
+      'apps/portfolio/src/i18n/copy.ts',
+      'apps/portfolio/src/i18n/routeMeta.ts',
+      'apps/portfolio/src/app/router.ts',
+      'scripts/resume-additions.json',
+    ]
+    for (const path of publicSources) {
+      expect(readFileSync(`${repoRoot}${path}`, 'utf8'), path).not.toMatch(
+        /万联|Wanlianyida|WanFinTech|wanfintech/i,
+      )
+    }
+    expect(profile.experience[0]).toMatchObject({
+      company: '某金融科技公司',
+      role: '资深研发工程师',
+    })
   })
 
   it('keeps the two dense case diagrams vertically readable', () => {
@@ -704,7 +774,7 @@ describe('portfolio acceptance contracts', () => {
     }
   })
 
-  it('9. keeps the public profile employment dates explicit and closed', () => {
+  it('9. keeps the public profile employment dates explicit, closing every past role', () => {
     expect(
       profile.experience.map(({ company, start, end, period }) => ({
         company,
@@ -713,6 +783,12 @@ describe('portfolio acceptance contracts', () => {
         period,
       })),
     ).toEqual([
+      {
+        company: '某金融科技公司',
+        start: '2026.09',
+        end: '至今',
+        period: '2026.09—至今',
+      },
       {
         company: '美餐网',
         start: '2019.11',
@@ -876,15 +952,19 @@ describe('portfolio acceptance contracts', () => {
       'utf8',
     )
 
-    expect(siteCopy.zh.home.titleLines).toEqual([
-      '复杂系统的前端架构',
-      '与全栈交付',
-    ])
+    expect(siteCopy.zh.home.titleLines).toEqual(['AI Agent 应用', '与前端架构'])
+    expect(homeHero).not.toContain('copy.home.facts')
+    expect(siteCopy.zh.home).not.toHaveProperty('facts')
     expect(homeHero).toContain('copy.home.titleLines')
     expect(homeHero).toContain('copy.home.downloadResume')
     expect(homeHero).not.toMatch(/Elasticsearch|Kafka/)
     expect(siteCopy.zh.home.capabilities.map(([title]) => title)).toEqual(
-      expect.arrayContaining(['存量系统改造', '跨栈学习与完整交付']),
+      expect.arrayContaining([
+        'Agent 动作约束与结果校验',
+        '多智能体对话与 Agent UI 协议',
+        '存量系统改造与平台化',
+        '持续学习与疑难问题',
+      ]),
     )
     expect(capabilityList).toContain('copy.home.capabilities')
     expect(JSON.stringify(siteCopy.zh.home.capabilities)).not.toMatch(/怎么|真正/)
@@ -963,21 +1043,24 @@ describe('portfolio acceptance contracts', () => {
     }
     expect(JSON.stringify(englishProfile)).not.toMatch(/[\p{Script=Han}]/u)
     expect(siteCopy.en.home.titleLines).toEqual([
-      'Frontend architecture',
-      'and full-stack delivery',
+      'AI agent applications',
+      'and frontend architecture',
     ])
     expect(siteCopy.zh.demo.player.startHere).toBe('建议体验时长')
     expect(siteCopy.en.demo.player.startHere).toBe('Start here')
 
     const englishHomeMeta = getLocalizedRouteMeta(resolveRoute('/'), 'en')
     expect(englishHomeMeta.title).toBe(
-      'Chen Cheng | Frontend Tech Lead · Full-Stack & Complex Systems',
+      'Chen Cheng | AI Agent Engineer · Frontend Tech Lead',
     )
     expect(englishHomeMeta.description).not.toHaveLength(0)
   })
 
-  it('10. keeps present-tense employment wording out of the public profile', () => {
-    expect(JSON.stringify(profile)).not.toMatch(/至今|现负责|现任/)
+  it('10. limits present-tense employment wording to the current role', () => {
+    const [current, ...past] = profile.experience
+    expect(current.end).toBe('至今')
+    expect(JSON.stringify(past)).not.toMatch(/至今|现负责|现任/)
+    expect(JSON.stringify({ ...profile, experience: [] })).not.toMatch(/至今|现负责|现任/)
   })
 
   it('11. derives the Agent demo source from the Lab products route and player registry', () => {

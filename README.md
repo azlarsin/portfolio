@@ -5,25 +5,31 @@
 - `apps/portfolio`：作品集主站，展示精选案例、职业经历、个人项目集和公开版简历。
 - `layered-route-lab`：分层路由与操作 Agent 的公开实验环境，为主站中的 Layered Route × Agent 案例提供交互 Demo。
 
+主站定位为 **AI Agent 应用研发 · 前端技术负责人**：首页先展示三个 AI Agent 案例，再展示此前的工程案例。
+
 主站使用真实路径路由和 SPA fallback，不再以 hash 作为主要信息架构；历史 hash 链接会在首次访问时迁移到对应的新路径。
 
 ## 信息架构
 
 主站按阅读目的分成五层：
 
-1. **Overview**：个人定位、能力范围和四个精选案例的入口。
-2. **Selected Work**：四个不同问题类型与证据边界的完整案例。
-   - 企业后台平台化：公开脱敏后的生产系统经历。
-   - 百度地图数据作业：复杂 SVG 地图渲染、数据服务与团队交付。
-   - 百家号编辑器：从 UEditor 深度定制到内部复用包的生产系统演进。
-   - Layered Route × Agent：公开重建与个人技术研究。
+1. **Overview**：定位、两组精选案例入口、个人项目 Demo 与能力范围。
+2. **Selected Work**：六个完整案例，分两组。
+   - **AI Agent 案例**（`agentProjects`，首页第一个案例通栏展示）
+     - Layered Route × Agent：美餐运营后台自然语言操作 Agent 内部原型（ActionGraph、受约束模型输出、叠层执行器、E2E 回归），以及基于合成数据的公开重建 Demo。
+     - 通用智能工作台：独立开发的多智能体对话前端与本地编排服务（AG-UI 事件适配、SSE 分层处理、待确认节点续跑），以及正在落地的 A2UI 规范。项目与公司名称不公开。
+     - Telliary：独立开发的语音记录与问答应用（iOS / macOS / watchOS、LLM 网关、Agent 研发流程）。
+   - **工程案例**（`foundationProjects`，首页以紧凑卡片展示）
+     - 企业后台平台化：公开脱敏后的生产系统经历。
+     - 百度地图数据作业：复杂 SVG 地图渲染、数据服务与团队交付。
+     - 百家号编辑器：从 UEditor 深度定制到内部复用包的生产系统演进。
 3. **Experience**：由统一 profile 数据生成、按最近经历优先展示的职业时间线。
 4. **Personal Projects**：Elpis、Poke、DataView、Turntable、Bezier、不规则形状布局实验与移动电商独立全栈项目等个人产品与实验。
 5. **Resume**：移动端可直接阅读的 HTML 简历，以及桌面 PDF 预览和下载。
 
 本站用于求职展示，文案采用正式、克制的专业表述，围绕项目背景、本人职责、实现与结果展开；个人随笔与生活内容由 blog.azlar.cc 承载。
 
-首页只承担定位和精选入口，不把所有项目、长篇技术说明或 iframe 一次性加载。Selected Work 用完整案例讲清问题、职责、结果和取舍；Personal Projects 收录独立产品、旧作与 Demo。
+首页只承担定位和精选入口，不把所有项目、长篇技术说明或 iframe 一次性加载。Selected Work 用完整案例讲清问题、职责、结果和取舍；Personal Projects 收录独立产品、旧作与 Demo。侧栏的精选案例同样分为 “AI Agent” 与 “工程案例” 两组，案例底部的阅读顺序为 Agent → 通用智能工作台 → Telliary → 企业后台 → 百度地图 → 百家号 → 职业经历。
 
 ## 路由表
 
@@ -32,10 +38,12 @@
 | 路径 | 页面 | 内容来源 |
 | --- | --- | --- |
 | `/` | Overview | `pages/HomePage.tsx`、`data/index.ts` |
+| `/work/layered-agent` | Layered Route × Agent（美餐操作 Agent + 公开重建） | `data/featured/layeredAgent.ts` |
+| `/work/intelligent-workspace` | 通用智能工作台 | `data/featured/intelligentWorkspace.ts` |
+| `/work/telliary` | Telliary 语音记录应用 | `data/featured/telliary.ts` |
 | `/work/meican-platform` | 企业后台平台化 | `data/featured/meicanPlatform.ts` |
 | `/work/baidu-map-workbench` | 百度地图数据作业 | `data/featured/baiduMapWorkbench.ts` |
 | `/work/baijiahao-editor` | 百家号编辑器演进 | `data/featured/baijiahaoEditor.ts` |
-| `/work/layered-agent` | Layered Route × Agent | `data/featured/layeredAgent.ts` |
 | `/experience` | 职业经历 | `pages/ExperiencePage.tsx`、`data/profile.json` |
 | `/archive` | 个人项目集 | `pages/ArchivePage.tsx`、`data/archive.ts` |
 | `/archive/elpis` | Elpis | `data/featured/elpis.ts` |
@@ -108,9 +116,9 @@ GitHub Pages 使用目录形式提供详情页，因此公开 canonical 与 site
 
 1. 在 `apps/portfolio/src/data/featured/` 新建 `<slug>.ts`，使用 `satisfies PortfolioProject` 并设置 `tier: 'featured'`。
 2. 使用唯一、稳定的 `slug` 和 `order`，补齐 `provenance`、结果、范围、章节和公开边界。
-3. 在 `data/index.ts` 导入并加入 `featuredProjects`；当前数组显式声明为四个元素的 tuple，增减项目时也要同步调整该类型。在 `data/navigation.ts` 加入精选案例顺序。
+3. 在 `data/index.ts` 导入并加入 `agentProjects` 或 `foundationProjects`（两者均为三元素 tuple，`featuredProjects` 由二者拼接）；增减项目时同步调整 tuple 类型和 `order`。在 `data/navigation.ts` 加入精选案例顺序。
 4. 在 `app/router.ts` 添加 `/work/<slug>` 的路由和页面 metadata，并在主应用的路由渲染映射中接入该项目。
-5. 在 `components/layout/Sidebar.tsx` 更新 Selected Work；在 `components/case-study/NextCase.tsx` 更新案例阅读顺序。
+5. 在 `components/layout/Sidebar.tsx` 更新对应分组（`agentWork` / `foundationWork`）与 `copy.navigation.selectedCases`；在 `components/case-study/NextCase.tsx` 的 `readingOrder` 更新案例阅读顺序。
 6. 为首页卡片提供明确视觉，并在 `components/home/FeaturedCase.tsx` 中按 slug 映射。不要让未知 slug 误用其他项目的视觉。
 7. 如果项目曾使用旧 hash 地址，在 `app/legacyRoutes.ts` 增加精确迁移规则。
 8. 运行 `pnpm verify:local`，并逐一打开新路径、章节锚点、侧栏和下一案例链接。
@@ -174,8 +182,8 @@ Featured 的数量和首页叙事是有意控制的。新增前应确认它是�
 
 - `data/profile.ts` 提供 TypeScript 类型与经历要点展开函数。
 - Experience、Resume 和全站页脚直接读取同一份 JSON。
-- `scripts/generate_public_resume.py` 读取同一 JSON，应用 `scripts/resume-additions.json` 中仅用于投递的核心能力表述、经历要点与近期经历，生成带手机号的 PDF。
-- `data/resume.ts` 导入稳定产物 `output/pdf/resume-public.pdf`，并由 Web 层设置下载文件名。
+- `scripts/generate_public_resume.py` 读取同一 JSON，应用 `scripts/resume-additions.json` 中仅用于投递的核心能力表述、经历要点与近期经历，生成网页预览和下载用的两份 PDF。
+- `data/resume.ts` 将内嵌与新窗口预览指向 `resume-preview.pdf`，下载按钮指向含联系方式的 `resume-public.pdf`。
 
 公开页面履历维护在 `profile.json`；仅用于 PDF 的履历补充维护在 `scripts/resume-additions.json`，不修改 portfolio 页面内容。修改后重新生成 PDF 并检查排版，不直接编辑 PDF 产物。
 
@@ -194,6 +202,7 @@ pnpm resume:generate
 环境变量未设置时，脚本会依次检查内置的 macOS 和常见 Linux 字体候选；全部不可用时会列出检查过的路径并退出。生成结果固定写入：
 
 ```text
+output/pdf/resume-preview.pdf
 output/pdf/resume-public.pdf
 ```
 

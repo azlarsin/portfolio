@@ -14,14 +14,17 @@ export function NextCase({ project }: { project: PortfolioProject }) {
     )
   }
 
-  const next =
-    project.slug === 'meican-platform'
-      ? { path: '/work/baidu-map-workbench', label: copy.caseStudy.nextMap }
-      : project.slug === 'baidu-map-workbench'
-        ? { path: '/work/baijiahao-editor', label: copy.caseStudy.nextEditor }
-        : project.slug === 'baijiahao-editor'
-          ? { path: '/work/layered-agent', label: copy.caseStudy.nextAgent }
-          : { path: '/experience', label: copy.caseStudy.nextExperience }
+  const readingOrder: Record<string, { path: string; label: string }> = {
+    'layered-agent': { path: '/work/intelligent-workspace', label: copy.caseStudy.nextWorkspace },
+    'intelligent-workspace': { path: '/work/telliary', label: copy.caseStudy.nextTelliary },
+    telliary: { path: '/work/meican-platform', label: copy.caseStudy.nextPlatform },
+    'meican-platform': { path: '/work/baidu-map-workbench', label: copy.caseStudy.nextMap },
+    'baidu-map-workbench': { path: '/work/baijiahao-editor', label: copy.caseStudy.nextEditor },
+  }
+  const next = readingOrder[project.slug] || {
+    path: '/experience',
+    label: copy.caseStudy.nextExperience,
+  }
 
   return (
     <footer className="next-case">
