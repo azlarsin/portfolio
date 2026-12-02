@@ -122,6 +122,7 @@ describe('portfolio acceptance contracts', () => {
       ['/work/layered-agent', 'Layered Route × Agent：运营后台操作 Agent｜陈成作品集'],
       ['/work/intelligent-workspace', '通用智能工作台｜陈成作品集'],
       ['/work/telliary', 'Telliary 语音记录应用｜陈成作品集'],
+      ['/work/agent-model-router', 'Agent Model Router｜陈成作品集'],
       ['/archive/elpis', 'Elpis 独立产品｜个人项目集'],
       ['/experience', '职业经历｜陈成作品集'],
       ['/archive', '个人项目集｜陈成作品集'],
@@ -402,6 +403,7 @@ describe('portfolio acceptance contracts', () => {
       'layered-agent',
       'intelligent-workspace',
       'telliary',
+      'agent-model-router',
     ])
     expect(foundationProjects.map((project) => project.slug)).toEqual([
       'meican-platform',
@@ -413,7 +415,7 @@ describe('portfolio acceptance contracts', () => {
       ...foundationProjects.map((project) => project.slug),
     ])
     expect(featuredProjects.every((project) => project.tier === 'featured')).toBe(true)
-    expect(featuredProjects.map((project) => project.order)).toEqual([1, 2, 3, 4, 5, 6])
+    expect(featuredProjects.map((project) => project.order)).toEqual([1, 2, 3, 4, 5, 6, 7])
   })
 
   it('keeps the Agent cases evidence-bounded and their ownership explicit', () => {

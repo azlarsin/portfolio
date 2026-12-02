@@ -49,6 +49,13 @@ const studies = {
     nodes: ['Route', 'Stream', 'Confirm'],
     detail: 'AG-UI / A2UI / Human-in-the-loop',
   },
+  'agent-model-router': {
+    name: 'AGENT MODEL ROUTER',
+    icon: GitBranch,
+    center: ['复杂任务的模型切换', 'Models for a migration'],
+    nodes: ['Sol', 'Astra', 'Sol'],
+    detail: 'Codex CLI / HTTP / Magpie',
+  },
   telliary: {
     name: 'TELLIARY',
     icon: Mic,
@@ -58,8 +65,8 @@ const studies = {
   },
 } as const
 
-const flowSlugs = new Set(['layered-agent', 'intelligent-workspace', 'telliary', 'baidu-map-workbench'])
-const agentSlugs = new Set(['layered-agent', 'intelligent-workspace', 'telliary'])
+const flowSlugs = new Set(['layered-agent', 'intelligent-workspace', 'telliary', 'agent-model-router', 'baidu-map-workbench'])
+const agentSlugs = new Set(['layered-agent', 'intelligent-workspace', 'telliary', 'agent-model-router'])
 
 export function CaseCover({
   project,
@@ -96,7 +103,7 @@ export function CaseCover({
         {!isFlow ? <div className="cover-connectors" /> : null}
         <div className="cover-nodes">
           {study.nodes.map((node, nodeIndex) => (
-            <span key={node}>
+            <span key={`${nodeIndex}-${node}`}>
               <NodeIcon size={15} />
               {node}
               {isFlow && nodeIndex < study.nodes.length - 1 ? (

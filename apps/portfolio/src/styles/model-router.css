@@ -1,0 +1,84 @@
+.model-case { max-width: 1080px; }
+.model-intro { padding-top: 24px; }
+.model-byline, .model-source small { font-size: .78rem; color: var(--text-tertiary); }
+.model-intro h1 { margin: .55rem 0 .7rem; font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.06; }
+.model-outcome { font-size: 1.08rem; color: var(--text-secondary); }
+.model-case section { margin: 2.5rem 0; scroll-margin-top: 5rem; }
+.model-case h2 { margin: 0 0 1rem; font-size: 1.45rem; }
+.model-caption { max-width: 47em; color: var(--text-secondary); line-height: 1.75; margin: -.3rem 0 1.2rem; }
+.model-source { display: grid; gap: .3rem; width: fit-content; margin-bottom: 2rem; font-size: .86rem; }
+.model-source svg { vertical-align: middle; }
+.model-source:hover span { text-decoration: underline; }
+.route-board {
+  position: relative;
+  display: grid;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background-color: var(--surface-subtle);
+  background-image: radial-gradient(var(--line) .8px, transparent .8px);
+  background-size: 12px 12px;
+}
+.route-board--original { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.route-panel { padding: 18px 12px 10px; min-width: 0; }
+.route-panel + .route-panel { border-inline-start: 1px solid var(--line-strong); }
+.route-panel h3 { font-size: .9rem; font-weight: 600; margin: 0 36px 10px 8px; color: var(--text-secondary); }
+.route-graph { display: block; width: 100%; height: auto; max-width: calc(var(--drawing-width) * 1.15); margin: auto; }
+.route-wire, .route-arrow { stroke: var(--text-tertiary); stroke-width: 1.4; stroke-linejoin: round; fill: none; }
+.route-node rect { fill: var(--surface); stroke: var(--line-strong); }
+.route-node text { fill: var(--text); font: 620 16px var(--font-sans); text-anchor: middle; }
+.route-node .route-detail { fill: var(--text-secondary); font-size: 12.5px; font-weight: 450; }
+.route-node--decision rect { fill: var(--accent-soft); stroke: var(--accent); }
+.route-node--decision text:first-of-type { fill: var(--accent); }
+.route-motion circle { fill: var(--accent); }
+.route-motion rect { stroke: var(--accent); stroke-width: 2.4; fill: none; }
+.route-playback {
+  position: absolute; top: 8px; right: 8px; z-index: 1;
+  display: grid; place-items: center; width: 32px; height: 32px;
+  color: var(--text-secondary); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 50%;
+  cursor: pointer;
+}
+.route-playback:hover { color: var(--accent); }
+@media (max-width: 640px) {
+  .route-board--original { grid-template-columns: 1fr; }
+  .route-panel + .route-panel { border-inline-start: 0; border-top: 1px solid var(--line-strong); }
+  .route-panel { padding-inline: 4px; }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .route-motion, .route-playback { display: none; }
+}
+.route-board--original { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); }
+.handoff-panel-wrap { --drawing-width: 550px; }
+.handoff-graph {
+  --parcel: #b84037;
+  --parcel-line: color-mix(in srgb, var(--danger) 72%, var(--line-strong));
+}
+.handoff-panel { fill: var(--surface); stroke: var(--line-strong); }
+.handoff-track { fill: none; stroke: var(--text-tertiary); stroke-width: 1.35; stroke-linejoin: round; }
+.handoff-transfer { stroke: var(--parcel-line); stroke-width: 1.8; stroke-dasharray: 4 3; }
+.handoff-external-track { stroke-dasharray: 5 3; stroke: var(--parcel-line); }
+.handoff-inbox { stroke-dasharray: 5 3; }
+.handoff-socket { fill: var(--surface); stroke: var(--line-strong); }
+.handoff-cell { fill: var(--accent); }
+.handoff-processing { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; }
+.handoff-processing--red { stroke: var(--parcel); }
+.handoff-title { fill: var(--text); font: 650 20px var(--font-sans); }
+.handoff-label { fill: var(--text); font: 600 16px var(--font-sans); }
+.handoff-small, .handoff-caption, .handoff-rail-label { font: 500 14px var(--font-sans); fill: var(--text-secondary); }
+.handoff-small { paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
+.handoff-rail-label { fill: var(--danger); text-anchor: middle; }
+.handoff-caption { font-size: 16px; fill: var(--text); text-anchor: middle; }
+.handoff-parcel { fill: var(--parcel); stroke: #8b2821; }
+.handoff-ribbon { fill: none; stroke: #ffd8bf; stroke-width: 2; }
+.handoff-number { fill: white; font: 700 11px var(--font-sans); text-anchor: middle; }
+.handoff-seal { fill: var(--accent); stroke: var(--surface); stroke-width: 1.4; }
+.handoff-check { fill: none; stroke: var(--surface); stroke-width: 1.5; }
+.handoff-static { display: none; }
+@media (max-width: 820px) {
+  .route-board--original { grid-template-columns: 1fr; }
+  .route-panel + .route-panel { border-inline-start: 0; border-top: 1px solid var(--line-strong); }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .handoff-live { display: none; }
+  .handoff-static { display: inline; }
+  .handoff-cell { display: none; }
+}

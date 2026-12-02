@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect } from 'react'
 import { AppShell } from '../components/layout/AppShell'
 import {
+  agentModelRouterProject,
   baijiahaoEditorProject,
   baiduMapWorkbenchProject,
   cocoWalletProject,
@@ -12,6 +13,7 @@ import {
   intelligentWorkspaceProject,
 } from '../data'
 import { ArchivePage } from '../pages/ArchivePage'
+import { AgentModelRouterPage } from '../pages/AgentModelRouterPage'
 import { CaseStudyPage } from '../pages/CaseStudyPage'
 import { ExperiencePage } from '../pages/ExperiencePage'
 import { HomePage } from '../pages/HomePage'
@@ -59,6 +61,8 @@ export function RoutePage({ route }: { route: ReturnType<typeof useCurrentRoute>
       return <CaseStudyPage project={localized(intelligentWorkspaceProject)} pathname={route.pathname} />
     case ROUTES.TELLIARY.id:
       return <CaseStudyPage project={localized(telliaryProject)} pathname={route.pathname} />
+    case ROUTES.AGENT_MODEL_ROUTER.id:
+      return <AgentModelRouterPage project={localized(agentModelRouterProject)} />
     case ROUTES.ELPIS.id:
       return <CaseStudyPage project={localized(elpisProject)} pathname={route.pathname} />
     case ROUTES.EXPERIENCE.id:

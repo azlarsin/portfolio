@@ -39,6 +39,10 @@ const englishRouteMeta: Record<RouteId, RouteMeta> = {
     description:
       'An independently built iOS, macOS, and watchOS app: LLM structured parsing, answers grounded in personal records, local fallbacks, and a self-hosted model gateway.',
   },
+  'agent-model-router': {
+    title: 'Agent Model Router | Chen Cheng Portfolio',
+    description: 'A personal Codex tool for choosing a model after reading a task and carrying tool history through planning and implementation.',
+  },
   elpis: {
     title: 'Elpis Personal Product | Personal Projects',
     description:

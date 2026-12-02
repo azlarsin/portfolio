@@ -1,3 +1,4 @@
+import { agentModelRouterProject } from './featured/agentModelRouter'
 import { archiveProjects } from './archive'
 import { baijiahaoEditorProject } from './featured/baijiahaoEditor'
 import { baiduMapWorkbenchProject } from './featured/baiduMapWorkbench'
@@ -27,6 +28,7 @@ export const projectNavigation: ProjectNavigationGroup[] = [
       layeredAgentProject,
       intelligentWorkspaceProject,
       telliaryProject,
+      agentModelRouterProject,
       meicanPlatformProject,
       baiduMapWorkbenchProject,
       baijiahaoEditorProject,

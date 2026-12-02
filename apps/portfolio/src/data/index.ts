@@ -1,3 +1,4 @@
+import { agentModelRouterProject } from './featured/agentModelRouter'
 import { archiveProjects } from './archive'
 import { baijiahaoEditorProject } from './featured/baijiahaoEditor'
 import { baiduMapWorkbenchProject } from './featured/baiduMapWorkbench'
@@ -9,11 +10,12 @@ import { intelligentWorkspaceProject } from './featured/intelligentWorkspace'
 import type { PortfolioProject } from './types'
 
 /** AI Agent work leads the homepage; the lead case renders full width. */
-export const agentProjects: readonly [PortfolioProject, PortfolioProject, PortfolioProject] = [
+export const agentProjects = [
   layeredAgentProject,
   intelligentWorkspaceProject,
   telliaryProject,
-]
+  agentModelRouterProject,
+] as const satisfies readonly PortfolioProject[]
 
 /** Earlier production cases kept as the engineering foundation. */
 export const foundationProjects: readonly [PortfolioProject, PortfolioProject, PortfolioProject] = [
@@ -36,7 +38,7 @@ export const portfolioProjectBySlug = new Map(
   portfolioProjects.map((project) => [project.slug, project] as const),
 )
 
-export { archiveProjects }
+export { agentModelRouterProject, archiveProjects }
 export { demoExperiences, demoPlayerPath, getDemoExperience } from './demoExperiences'
 export type { DemoExperience, DemoExperienceGuide } from './demoExperiences'
 export { cocoWalletProject } from './cocoWallet'

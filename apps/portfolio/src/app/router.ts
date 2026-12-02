@@ -70,6 +70,14 @@ export const ROUTES = {
       description: '独立开发的 iOS / macOS / watchOS 应用：LLM 结构化解析、基于个人记录的问答、本地降级与自建模型网关。',
     },
   },
+  AGENT_MODEL_ROUTER: {
+    id: 'agent-model-router',
+    path: '/work/agent-model-router',
+    meta: {
+      title: 'Agent Model Router｜陈成作品集',
+      description: '为 Codex 开发的本地模型路由器。沿用项目 TODO，在规划和实现之间按需切换模型，保留会话与工具结果。',
+    },
+  },
   ELPIS: {
     id: 'elpis',
     path: '/archive/elpis',

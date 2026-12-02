@@ -13,6 +13,7 @@ const caseStudyRouteIds = new Set<RouteId>([
   'layered-agent',
   'intelligent-workspace',
   'telliary',
+  'agent-model-router',
   'elpis',
   'archive-coco-wallet',
   'archive-poke-prototype-editor',

@@ -2,7 +2,7 @@ import type { PortfolioProject } from '../types'
 
 export const baiduMapWorkbenchProject = {
   slug: 'baidu-map-workbench',
-  order: 5,
+  order: 6,
   tier: 'featured',
   provenance: 'production',
   title: '百度地图数据作业：复杂地图渲染与数据服务',

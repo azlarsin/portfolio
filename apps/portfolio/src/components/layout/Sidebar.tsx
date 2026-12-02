@@ -18,12 +18,13 @@ const agentWork = [
   { to: '/work/layered-agent', index: '01', labelIndex: 0 },
   { to: '/work/intelligent-workspace', index: '02', labelIndex: 1 },
   { to: '/work/telliary', index: '03', labelIndex: 2 },
+  { to: '/work/agent-model-router', index: '04', labelIndex: 3 },
 ] as const
 
 const foundationWork = [
-  { to: '/work/meican-platform', index: '04', labelIndex: 3 },
-  { to: '/work/baidu-map-workbench', index: '05', labelIndex: 4 },
-  { to: '/work/baijiahao-editor', index: '06', labelIndex: 5 },
+  { to: '/work/meican-platform', index: '05', labelIndex: 4 },
+  { to: '/work/baidu-map-workbench', index: '06', labelIndex: 5 },
+  { to: '/work/baijiahao-editor', index: '07', labelIndex: 6 },
 ] as const
 
 const selectedWorkClusters = [

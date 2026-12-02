@@ -5,7 +5,7 @@
 - `apps/portfolio`：作品集主站，展示精选案例、职业经历、个人项目集和公开版简历。
 - `layered-route-lab`：分层路由与操作 Agent 的公开实验环境，为主站中的 Layered Route × Agent 案例提供交互 Demo。
 
-主站定位为 **AI Agent 应用研发 · 前端技术负责人**：首页先展示三个 AI Agent 案例，再展示此前的工程案例。
+主站定位为 **AI Agent 应用研发 · 前端技术负责人**：首页先展示四个 AI Agent 案例，再展示此前的工程案例。
 
 主站使用真实路径路由和 SPA fallback，不再以 hash 作为主要信息架构；历史 hash 链接会在首次访问时迁移到对应的新路径。
 
@@ -14,11 +14,12 @@
 主站按阅读目的分成五层：
 
 1. **Overview**：定位、两组精选案例入口、个人项目 Demo 与能力范围。
-2. **Selected Work**：六个完整案例，分两组。
+2. **Selected Work**：七个完整案例，分两组。
    - **AI Agent 案例**（`agentProjects`，首页第一个案例通栏展示）
      - Layered Route × Agent：美餐运营后台自然语言操作 Agent 内部原型（ActionGraph、受约束模型输出、叠层执行器、E2E 回归），以及基于合成数据的公开重建 Demo。
      - 通用智能工作台：独立开发的多智能体对话前端与本地编排服务（AG-UI 事件适配、SSE 分层处理、待确认节点续跑），以及正在落地的 A2UI 规范。项目与公司名称不公开。
      - Telliary：独立开发的语音记录与问答应用（iOS / macOS / watchOS、LLM 网关、Agent 研发流程）。
+     - Agent Model Router：自用的 Codex 模型路由器，按开发任务选择规划与实现模型。
    - **工程案例**（`foundationProjects`，首页以紧凑卡片展示）
      - 企业后台平台化：公开脱敏后的生产系统经历。
      - 百度地图数据作业：复杂 SVG 地图渲染、数据服务与团队交付。
@@ -29,7 +30,7 @@
 
 本站用于求职展示，文案采用正式、克制的专业表述，围绕项目背景、本人职责、实现与结果展开；个人随笔与生活内容由 blog.azlar.cc 承载。
 
-首页只承担定位和精选入口，不把所有项目、长篇技术说明或 iframe 一次性加载。Selected Work 用完整案例讲清问题、职责、结果和取舍；Personal Projects 收录独立产品、旧作与 Demo。侧栏的精选案例同样分为 “AI Agent” 与 “工程案例” 两组，案例底部的阅读顺序为 Agent → 通用智能工作台 → Telliary → 企业后台 → 百度地图 → 百家号 → 职业经历。
+首页只承担定位和精选入口，不把所有项目、长篇技术说明或 iframe 一次性加载。Selected Work 用完整案例讲清问题、职责、结果和取舍；Personal Projects 收录独立产品、旧作与 Demo。侧栏的精选案例同样分为 “AI Agent” 与 “工程案例” 两组，案例底部的阅读顺序为 Agent → 通用智能工作台 → Telliary → Agent Model Router → 企业后台 → 百度地图 → 百家号 → 职业经历。
 
 ## 路由表
 
@@ -41,6 +42,7 @@
 | `/work/layered-agent` | Layered Route × Agent（美餐操作 Agent + 公开重建） | `data/featured/layeredAgent.ts` |
 | `/work/intelligent-workspace` | 通用智能工作台 | `data/featured/intelligentWorkspace.ts` |
 | `/work/telliary` | Telliary 语音记录应用 | `data/featured/telliary.ts` |
+| `/work/agent-model-router` | Agent Model Router | `data/featured/agentModelRouter.ts` |
 | `/work/meican-platform` | 企业后台平台化 | `data/featured/meicanPlatform.ts` |
 | `/work/baidu-map-workbench` | 百度地图数据作业 | `data/featured/baiduMapWorkbench.ts` |
 | `/work/baijiahao-editor` | 百家号编辑器演进 | `data/featured/baijiahaoEditor.ts` |
@@ -116,7 +118,7 @@ GitHub Pages 使用目录形式提供详情页，因此公开 canonical 与 site
 
 1. 在 `apps/portfolio/src/data/featured/` 新建 `<slug>.ts`，使用 `satisfies PortfolioProject` 并设置 `tier: 'featured'`。
 2. 使用唯一、稳定的 `slug` 和 `order`，补齐 `provenance`、结果、范围、章节和公开边界。
-3. 在 `data/index.ts` 导入并加入 `agentProjects` 或 `foundationProjects`（两者均为三元素 tuple，`featuredProjects` 由二者拼接）；增减项目时同步调整 tuple 类型和 `order`。在 `data/navigation.ts` 加入精选案例顺序。
+3. 在 `data/index.ts` 导入并加入 `agentProjects` 或 `foundationProjects`（`featuredProjects` 由二者拼接）；增减项目时同步调整 `order`。在 `data/navigation.ts` 加入精选案例顺序。
 4. 在 `app/router.ts` 添加 `/work/<slug>` 的路由和页面 metadata，并在主应用的路由渲染映射中接入该项目。
 5. 在 `components/layout/Sidebar.tsx` 更新对应分组（`agentWork` / `foundationWork`）与 `copy.navigation.selectedCases`；在 `components/case-study/NextCase.tsx` 的 `readingOrder` 更新案例阅读顺序。
 6. 为首页卡片提供明确视觉，并在 `components/home/FeaturedCase.tsx` 中按 slug 映射。不要让未知 slug 误用其他项目的视觉。

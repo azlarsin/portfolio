@@ -17,7 +17,8 @@ export function NextCase({ project }: { project: PortfolioProject }) {
   const readingOrder: Record<string, { path: string; label: string }> = {
     'layered-agent': { path: '/work/intelligent-workspace', label: copy.caseStudy.nextWorkspace },
     'intelligent-workspace': { path: '/work/telliary', label: copy.caseStudy.nextTelliary },
-    telliary: { path: '/work/meican-platform', label: copy.caseStudy.nextPlatform },
+    telliary: { path: '/work/agent-model-router', label: 'Agent Model Router' },
+    'agent-model-router': { path: '/work/meican-platform', label: copy.caseStudy.nextPlatform },
     'meican-platform': { path: '/work/baidu-map-workbench', label: copy.caseStudy.nextMap },
     'baidu-map-workbench': { path: '/work/baijiahao-editor', label: copy.caseStudy.nextEditor },
   }
