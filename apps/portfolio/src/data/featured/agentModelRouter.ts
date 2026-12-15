@@ -9,7 +9,7 @@ export const agentModelRouterProject = {
   title: 'Agent Model Router',
   shortTitle: 'Agent Model Router',
   eyebrow: 'CODING AGENT TOOLING',
-  summary: '我给 Codex 写了个模型路由器。小改动直接做，遇到迁移或回滚，先换一个模型做规划。',
+  summary: '按任务类型为 Codex 工作流自动选择模型。迁移或回滚时，由不同模型分别规划和执行。',
   thesis: '我把任务和验收条件写进项目的 TODO。模型读完代码后，局部改动直接做，迁移或回滚先交给另一个模型规划，再切回来实现和验证。',
   period: '2026.10 · 个人项目',
   role: '独立设计与开发',

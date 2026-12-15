@@ -592,7 +592,7 @@ export const projectTranslationsEn: Record<string, PortfolioProjectTranslation> 
   'intelligent-workspace': {
     title: 'General-Purpose Intelligent Workspace: multi-agent conversation frontend and orchestration',
     shortTitle: 'Intelligent Workspace',
-    summary: 'I built the chat UI and local orchestrator. Agents share one reply and can pause for confirmation.',
+    summary: 'Multiple agents work in parallel and combine their results in one reply. The chat UI and local orchestrator were built solo.',
     eyebrow: 'MULTI-AGENT CONVERSATION',
     thesis: 'One agent can be writing while another needs a decision. I built the chat UI and local orchestrator so each task can update its own text, progress and cards within one reply.',
     period: 'Since September 2026',
@@ -718,7 +718,7 @@ export const projectTranslationsEn: Record<string, PortfolioProjectTranslation> 
   telliary: {
     title: 'Telliary: voice capture and recall with LLMs',
     shortTitle: 'Telliary',
-    summary: 'A voice notebook I built for iPhone, Mac and Apple Watch. Ask where you put your passport and see the original note.',
+    summary: 'An independently designed and built voice notebook that answers questions and links back to the original notes.',
     eyebrow: 'PERSONAL PRODUCT',
     thesis: 'Tell your watch “My passport is in the second drawer in the study.” Ask later and Telliary finds the note. I designed the app and built the iPhone, Mac and Apple Watch clients and the model gateway.',
     period: '2026.05 onward · Personal product',
@@ -823,7 +823,7 @@ export const projectTranslationsEn: Record<string, PortfolioProjectTranslation> 
     shortTitle: 'Agent Model Router',
     eyebrow: 'CODING AGENT TOOLING',
     provenanceDisplay: { label: 'Personal tool', description: 'In personal use, preparing for wider release.' },
-    summary: 'A tool I wrote for Codex. Small fixes go straight to implementation. Migrations and rollbacks get a separate planning pass.',
+    summary: 'Routes Codex tasks to the right model. For migrations and rollbacks, one model plans the change and another executes it.',
     thesis: 'I keep tasks and acceptance criteria in the project TODO. The first model handles local edits. For migrations or rollbacks, another model plans the change before the first one implements and tests it.',
     period: '2026.10 · Personal project',
     role: 'Independent design and development',

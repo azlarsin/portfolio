@@ -8,7 +8,7 @@ export const intelligentWorkspaceProject = {
   showProvenanceBadge: false,
   title: '通用智能工作台：多智能体对话前端与编排',
   shortTitle: '通用智能工作台',
-  summary: '我独立开发了对话界面和本地编排服务。多个智能体并行处理任务，结果汇入同一条回复。',
+  summary: '多个智能体并行处理任务，结果汇入同一条回复。独立开发对话界面与本地编排服务。',
   eyebrow: 'MULTI-AGENT CONVERSATION',
   thesis: '一个智能体还在写回答，另一个已经发来了待确认的卡片。我独立开发了对话前端和本地编排服务，让每个任务的文字、进度和卡片在同一条回复里各自更新。',
   period: '2026.9 月 起',

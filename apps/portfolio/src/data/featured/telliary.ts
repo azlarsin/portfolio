@@ -7,7 +7,7 @@ export const telliaryProject = {
   provenance: 'personal-product',
   title: 'Telliary：基于 LLM 的语音记录与问答应用',
   shortTitle: 'Telliary',
-  summary: '我独立开发的语音记事应用。说一遍护照放在哪儿，下次问起就能查到原始记录。',
+  summary: '语音记事应用，支持自然语言问答，答案附原始记录。独立设计与开发。',
   eyebrow: 'PERSONAL PRODUCT',
   thesis: '对着手表说“护照在书房第二个抽屉”，下次问起，Telliary 会找出当时的记录。我独立设计了这款应用，写了 iPhone、Mac 和 Apple Watch 客户端，也搭建了模型网关。',
   period: '2026.05 起 · 个人产品',
