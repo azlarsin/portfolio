@@ -16,7 +16,7 @@ export interface CaseChapter {
   title: string
   summary?: string
   paragraphs: string[]
-  bullets?: string[]
+  bullets?: (string | { title: string; text: string; link: { label: string; to: string } })[]
   phase?: string
 }
 
@@ -81,6 +81,7 @@ export interface PortfolioProject {
   order: number
   tier: ProjectTier
   provenance: ProjectProvenance
+  showProvenanceBadge?: boolean
   provenanceDisplay?: ProjectProvenanceDisplay
   title: string
   shortTitle: string
@@ -104,7 +105,7 @@ export interface PortfolioProject {
 /** Localized project copy keeps stable identifiers, URLs, and assets from the base record. */
 export type PortfolioProjectTranslation = Omit<
   PortfolioProject,
-  'slug' | 'order' | 'tier' | 'provenance'
+  'slug' | 'order' | 'tier' | 'provenance' | 'showProvenanceBadge'
 >
 
 export interface ProjectNavigationItem {

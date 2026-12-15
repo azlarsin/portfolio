@@ -133,7 +133,14 @@ export function DemoPlayerPage({ route }: { route: ResolvedRoute }) {
   const frameRef = useRef<HTMLIFrameElement>(null)
   const isLab = experience?.id === 'layered-route-agent' || experience?.id === 'layered-agent-action-graph'
   const [labLocation, setLabLocation] = useState(() => normalizeLabLocation(new URLSearchParams(route.search).get('lab')) || '/products')
-  const [frameSource] = useState(() => experience && isLab ? labSourceAtLocation(experience.source, labLocation) : experience?.source)
+  const [frameSource] = useState(() => {
+    if (!experience || !isLab) return experience?.source
+    const source = new URL(labSourceAtLocation(experience.source, labLocation))
+    if (experience.id === 'layered-route-agent' && new URLSearchParams(route.search).get('view') === 'layers') {
+      source.searchParams.delete('agent_demo')
+    }
+    return source.toString()
+  })
   const [shareStatus, setShareStatus] = useState('')
   const [shareFallback, setShareFallback] = useState('')
 

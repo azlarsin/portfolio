@@ -45,8 +45,12 @@ export function RoutePage({ route }: { route: ReturnType<typeof useCurrentRoute>
       return <BabyPage />
     case ROUTES.POKE_RENDER.id:
       return <PokeRenderPage route={route} />
-    case ROUTES.DEMO.id:
-      return <DemoPlayerPage key={new URLSearchParams(route.search).get('experience')} route={route} />
+    case ROUTES.DEMO.id: {
+      // The Lab updates its own path while running. Only switch players on entry mode changes.
+      const params = new URLSearchParams(route.search)
+      const playerKey = `${params.get('experience')}:${params.get('view')}`
+      return <DemoPlayerPage key={playerKey} route={route} />
+    }
     case ROUTES.HOME.id:
       return <HomePage />
     case ROUTES.MEICAN_PLATFORM.id:

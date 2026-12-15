@@ -22,10 +22,12 @@ export function CaseHero({ project }: { project: PortfolioProject }) {
         <div>
           <div className="case-byline">
             <span>{project.period}</span>
-            <ProvenanceBadge
-              provenance={project.provenance}
-              displayOverride={project.provenanceDisplay}
-            />
+            {project.showProvenanceBadge !== false && (
+              <ProvenanceBadge
+                provenance={project.provenance}
+                displayOverride={project.provenanceDisplay}
+              />
+            )}
           </div>
           <h1>
             {isAgent ? <>Layered Route <span>× Agent</span></> :

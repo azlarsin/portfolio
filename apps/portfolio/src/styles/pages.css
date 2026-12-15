@@ -162,6 +162,16 @@ summary::marker { color: var(--accent); }
   gap: 7px;
   padding-left: 21px;
 }
+.case-chapter li strong { color: var(--text); margin-right: .3em; }
+.chapter-demo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .3em;
+  color: var(--accent);
+  font-weight: 550;
+  white-space: nowrap;
+}
+.chapter-demo-link:hover { text-decoration: underline; text-underline-offset: .2em; }
 
 .case-toc {
   position: sticky;

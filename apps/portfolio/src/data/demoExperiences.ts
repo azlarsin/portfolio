@@ -254,3 +254,6 @@ export function getDemoExperience(id: string | null | undefined): DemoExperience
 export function demoPlayerPath(experienceId: DemoExperienceId) {
   return `/demo?experience=${encodeURIComponent(experienceId)}`
 }
+
+export const layerStackDemoPath =
+  `${demoPlayerPath('layered-route-agent')}&view=layers&lab=${encodeURIComponent('/product/1/order/2/edit')}`

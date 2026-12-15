@@ -5,12 +5,13 @@ export const intelligentWorkspaceProject = {
   order: 2,
   tier: 'featured',
   provenance: 'production',
+  showProvenanceBadge: false,
   title: '通用智能工作台：多智能体对话前端与编排',
   shortTitle: '通用智能工作台',
   summary: '我独立开发了对话界面和本地编排服务。多个智能体并行处理任务，结果汇入同一条回复。',
   eyebrow: 'MULTI-AGENT CONVERSATION',
   thesis: '一个智能体还在写回答，另一个已经发来了待确认的卡片。我独立开发了对话前端和本地编排服务，让每个任务的文字、进度和卡片在同一条回复里各自更新。',
-  period: '2026.10 起 · 在职项目',
+  period: '2026.9 月 起',
   role: '独立开发 · 前端架构 · 本地编排服务',
   status: '联调与迭代中 · 内部系统，不公开页面与数据',
   technologies: [
@@ -52,7 +53,7 @@ export const intelligentWorkspaceProject = {
       paragraphs: [
         '前端需要把主控与子智能体的流式输出、业务卡片、待确认节点和历史记录组织成连续的对话界面。我独立完成前端仓库的初始化、架构设计与开发，参与主控接口评审，并与主控、各专业智能体及语音识别、文件存储服务联调。',
       ],
-      phase: '2026.10 起',
+      phase: '2026.9 月 起',
     },
     {
       id: 'stream-pipeline',

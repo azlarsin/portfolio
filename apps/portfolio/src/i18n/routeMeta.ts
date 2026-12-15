@@ -61,7 +61,7 @@ const englishRouteMeta: Record<RouteId, RouteMeta> = {
   'archive-coco-wallet': {
     title: 'Coco Wallet Cross-Platform Wallet | Project Archive',
     description:
-      'A team-delivered React Native multi-chain wallet, authorization flow, and DApp WebView container.',
+      'As technical advisor to a startup in 2018, I built the wallet’s WebView shell and contributed to the DApp, backend and blockchain integration.',
   },
   'archive-poke-prototype-editor': {
     title: 'Poke High-Fidelity Prototype Editor | Project Archive',
@@ -86,7 +86,7 @@ const englishRouteMeta: Record<RouteId, RouteMeta> = {
   'archive-merchant-commerce': {
     title: 'Mobile Commerce System | Independent Full-Stack Project Archive',
     description:
-      'A redacted independent full-stack project archive covering a Flutter Android client, React operations console, and Go services.',
+      'I delivered a Flutter Android app, React console and Go order service, including WeChat Pay, full and partial refunds, and Docker Compose deployment.',
   },
   'archive-irregular-shape-layout': {
     title: 'Irregular Shape Layout Lab | Project Archive',

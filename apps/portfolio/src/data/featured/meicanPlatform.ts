@@ -1,4 +1,5 @@
 import type { PortfolioProject } from '../types'
+import { layerStackDemoPath } from '../demoExperiences'
 
 export const meicanPlatformProject = {
   slug: 'meican-platform',
@@ -78,13 +79,18 @@ export const meicanPlatformProject = {
       summary: '宿主统一管理页面栈、浮层和出入场，业务页面聚焦数据、校验与业务交互。',
       paragraphs: [
         '2019 年底开始验证方案后，我在 2020 年完成 src_v3 的核心设计，同时保留原有 Redux 业务层。旧版需要在中心路由和 reducer 中逐项注册页面，并由各页面分别处理数据与侧栏状态；新版按目录发现页面，通过 Context 提供根级共享状态和统一的 Presenter / Modal 接口。',
-        '我带领团队分批迁移页面。App 统一管理页面层级、关闭流程与动画结束后的清理，后续支持从 URL 恢复页面层级和查询条件。新旧入口并行，业务在迁移期间持续运行。',
+        '我带领团队分批迁移页面，由框架统一管理页面层级、关闭流程和动画结束后的清理。后来我们加入了路由重建。比如，直接打开同事分享的订单编辑页，关闭后就能回到对应的订单详情，再退一层还能看到原来的筛选结果。',
         '在同类需求中，两个页面的开发周期从 5 个工作日缩短至 2 个工作日，周期缩短 60%。减少的工作主要包括页面注册、浮层实现、出入场控制与宿主状态接入，开发时间可集中于数据、校验和业务交互。',
       ],
       bullets: [
         '页面接入：按目录发现页面，减少中心路由中的重复注册',
         '共享状态：rootState / setRootState 补充宿主级状态，不替代原有 Redux 业务层',
         '叠层接口：presenter.push / hide · modal.push / hide',
+        {
+          title: '路由重建',
+          text: '刷新页面或打开分享链接时，框架根据 URL 逐层恢复页面栈和查询条件。',
+          link: { label: '体验五层路由重建', to: layerStackDemoPath },
+        },
         '生命周期：willEnter · didEnter · willLeave · didLeave 由通用层统一处理',
         '迁移方式：新旧版本并存，按页面逐步切换，不中断存量系统',
       ],

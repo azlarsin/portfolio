@@ -711,6 +711,10 @@ describe('portfolio acceptance contracts', () => {
     expect(merchantText).toContain('React 18')
     expect(merchantText).toContain('Go 1.22')
     expect(merchantText).toContain('微信支付')
+    expect(merchant?.summary).toMatch(/^独立交付.*微信支付.*Docker/)
+    expect(merchant?.summary).toContain('Flutter 双端开发')
+    expect(merchant?.summary).toContain('iOS 版中途取消')
+    expect(merchantText).toContain('部分退款')
     expect(merchantText).toContain('不连接服务')
     expect(merchantText).not.toMatch(/https?:\/\//)
     expect(merchantText).not.toMatch(/Alipay|支付宝/)
@@ -927,10 +931,11 @@ describe('portfolio acceptance contracts', () => {
     expect(baijiahaoEditorProject.provenanceNote).toContain('不代表公开 GitHub')
   })
 
-  it('keeps Coco Wallet in the independent delivery collection with a team boundary', () => {
+  it('credits the Coco Wallet advisory role and WebView work within the startup team', () => {
     expect(cocoWalletProject.tier).toBe('archive')
-    expect(cocoWalletProject.period).toBe('2018 · 团队兼职项目')
-    expect(cocoWalletProject.role).toContain('移动端核心贡献')
+    expect(cocoWalletProject.period).toBe('2018 · 兼职技术顾问')
+    expect(cocoWalletProject.role).toContain('DApp WebView 壳层')
+    expect(cocoWalletProject.summary).toMatch(/DApp 热潮.*技术顾问.*H5.*后端.*区块链.*招人/)
     expect(cocoWalletProject.provenanceNote).toContain('团队成果')
     expect(cocoWalletProject.demo).toBeUndefined()
   })

@@ -82,6 +82,26 @@ test('Poke offers a working prototype on a phone', async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 })
 
+test('the platform case opens a five-layer order editor and restores it on refresh', async ({ page }) => {
+  await page.goto('/work/meican-platform#page-delivery')
+  const link = page.locator('#page-delivery').getByRole('link', { name: '体验五层路由重建' })
+  await expect(link.locator('..')).toContainText('逐层恢复页面栈和查询条件')
+  await link.click()
+  const lab = page.frameLocator('.demo-player-stage > iframe')
+  const editor = lab.locator('[data-surface-id="/product/1/order/2/edit"]')
+  await expect(editor).toBeVisible()
+  await expect(lab.locator('.agent-panel')).toBeHidden()
+  await expect(lab.locator('[data-reconstructible="true"]')).toHaveCount(5)
+  await page.reload()
+  await expect(editor).toBeVisible()
+  await expect(lab.locator('[data-reconstructible="true"]')).toHaveCount(5)
+  await expect(lab.locator('.agent-panel')).toBeHidden()
+  await lab.getByRole('button', { name: '折叠 Routes' }).click()
+  await lab.locator('.route-rail-collapsed-status').click()
+  await lab.getByRole('group', { name: '当前页面栈' }).getByRole('button', { name: /03 Product 1/ }).click()
+  await expect.poll(() => new URL(page.url()).searchParams.get('lab')).toBe('/product/1/orders')
+})
+
 test('Agent asks for the missing product and opens the chosen product', async ({ page }) => {
   const lab = await openDemo(page, 'layered-route-agent')
   await expect(lab.locator('.agent-panel')).toBeVisible()

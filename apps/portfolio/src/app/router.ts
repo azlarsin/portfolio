@@ -107,7 +107,7 @@ export const ROUTES = {
     path: '/archive/coco-wallet',
     meta: {
       title: 'Coco Wallet 跨平台钱包｜项目档案',
-      description: 'React Native 多链钱包、交易授权状态流与 DApp WebView 容器的团队交付记录。',
+      description: '2018 年 DApp 热潮期间，担任创业团队技术顾问，负责钱包的 WebView 壳层，参与 H5、后端和区块链开发。',
     },
   },
   ARCHIVE_POKE_PROTOTYPE_EDITOR: {
@@ -147,7 +147,7 @@ export const ROUTES = {
     path: '/archive/merchant-commerce',
     meta: {
       title: '移动电商独立全栈项目｜项目档案',
-      description: 'Flutter Android 客户端、React 运营后台与 Go 服务的独立全栈项目归档，公开内容已脱敏。',
+      description: '独立交付 Flutter Android 购物端、React 运营后台和 Go 订单服务，实现微信支付、全额与部分退款，并用 Docker Compose 部署。',
     },
   },
   ARCHIVE_IRREGULAR_SHAPE_LAYOUT: {

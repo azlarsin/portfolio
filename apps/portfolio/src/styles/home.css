@@ -37,11 +37,12 @@
 .home-hero h1 span { display: block; }
 .home-hero b { color: var(--accent); font-weight: 400; }
 .home-hero-copy {
-  margin: 0 0 28px;
+  margin: 0 0 22px;
   max-width: min(25em, 95%);
   color: var(--text-secondary);
   font-size: clamp(15px, 1.45vw, 17px);
   line-height: 1.85;
+  text-wrap: balance;
 }
 .hero-actions {
   display: flex;
@@ -49,7 +50,7 @@
   gap: 4px clamp(16px, 2vw, 30px);
   align-items: center;
 }
-.hero-actions a, .hero-actions button {
+.hero-actions a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -57,15 +58,18 @@
   font-weight: 550;
   gap: 6px;
 }
-.hero-actions button { min-width: 118px; }
 .hero-actions a:hover { color: var(--accent); }
 .scene-status {
   position: absolute;
   top: 100%;
   left: 0;
   padding-top: 10px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: .84rem;
+  line-height: 1.5;
   color: var(--text-secondary);
-  font: 0.78rem var(--font-mono);
 }
 .layer-scene {
   margin: 0;
@@ -80,7 +84,7 @@
   background: radial-gradient(var(--line-strong) 0.8px, transparent 1px) center / 16px 16px;
   mask-image: radial-gradient(ellipse closest-side, black 60%, transparent 115%);
 }
-.layer-scene svg { width: 100%; }
+.layer-scene > svg { width: 100%; }
 .scene-layer {
   color: var(--text-tertiary);
   transition: opacity 380ms, transform 480ms cubic-bezier(0.24, 0.74, 0.3, 1);
@@ -134,7 +138,7 @@
   color: var(--text-secondary);
   transition: background var(--motion-fast);
 }
-.project-tile:hover .case-cover { background: var(--surface-subtle); }
+.project-preview:hover .case-cover { background: var(--surface-subtle); }
 .home-section h3 {
   margin: 0;
   font-size: clamp(17px, 1.6vw, 21px);
@@ -153,8 +157,8 @@
   color: var(--text-tertiary);
   transition: transform var(--motion-fast);
 }
-.home-section a:hover h3, .home-section a:hover .project-arrow { color: var(--accent); }
-.home-section a:hover .project-arrow { transform: translate(2px, -2px); }
+.home-section :is(.project-preview, .project-row):hover :is(h3, .project-arrow) { color: var(--accent); }
+.home-section :is(.project-preview, .project-row):hover .project-arrow { transform: translate(2px, -2px); }
 .project-row {
   grid-template-columns: 30px 24% 1fr auto;
   column-gap: clamp(18px, 2.4vw, 32px);
@@ -167,8 +171,7 @@
 
 @media (max-width: 1024px) {
   .hero-actions { column-gap: 14px; }
-  .hero-actions a, .hero-actions button { font-size: 0.82rem; }
-  .hero-actions button { padding-inline: 12px; min-width: 102px; }
+  .hero-actions a { font-size: 0.82rem; }
   .home-hero h1, .hero-kicker { margin-bottom: 16px; }
   .home-hero-copy { margin-bottom: 18px; }
   .project-row { grid-template-columns: 26px 1fr auto; gap: 6px 16px; }
@@ -177,12 +180,12 @@
 @media (max-width: 760px) {
   .home-hero {
     grid-template-columns: minmax(0, 1fr);
-    gap: 26px;
+    gap: 34px;
     padding-block: 32px 24px;
   }
   .home-hero h1 { font-size: clamp(38px, 11.6vw, 62px); }
   .home-hero-copy { max-width: 31em; }
-  .hero-actions { column-gap: 18px; }
+  .hero-actions { column-gap: 15px; }
   .layer-scene { width: min(100%, 460px); margin: auto; }
   .home-section { padding-block: 28px; }
   .home-section h2 { font-size: 1.2rem; margin-bottom: 20px; }
@@ -196,9 +199,7 @@
 @media (max-width: 380px) {
   .hero-actions { column-gap: 10px; }
   .hero-actions a:last-child svg { display: none; }
-  .hero-actions button { font-size: .78rem; }
   .hero-actions a { gap: 2px; }
-  .hero-actions button { min-width: 94px; padding-inline: 7px; }
   .project-tile { gap: 7px 10px; }
   .project-tile h3 { font-size: 1rem; }
 }

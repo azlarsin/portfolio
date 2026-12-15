@@ -60,7 +60,9 @@
 | `/resume` | HTML / PDF 简历 | `pages/ResumePage.tsx`、`data/profile.json` |
 | `/not-found` | Not Found | `pages/NotFoundPage.tsx` |
 
-首页的三层操作示意用本地 SVG 绘制，可以暂停和重播。开启减少动态效果后，访客可以逐步查看。初次访问使用深色主题，也可选择浅色或跟随系统。
+首页演示使用 Layered Route Lab 的合成餐单。悬停在播放按钮上或点下拉箭头，可选择查午餐、合计餐费或核对退款。选中后自动播放，点主按钮可重播。三条路径分别有三层、两层和四层，第二层切换餐次，第三层切换订单相关页面。下方三个 AI 项目的封面默认暂停，悬停播放，触屏可点按控制。开启减少动态效果后，主示意图改为逐步查看，封面只在手动播放时动起来。
+
+企业后台案例的「体验五层路由重建」直接打开订单编辑页。播放器的 `view=layers` 选项让 Agent 面板保持关闭，`lab` 指定要恢复的页面路径。刷新和分享链接均保留这两个参数。
 
 首页和项目档案中的公开 Demo 链接统一进入 `/demo?experience=<typed-id>`。播放器只接受 `data/demoExperiences.ts` 中登记的有限 ID，不接受任意 `src` 或 `url` 查询参数；菜单、Guide、加载态和失败回退由 Portfolio 外层负责。Layered Route 的登记源会携带 `agent_demo=1&embed=1`，隐藏实验内部的重复 Guide，但保留 RouteRail 和实验控件。未知 ID 只显示安全状态，不加载 iframe。
 
