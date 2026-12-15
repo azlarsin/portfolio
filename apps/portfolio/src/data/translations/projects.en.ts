@@ -5,8 +5,8 @@ export const projectTranslationsEn: Record<string, PortfolioProjectTranslation> 
     title: 'Enterprise Console Architecture: Common Host, Independent Apps, and Business SDKs',
     shortTitle: 'Enterprise Console Architecture',
     eyebrow: 'PRODUCTION SYSTEM',
-    thesis:
-      'From November 2019 to June 2026, I led core architecture across several Meican enterprise consoles and guided the team through legacy migration and subsequent development. The system evolved from a centralized console into a common host, independent business apps, embedded pages, and business SDKs. The architecture remains in use, and later finance products adopted the same foundations.',
+    summary: 'I led the Meican console migration. Two comparable pages took two working days to build, down from five.',
+    thesis: 'I designed the shared architecture for Meican’s consoles and led the migration. Old and new pages ran side by side, so teams could release or roll back each app independently. The finance team later adopted the same architecture.',
     period: '2019.11—2026.06',
     role: 'Core architecture · Key implementation · Frontend lead',
     status: 'Production system · Still operating and evolving · Public details sanitized',
@@ -41,7 +41,7 @@ export const projectTranslationsEn: Record<string, PortfolioProjectTranslation> 
         summary: 'As the business expanded, the cost of changing, releasing, and maintaining the centralized console kept rising.',
         paragraphs: [
           'When I joined, frontend resources were distributed across departments, each building its own page model and interaction capabilities. As business domains, client types, and participating teams grew, changes and releases became more expensive; duplicate pages and fragmented transaction flows also increased maintenance cost.',
-          'We did not attempt a wholesale rewrite. Instead, we separated shared capabilities from business boundaries according to reuse value, release model, and ownership. The following six initiatives show how that strategy was applied in production.',
+          'I split the console by release process and team ownership. The host handled navigation, authorization, and loading. Teams shipped business pages as independent apps or embedded SDKs.',
         ],
         phase: 'Production practice',
       },
@@ -62,7 +62,7 @@ export const projectTranslationsEn: Record<string, PortfolioProjectTranslation> 
         summary: 'The host owns the page stack, overlays, and transitions so business pages can focus on data, validation, and domain interaction.',
         paragraphs: [
           'After validating the direction in late 2019, I completed the core src_v3 design in 2020 while retaining the existing Redux business layer. The old version required every page to register with a central router and reducer and manage its own data and sidebar state. The new version discovered pages by directory and exposed root-level shared state plus consistent Presenter / Modal APIs through Context.',
-          'Once the design was established, I led the team through migration and missing-capability work. The App centralized page layers, close flows, and post-animation cleanup, later adding URL-based recovery for page layers and query state. Old and new entry points ran in parallel, so the migration did not interrupt existing operations.',
+          'I led the team through the page migration. The app managed page layers, closing, and post-animation cleanup, then added URL-based restoration for layers and queries. Both entry points stayed live during migration.',
           'For a comparable requirement, delivery of two pages fell from five working days to two—a 60% reduction. The saved effort came from eliminating repeated page registration, overlay implementation, transitions, and host-state wiring, leaving developers to focus on data, validation, and business interaction.',
         ],
         bullets: [
@@ -163,12 +163,11 @@ export const projectTranslationsEn: Record<string, PortfolioProjectTranslation> 
       'This case comes from internal Meican production projects in which I participated. The public version retains only work that can be described and includes no internal screens, data, or business metrics.',
   },
   'baidu-map-workbench': {
-    summary: 'Core SVG map-editor development, with leadership of the overall design, development, and ongoing iteration of the spatial-statistics project.',
+    summary: 'I led five frontend engineers on map editing tools and designed and built the spatial statistics system.',
     title: 'Baidu Maps Data Operations: Complex Map Rendering and Data Services',
     shortTitle: 'Baidu Maps Data Operations',
     eyebrow: 'MAP DATA WORKBENCH · PRODUCTION SYSTEM',
-    thesis:
-      'While leading five frontend engineers at Baidu, I contributed to and owned core delivery for map-data operations. On the frontend, I organized roads, tracks, GPS, and business annotations on top of an existing internal SVG map system, handling layered loading, spatial search, and complex editing. I led the overall design, development, and ongoing iteration of the crowdsourced spatial-statistics project and extended Python and PostgreSQL operations and batch-QA flows.',
+    thesis: 'I led five frontend engineers building editing and inspection tools on Baidu’s existing SVG map. I also led development of the spatial statistics system that tracked time from collection through review.',
     period: '2017.11—2019.11 · Baidu production work',
     role: 'Map rendering and operations · Data-service design · Frontend leadership',
     status: 'Internal production systems · Public details sanitized',
@@ -202,7 +201,7 @@ export const projectTranslationsEn: Record<string, PortfolioProjectTranslation> 
     ],
     facts: [
       { label: 'System', value: 'Internal Baidu Maps data-collection and operations platform' },
-      { label: 'Two tracks', value: 'Complex SVG map rendering · Backend and team delivery' },
+      { label: 'Responsibilities', value: 'Map editing and quality checks · Spatial statistics · Frontend team management' },
       { label: 'Role', value: 'Core development · Data-service design · Lead for five frontend engineers' },
       { label: 'Period', value: '2017.11—2019.11 · Baidu' },
     ],
@@ -212,7 +211,7 @@ export const projectTranslationsEn: Record<string, PortfolioProjectTranslation> 
         title: 'Scope: internal map-data operations, not the consumer map',
         paragraphs: [
           'This work supported internal data collection, annotation, QA, and spatial statistics for Baidu Maps rather than the consumer-facing map. Roads, tracks, GPS, imagery, and many business annotations had to share one operations context while task state and metrics connected to backend workflows.',
-          'My work followed two explicit tracks: contributing core frontend implementation and leading frontend delivery for complex map operations, while leading the overall design, development, and ongoing iteration of the spatial-statistics project and extending batch QA and data flows in an existing Python and PostgreSQL operations platform.',
+          'I led the map operations frontend team and developed core editing tools. I also led design, development, and subsequent releases of the spatial statistics system and extended batch QA and data processing on the existing Python and PostgreSQL platform.',
         ],
         phase: 'Baidu production work',
       },
@@ -222,7 +221,7 @@ export const projectTranslationsEn: Record<string, PortfolioProjectTranslation> 
         summary: 'An existing internal SVG map system separated map state, layers, domain semantics, and graphic elements through Map, Layer, Feature, and Element boundaries.',
         paragraphs: [
           'The map system used Map, Layer, Feature, and Element boundaries: Map handled view and coordinates; Layer owned loading and visibility; Feature represented roads, tracks, lanes, and traffic facilities; Element rendered SVG polylines, polygons, text, and icons.',
-          'Within that existing system, I contributed core operations capabilities and helped organize reference roads, public tracks, GPS, mesh cells, annotations, and QA information as composable layers.',
+          'I built operations layers on the internal SVG map so editors could combine reference roads, public tracks, GPS, grids, annotations, and QA results.',
         ],
         bullets: [
           'Rendering structure: Map → Layer → Feature → Element',
@@ -281,7 +280,7 @@ export const projectTranslationsEn: Record<string, PortfolioProjectTranslation> 
       },
       {
         id: 'team-delivery',
-        title: 'Team delivery: five frontend engineers and cross-stack work',
+        title: 'How the five-person frontend team worked',
         paragraphs: [
           'At Baidu I led five frontend engineers across map-data operations, statistics consoles, and the Baijiahao editor. I combined task breakdown, technical design, and code review with direct work on critical map interactions and difficult implementation issues.',
           'I led the overall design, development, and ongoing iteration of the statistics project, and continued implementing Python and PostgreSQL business capabilities in the existing operations platform.',
@@ -290,31 +289,30 @@ export const projectTranslationsEn: Record<string, PortfolioProjectTranslation> 
       },
       {
         id: 'boundaries',
-        title: 'Evidence and technology boundaries',
+        title: 'Map engine and application responsibilities',
         paragraphs: [
-          'This public case is based on my work history, retained source, and verifiable repository history and includes no internal screens, real map data, or unauthorized screenshots. The rendering source establishes the system architecture and interaction complexity but lacks complete original history, so I do not claim sole authorship of the map engine.',
-          'Retained backend code covers the PHP / Yii2, Python / Tornado, PostgreSQL / JSONB, MySQL, and Elasticsearch query work. Kafka was project-level usage experience and is not presented as a design or platform-building outcome; Elasticsearch usage is likewise not described as cluster engineering.',
+          'Baidu teams shared the underlying map engine. I led the operations frontend team and developed road editing, track, and QA interactions on top of it. The public diagrams use sanitized data.',
+          'The operations and statistics services used PHP / Yii2, Python / Tornado, PostgreSQL / JSONB, and MySQL. I used Elasticsearch to query status logs and used Kafka on the project.',
         ],
         phase: 'Public disclosure boundary',
       },
     ],
     provenanceNote:
-      'This case is based on my Baidu work history, retained source, and verifiable repository history. The rendering section describes the operations frontend scope in which I participated and held responsibility without treating an internally shared map foundation with incomplete history as my sole work; backend and team claims are described through retained code and résumé evidence.',
+      'Based on project source, version history, and my employment record. We used the existing internal map engine. I led the operations frontend team and the design and development of the spatial statistics system.',
   },
   'baijiahao-editor': {
-    summary: 'Migrated a customized UEditor implementation into an internal package with React and script integration, preserving existing plugin compatibility.',
+    summary: 'I led three engineers in packaging the editor for React and plain JavaScript while keeping older plugins working.',
     title: 'Baijiahao Editor: From Deep UEditor Customization to an Internal Reusable Package',
     shortTitle: 'Baijiahao Editor Evolution',
     eyebrow: 'PRODUCTION SYSTEM',
-    thesis:
-      'Baijiahao\'s article editor was built on a heavily customized UEditor 1.4.3 baseline. As the internal open-source lead, I designed the overall plan and module architecture, then led three engineers in migrating, cleaning up, and modularizing the legacy code into a reusable package for React and browser-script integration.',
+    thesis: 'I led three engineers in extracting Baijiahao’s customized UEditor 1.4.3 into a shared package. Other teams could embed it while existing plugins kept working.',
     period: '2019 · Baidu production project',
     role: 'Internal open-source lead · Architecture design · Led three engineers',
     status: 'Production experience · Public details sanitized',
     technologies: ['JavaScript', 'React', 'UEditor', 'Rich Text', 'Webpack', 'Browser SDK'],
     impact: [
       'Designed the overall internal open-source plan and module boundaries, then led three engineers in developing the modules.',
-      'Sustained delivery on a mature article editor while resolving selection, paste, toolbar-state, and multi-instance edge cases.',
+      'Developed and maintained topic insertion, image editing, and content parsing plugins for the existing editor.',
       'Separated the customized BJH_UE core from product dependencies and tightened plugin and content-block contracts.',
       'Produced both React-import and browser-script forms so the editor could be reused across internal integration contexts.',
       'Wrote the plan and code to replace Baijiahao\'s production article editor with the internally open-sourced editor.',
@@ -329,7 +327,7 @@ export const projectTranslationsEn: Record<string, PortfolioProjectTranslation> 
     chapters: [
       {
         id: 'legacy-baseline',
-        title: 'Starting from a long-customized product baseline',
+        title: 'The existing UEditor implementation',
         paragraphs: [
           'The editor was not a clean upstream UEditor integration. Years of business behavior, styles, and compatibility logic had accumulated around UEditor 1.4.3, so routine changes had to respect both rich-text semantics and historical content.',
           'My work began inside that live constraint: deliver new features without destabilizing publishing, then clarify boundaries incrementally rather than replace the editor all at once.',
@@ -341,7 +339,7 @@ export const projectTranslationsEn: Record<string, PortfolioProjectTranslation> 
         title: 'Rich-text boundaries and business plugins',
         paragraphs: [
           'Business plugins had to coordinate selections, paste cleanup, toolbar state, focus, and multiple editor instances. A change that looked local could alter serialized content or the behavior of existing articles.',
-          'I implemented and maintained plugins while making selection and content transformations explicit, reducing reliance on incidental DOM state.',
+          'Selection, focus, asynchronous popovers, and non-editable content blocks informed how I divided responsibilities between plugins.',
         ],
         phase: 'Ongoing delivery',
       },
@@ -395,15 +393,14 @@ export const projectTranslationsEn: Record<string, PortfolioProjectTranslation> 
       'This case draws on my project experience, code, and engineering documents, with public details sanitized. Internal open source refers to reuse and collaboration within Baidu, not a public GitHub project.',
   },
   'layered-agent': {
-    summary: 'A Cmd+K natural-language operations agent for Meican’s operations console: an action graph constrains model output, an executor works through layered pages, and generated E2E cases provide regression. A public lab reconstructs the core mechanics on synthetic data.',
+    summary: 'The agent turns a natural language request into a series of actions and executes them in the browser.',
     title: 'Layered Route × Agent: a natural-language operations agent for an enterprise console',
     shortTitle: 'Layered Route × Agent',
     eyebrow: 'MEICAN AGENT PROTOTYPE / PUBLIC RECONSTRUCTION',
-    thesis:
-      'In Meican’s operations console, operators had to click through stacked layers to reach deep configuration pages. I designed and built a natural-language operations agent: offline, an agent drives a browser crawl that produces an ActionGraph of pages and actions; at runtime, the model generates JSON actions from the request, graph, and page state. The frontend provides the page operations and executes them in the active layer. The public Layered Route Lab reconstructs routing, the behavior manifest, and execution verification with synthetic data.',
-    period: '2026.03 Meican internal prototype · Ongoing public research',
+    thesis: 'Users enter a request in plain language in the ⌘K command palette. The agent uses the current page and the action graph to plan the steps. The browser executes them in order.',
+    period: 'Mar 2026 · Meican prototype',
     role: 'Solution design · Core development · Internal tech talk',
-    status: 'Internal prototype validated in a sandbox environment · Public demo uses only synthetic data',
+    status: 'Tested in a sandbox. The public demo uses synthetic orders.',
     technologies: ['LLM Structured Output', 'ActionGraph', 'Puppeteer', 'Prompt Caching', 'React', 'TypeScript', 'E2E Automation', 'Route AST'],
     impact: [
       'One natural-language request in Cmd+K searches for a client, distinguishes system versions, switches tabs, and opens stacked layers as a single multi-step operation.',
@@ -456,16 +453,16 @@ export const projectTranslationsEn: Record<string, PortfolioProjectTranslation> 
     chapters: [
       {
         id: 'problem',
-        title: 'Context: deep operations in a layered console',
+        title: 'When the URL stays the same',
         paragraphs: [
-          'Meican’s operations console relies heavily on stacked Presenter layers: after opening a client’s meal plans, members, or settings, each following page stacks on top of the previous one, and deeper layers have no route of their own. A single configuration check often meant searching for a client, telling two system versions apart, switching tabs, and clicking through layer after layer.',
-          'The goal was to let operators reach a target page or complete compound navigation with one sentence, without modifying business pages. That required a page structure the model could understand reliably and an execution process that was observable and regression-tested.',
+          'Open a meal plan from a client profile and the address stays the same. The profile is still underneath, including all its buttons. The URL alone cannot tell the assistant which page is in front.',
+          'I needed a way to identify the actions available on each layer and check where each click landed, without changing the business pages.',
         ],
         phase: 'Meican · 2026.03',
       },
       {
         id: 'action-graph',
-        title: 'ActionGraph: an operations graph built by agent-driven crawling',
+        title: 'Mapping pages and clicks',
         paragraphs: [
           'The first approach generated a flat PageMap from screenshots and OCR. It only saw visible text, could not express relationships among tabs, popovers, and layers, and was costly to maintain. It was replaced by Puppeteer sessions that log in, traverse pages, extract DOM state, and emit an ActionGraph of nodes and edges.',
           'Timing decisions and error handling during the crawl were delegated to an agent: it received exploration rules and constraints, and when layers blocked progress, timed out, or ran out of memory, I reviewed the case and added rules. This was easier to iterate on than a hard-coded crawler.',
@@ -589,10 +586,9 @@ export const projectTranslationsEn: Record<string, PortfolioProjectTranslation> 
   'intelligent-workspace': {
     title: 'General-Purpose Intelligent Workspace: multi-agent conversation frontend and orchestration',
     shortTitle: 'Intelligent Workspace',
-    summary: 'I built the conversation frontend and local orchestration service. The workspace brings specialist agents into one conversation and resumes tasks after confirmation. I also designed an MCP service so frontend and agent developers can build and test A2UI cards in parallel.',
+    summary: 'I built the chat UI and local orchestrator. Agents share one reply and can pause for confirmation.',
     eyebrow: 'MULTI-AGENT CONVERSATION',
-    thesis:
-      'A multi-agent conversation application for financial services. A supervisor agent identifies intent and dispatches tasks to specialist agents for knowledge questions, credit and bill product selection, admission review, and finance assistance. I built the frontend and the local orchestration demo on my own, integrating with the supervisor and specialist-agent services.',
+    thesis: 'One agent can be writing while another needs a decision. I built the chat UI and local orchestrator so each task can update its own text, progress and cards within one reply.',
     period: '2026.10 onward · Current role',
     role: 'Solo developer · Frontend architecture · Local orchestration service',
     status: 'In integration and iteration · Internal system; pages and data are not public',
@@ -716,10 +712,9 @@ export const projectTranslationsEn: Record<string, PortfolioProjectTranslation> 
   telliary: {
     title: 'Telliary: voice capture and recall with LLMs',
     shortTitle: 'Telliary',
-    summary: 'An iPhone, Mac, and Watch app I build on my own: a model parses voice or text input into structured records and reminders, and questions are answered from existing records with sources listed.',
+    summary: 'A voice notebook I built for iPhone, Mac and Apple Watch. Ask where you put your passport and see the original note.',
     eyebrow: 'PERSONAL PRODUCT',
-    thesis:
-      'Telliary parses voice or text input into searchable structured records, including spending, to-dos and reminders, events, object locations, people’s preferences, health notes, and ideas. I designed the product and built the iOS, macOS, and watchOS clients and the LLM gateway on my own; daily development runs through an agent workflow of tasks, reviews, and tests.',
+    thesis: 'Tell your watch “My passport is in the second drawer in the study.” Ask later and Telliary finds the note. I designed the app and built the iPhone, Mac and Apple Watch clients and the model gateway.',
     period: '2026.05 onward · Personal product',
     role: 'Product design · Client and server · Independent development',
     status: 'In TestFlight · Preparing first App Store release',
@@ -822,13 +817,13 @@ export const projectTranslationsEn: Record<string, PortfolioProjectTranslation> 
     shortTitle: 'Agent Model Router',
     eyebrow: 'CODING AGENT TOOLING',
     provenanceDisplay: { label: 'Personal tool', description: 'In personal use, preparing for wider release.' },
-    summary: 'A personal router that selects a model for each development phase across all my current projects.',
-    thesis: 'Project TODOs record tasks and acceptance criteria across sessions. I rarely need cross-agent handoffs, so I simplified the tree to model selection by phase.',
+    summary: 'A tool I wrote for Codex. Small fixes go straight to implementation. Migrations and rollbacks get a separate planning pass.',
+    thesis: 'I keep tasks and acceptance criteria in the project TODO. The first model handles local edits. For migrations or rollbacks, another model plans the change before the first one implements and tests it.',
     period: '2026.10 · Personal project',
     role: 'Independent design and development',
     status: 'In personal use, preparing for wider release',
     technologies: ['Codex CLI', 'Python', 'Jev', 'Magpie'],
-    impact: ['The router addresses subscription overload, underused capacity and poor development quality. It can actively detect declines in model performance.'],
+    impact: ['I started with a tree of tasks split across models. Most changes only needed one model, so I cut the extra handoffs.'],
     scope: ['Model routing', 'Development workflow'],
     chapters: [
       { id: 'design', title: 'The original task tree', paragraphs: [] },
@@ -844,7 +839,7 @@ export const projectTranslationsEn: Record<string, PortfolioProjectTranslation> 
     title: 'Elpis: A Personal Product for Preserving Children’s Artwork',
     shortTitle: 'Elpis',
     eyebrow: 'PERSONAL PRODUCT',
-    summary: 'An independently designed and developed product for recording children’s artwork, stories, and growth over time.',
+    summary: 'An iOS album for children’s drawings and the stories behind them. Edits leave the originals intact.',
     thesis: 'Elpis turns scattered photos of children’s artwork into a durable timeline: capture the work, record its story, organize it, optionally enhance a copy, compare versions, and export—while preserving the original.',
     period: 'Independent product · Ongoing',
     role: 'Product design · Interaction design · Full-stack development',
@@ -929,7 +924,7 @@ export const projectTranslationsEn: Record<string, PortfolioProjectTranslation> 
     title: 'Coco Wallet: Multi-chain Mobile Wallet and DApp Container',
     shortTitle: 'Coco Wallet',
     eyebrow: 'TEAM DELIVERY / ARCHIVE',
-    summary: 'A React Native multi-chain wallet, transaction-authorization state flow, and DApp WebView container delivered as part of a team.',
+    summary: 'I worked on transfers, transaction approvals and native features for this team project.',
     thesis: 'The project combined wallet creation, assets, transfers, secure authorization, a provider-injected DApp container, and native mobile capabilities. My work focused on frontend delivery and integration within a broader wallet and on-chain application team.',
     period: '2018 · Team project',
     role: 'Mobile frontend · WebView bridge · On-chain app frontend',
@@ -943,14 +938,14 @@ export const projectTranslationsEn: Record<string, PortfolioProjectTranslation> 
       { id: 'wallet-flows', title: 'Wallet creation and asset operations', paragraphs: ['The React Native client covered wallet creation, mnemonic handling, asset lists, transfers, and QR-code entry across supported networks.'], phase: 'Mobile client' },
       { id: 'authorization-flow', title: 'Consistent transaction authorization', paragraphs: ['Sensitive actions produced an explicit operation summary, returned to the wallet for PIN or biometric confirmation, and only then returned a result to the requesting context.'], phase: 'Security interaction' },
       { id: 'dapp-bridge', title: 'DApp WebView and message bridge', paragraphs: ['The container injected a provider into embedded Web content and translated requests and responses through a controlled WebView bridge.'], phase: 'Integration' },
-      { id: 'native-capabilities', title: 'Native capability integration', paragraphs: ['Mobile-specific capabilities such as biometrics, QR scanning, and lifecycle handling were integrated where Web APIs were insufficient.'], phase: 'Cross-platform delivery' },
+      { id: 'native-capabilities', title: 'QR scanning, screenshots, and sharing', paragraphs: ['I added QR-code recognition from photos, DApp screenshots, and social sharing, and handled Android status bar and iOS callback issues.'], phase: 'Cross-platform delivery' },
       { id: 'ghost-dapp', title: 'Ghost on-chain application frontend', paragraphs: ['I also contributed frontend implementation for the related Ghost application and its connection to wallet authorization.'], phase: 'Related delivery' },
       { id: 'public-boundary', title: 'Public and security boundaries', paragraphs: ['The public portfolio does not connect to old services, expose real accounts, or simulate custody of assets. The visual explains architecture only.'], phase: 'Archived safely' },
     ],
     provenanceNote: 'This is an archived team project. Public material describes only my contribution and uses an abstract architecture visual; it contains no private keys, account data, or active legacy service integration.',
   },
   'poke-prototype-editor': {
-    summary: 'A mobile prototyping editor with layer editing, interaction configuration, document serialization, and mobile preview.',
+    summary: 'Draw a screen, connect gestures to transitions and test the prototype on a phone.',
     title: 'Poke: High-Fidelity Mobile Prototyping Editor',
     shortTitle: 'Poke Prototype Editor',
     eyebrow: 'EXPERIMENT / ARCHIVE',
@@ -992,7 +987,7 @@ export const projectTranslationsEn: Record<string, PortfolioProjectTranslation> 
     title: '32:9 Real-Time Data Observatory',
     shortTitle: 'DataView Observatory',
     eyebrow: 'EXPERIMENT / ARCHIVE',
-    summary: 'A frontend-only monitoring wall, graphic system, and linked interaction model designed for a 32:9 ultra-wide display.',
+    summary: 'A 32:9 monitoring display. Filtering updates the map and charts together.',
     thesis: 'The project explored how a real-time operational view could remain legible across a 32:9 canvas: responsive regions, consistent chart grammar, linked filtering, animated state changes, and an offline synthetic-data mode.',
     period: '2020–2021 · Independent contract project',
     role: 'Frontend architecture · Visualization · Interaction',
@@ -1014,7 +1009,7 @@ export const projectTranslationsEn: Record<string, PortfolioProjectTranslation> 
     title: 'Turntable Motion Lab',
     shortTitle: 'Turntable Motion Lab',
     eyebrow: 'EXPERIMENT / ARCHIVE',
-    summary: 'A data-driven turntable motion experiment using SVG geometry and a spring model.',
+    summary: 'An SVG wheel that uses spring motion to animate changes in the data.',
     thesis: 'The lab maps changing weighted data to continuous SVG sectors, then uses spring-based interpolation to preserve readable motion as items reorder and angles change.',
     period: '2018 · Personal technical project',
     role: 'Interaction design · SVG geometry · Motion implementation',
@@ -1035,7 +1030,7 @@ export const projectTranslationsEn: Record<string, PortfolioProjectTranslation> 
     title: 'Bezier Easing Picker',
     shortTitle: 'Bezier Easing Picker',
     eyebrow: 'EXPERIMENT / ARCHIVE',
-    summary: 'A reusable component that turns cubic-bezier parameters into a directly editable curve and synchronized motion preview.',
+    summary: 'An easing editor extracted from Poke. Drag the handles to preview changes in speed.',
     thesis: 'The picker makes an abstract easing function tangible: drag control points, inspect the curve, watch synchronized motion, and copy or store the resulting cubic-bezier parameters.',
     period: '2017 · Extracted from Poke',
     role: 'Component API · SVG interaction · Motion preview',
@@ -1060,9 +1055,9 @@ export const projectTranslationsEn: Record<string, PortfolioProjectTranslation> 
     title: 'Irregular Shape Layout: Sampled Geometry and Bounded Search',
     shortTitle: 'Irregular Shape Layout',
     eyebrow: 'PUBLIC RECONSTRUCTION / GEOMETRY STUDY',
-    summary: 'A public reconstruction that studies boundary sampling, radial distance search, and neighboring-angle refinement with synthetic SVG contours.',
+    summary: 'A layout experiment with synthetic outlines. Adjust spacing and angles to see how the shapes fit.',
     thesis:
-      'In an unfinished internal prototype from April to May 2025, I implemented the calculation exploration: sampling cut-out SVG boundaries expected from an upstream layer, estimating minimum distance, placing shapes radially through bounded distance search, then refining neighboring angles with bounded coarse-to-fine search. The current page is a new, independent public reconstruction using deterministic synthetic shapes; it does not reproduce historical implementation or claim the product algorithm, upstream cut-out, or model capability.',
+      'From April to May 2025, I developed the geometry calculations for a food layout prototype. Starting with an upstream SVG contour, the code sampled its boundary, estimated gaps, searched radial positions, and refined neighboring angles. The internal prototype was unfinished. I independently rebuilt the calculation for this public demo using synthetic contours.',
     period: '2025.04—2025.05 · Unfinished internal prototype / public reconstruction',
     role: 'Calculation exploration · SVG boundary sampling · Radial placement and angle refinement',
     status: 'Unfinished internal prototype · Current independent clean-room public lab',
@@ -1105,8 +1100,8 @@ export const projectTranslationsEn: Record<string, PortfolioProjectTranslation> 
         id: 'problem-input-contract',
         title: 'Problem and input contract',
         paragraphs: [
-          'The original concept expected an upstream model layer to provide cut-out SVG paths, after which the calculation layer would arrange those contours. I implemented and explored only the latter; upstream cut-out, the model layer, and a complete UX or product algorithm are not claimed as my work.',
-          'Starting from a center-shape preset, the public Lab deterministically generates synthetic irregular outer contours from an outer seed solely to demonstrate the sampled-geometry and placement study described above. It does not present those abstract contours as actual plates or packaging and does not generate final promotional images. It excludes upstream cut-out, model implementation, and product algorithms, and does not reproduce historical material, UI, or code.',
+          'The original concept expected an upstream model layer to provide cut-out SVG paths, after which the calculation layer would arrange those contours. I developed the placement calculations for those contours.',
+          'The public lab generates synthetic contours from a center-shape preset and a seed, then runs sampling, placement, and angle adjustment. A given seed reproduces the same contours. Image segmentation was an upstream input in the original design.',
         ],
         phase: 'Calculation exploration / public reconstruction',
       },
@@ -1148,22 +1143,22 @@ export const projectTranslationsEn: Record<string, PortfolioProjectTranslation> 
       },
       {
         id: 'unfinished-boundary',
-        title: 'Unfinished boundary',
+        title: 'Prototype status',
         paragraphs: [
-          'The tracked historical work stopped unfinished; this page does not speculate about why or portray exploratory calculation as a completed system.',
+          'The prototype implemented contour sampling and placement. The full promotional image workflow was unfinished.',
           'A visible layout can still be useful for inspecting approximate geometry when it does not fully converge, but its result must be read with sampling density, overlap guards, crop hints, and iteration caps in mind.',
         ],
         phase: 'Boundary note',
       },
     ],
     provenanceNote:
-      'This entry distinguishes calculation exploration in an unfinished internal prototype from April to May 2025 from the current original clean-room public reconstruction. The public lab uses deterministic synthetic SVG shapes only and retains research-level discussion of sampling, radial search, and angle refinement; it neither includes nor implies historical interfaces, code, branding, material, upstream cut-out, or model capability, and it does not claim a complete UX or product algorithm or globally optimal result.',
+      'I developed boundary sampling, placement, and angle search for an unfinished internal prototype. The public demo independently recreates those calculations using only synthetic SVG shapes.',
   },
   'merchant-commerce': {
     title: 'Mobile Commerce System: Android Client, Operations Console, and Order Services',
     shortTitle: 'Mobile Commerce System',
     eyebrow: 'INDEPENDENT FULL-STACK PROJECT / ARCHIVE',
-    summary: 'An independently implemented full-stack project spanning a Flutter Android client, React operations console, and Go order services.',
+    summary: 'I built the Android app, operations console and order service.',
     thesis:
       'This is an archive of an independent full-stack project recorded from July 2024 to June 2025. Its public account is limited to source- and commit-history-supported implementation scope across a Flutter Android shopping client, React operations console, Go services, and a containerized runtime composition; it neither connects to historical services nor reveals real records or deployment details.',
     period: '2024.07—2025.06 · Independent full-stack project (repository record)',
@@ -1184,8 +1179,8 @@ export const projectTranslationsEn: Record<string, PortfolioProjectTranslation> 
       'Nginx',
     ],
     impact: [
-      'Independently implemented end-to-end collaboration boundaries among a Flutter Android shopping client, React operations console, and Go API.',
-      'Covered retained implementation scope for catalogue, search, product, cart, address, account, and order flows, plus operations management, logistics, SMS, and WebSocket support.',
+      'Independently built and integrated the Flutter Android shopping client, the React operations console, and the Go API.',
+      'Implemented catalogue search, cart, addresses, accounts, and order management. Integrated logistics tracking, SMS, and WebSocket customer support.',
       'Retained implementation uses a containerized runtime composition with Docker Compose, MySQL, Redis, and Nginx; the public case does not disclose environment configuration.',
     ],
     scope: [

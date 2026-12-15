@@ -40,6 +40,7 @@ import {
   getLocalizedProjects,
 } from '../src/data/localized'
 import { resolvePreferredLanguage } from '../src/i18n/LanguageContext'
+import { renderPortfolioRoute } from '../src/entry-server'
 import { siteCopy } from '../src/i18n/copy'
 import { getLocalizedRouteMeta } from '../src/i18n/routeMeta'
 import {
@@ -248,7 +249,6 @@ describe('portfolio acceptance contracts', () => {
       `${sourceRoot}/components/common/DemoDirectory.tsx`,
       'utf8',
     )
-    const homeHero = readFileSync(`${sourceRoot}/components/home/HomeHero.tsx`, 'utf8')
     const sidebar = readFileSync(`${sourceRoot}/components/layout/Sidebar.tsx`, 'utf8')
     const playerCss = readFileSync(`${sourceRoot}/styles/demo-player.css`, 'utf8')
     const layeredSource = readFileSync(`${sourceRoot}/data/featured/layeredAgent.ts`, 'utf8')
@@ -270,7 +270,9 @@ describe('portfolio acceptance contracts', () => {
     expect(deferredFrame).toContain('visual.experienceId ?')
     expect(deferredFrame).not.toContain('href={demo.source}')
     expect(demoDirectory).toContain('to={demoPlayerPath(project.demo.experienceId)}')
-    expect(homeHero).toContain("demoPlayerPath(agentProject.demo?.experienceId || 'layered-route-agent')")
+    expect(renderPortfolioRoute('/').body).toContain(
+      `href="${demoPlayerPath(layeredAgentProject.demo.experienceId)}"`,
+    )
     expect(sidebar).toContain('handle: HTMLElement')
     expect(sidebar).toContain('dragRef.current = null')
     expect(sidebar).toContain('releaseGuidePointer(dragRef)')
@@ -301,9 +303,6 @@ describe('portfolio acceptance contracts', () => {
   })
 
   it('1c. directs contextual résumé entry to an anchored, accessible preview', () => {
-    const homeHeroPath = fileURLToPath(
-      new URL('../src/components/home/HomeHero.tsx', import.meta.url),
-    )
     const sidebarPath = fileURLToPath(
       new URL('../src/components/layout/Sidebar.tsx', import.meta.url),
     )
@@ -313,14 +312,14 @@ describe('portfolio acceptance contracts', () => {
     const generatorPath = fileURLToPath(
       new URL('../../../scripts/generate_public_resume.py', import.meta.url),
     )
-    const homeHero = readFileSync(homeHeroPath, 'utf8')
+    const home = renderPortfolioRoute('/').body
     const sidebar = readFileSync(sidebarPath, 'utf8')
     const resumePage = readFileSync(resumePagePath, 'utf8')
     const generator = readFileSync(generatorPath, 'utf8')
 
     expect(profile.contact.website).toBe('https://me.azlar.cc')
-    expect(homeHero).toContain('to="/resume#pdf-preview"')
-    expect(homeHero).not.toContain('download={')
+    expect(home).toContain('href="/resume#pdf-preview"')
+    expect(home).not.toContain(' download=')
     expect(sidebar).toContain('to="/resume"')
     expect(resumePage).toContain("route.anchor === 'pdf-preview'")
     expect(resumePage).toContain('id="pdf-preview"')
@@ -442,8 +441,12 @@ describe('portfolio acceptance contracts', () => {
     expect(telliaryProject.status).toContain('TestFlight')
     expect(JSON.stringify(telliaryProject)).not.toMatch(/下载量|用户数|万用户|日活/)
 
-    const internalMeicanTerms = /planetmeican|Planet OPS|sandbox\.|gitlab|337980181878682288/i
-    expect(JSON.stringify(layeredAgentProject)).not.toMatch(internalMeicanTerms)
+    // "Tested in a sandbox." is public copy. Match the hostname prefix only.
+    const internalMeicanTerms = /planet(?:meican|[\s_-]*(?:ops|agent))|sandbox\.[a-z0-9-]|gitlab|337980181878682288/i
+    for (const language of ['zh', 'en'] as const) {
+      const [project] = getLocalizedProjects([layeredAgentProject], language)
+      expect(JSON.stringify([siteCopy[language].home, project])).not.toMatch(internalMeicanTerms)
+    }
   })
 
   it('keeps the current employer and internal project name out of public sources', () => {
@@ -860,7 +863,7 @@ describe('portfolio acceptance contracts', () => {
     expect(mapText).toContain('Elasticsearch count / search / scroll')
     expect(mapText).toContain('带领 5 名前端工程师')
     expect(baiduMapWorkbenchProject.provenanceNote).toContain(
-      '不把缺少完整历史归属的内部地图底层整体视为个人独立成果',
+      '地图底层沿用内部已有系统，作业前端由我带队开发',
     )
     expect(mapText).not.toMatch(
       /WebGL 地图引擎|Elasticsearch 集群建设|Kafka 平台建设|独立完成整套地图系统/,
@@ -943,37 +946,23 @@ describe('portfolio acceptance contracts', () => {
     expect(meicanText).not.toContain('团队通常 7 人')
   })
 
-  it('keeps the homepage introduction concrete and linked to live demos', () => {
-    const sourceRoot = fileURLToPath(new URL('../src/', import.meta.url))
-    const homeHero = readFileSync(
-      `${sourceRoot}/components/home/HomeHero.tsx`,
-      'utf8',
-    )
-    const capabilityList = readFileSync(
-      `${sourceRoot}/components/home/CapabilityList.tsx`,
-      'utf8',
-    )
-
-    expect(siteCopy.zh.home.titleLines).toEqual(['AI Agent 应用', '与前端架构'])
-    expect(homeHero).not.toContain('copy.home.facts')
-    expect(siteCopy.zh.home).not.toHaveProperty('facts')
-    expect(homeHero).toContain('copy.home.titleLines')
-    expect(homeHero).toContain('copy.home.downloadResume')
-    expect(homeHero).not.toMatch(/Elasticsearch|Kafka/)
-    expect(siteCopy.zh.home.capabilities.map(([title]) => title)).toEqual(
-      expect.arrayContaining([
-        'Agent 动作约束与结果校验',
-        '多智能体对话与 Agent UI 协议',
-        '存量系统改造与平台化',
-        '持续学习与疑难问题',
-      ]),
-    )
-    expect(capabilityList).toContain('copy.home.capabilities')
-    expect(JSON.stringify(siteCopy.zh.home.capabilities)).not.toMatch(/怎么|真正/)
+  it('leads with a lightweight local walkthrough followed by the six other projects', () => {
+    const home = renderPortfolioRoute('/').body.split('<main')[1].split('</main>')[0]
+    expect(home).toContain(siteCopy.zh.home.intro)
+    expect(home).toContain(siteCopy.zh.home.play)
+    expect(home).not.toContain('<iframe')
+    expect(home).not.toContain('主要工作范围')
+    const paths = [...home.matchAll(/href="\/work\/([^"]+)"/g)].map(match => match[1])
+    expect(paths).toEqual(featuredProjects.map(p => p.slug))
+    expect(home).toContain('href="/archive"')
+    for (const project of featuredProjects.slice(1)) {
+      expect(project.summary).toBeTruthy()
+      expect(home).toContain(project.summary)
+    }
   })
 
   it('positions opportunity preference and learning history without overstating depth', () => {
-    const learningText = `${profile.strengths.join('')} ${JSON.stringify(siteCopy.zh.experience.growth)}`
+    const learningText = `${profile.strengths.join('')} ${JSON.stringify(profile.experience)}`
 
     expect(profile.availability).toBe(
       '目前考虑 AI Agent 相关研发、Full Stack Engineer 与前端相关机会。',
@@ -986,25 +975,14 @@ describe('portfolio acceptance contracts', () => {
     expect(learningText).not.toMatch(/精通 React Native|精通统计计算|从零掌握/)
   })
 
-  it('prioritizes selected work on the homepage while retaining Demo entrances', () => {
-    const sourceRoot = fileURLToPath(new URL('../src/', import.meta.url))
-    const homeHero = readFileSync(
-      `${sourceRoot}/components/home/HomeHero.tsx`,
-      'utf8',
-    )
-    const archivePage = readFileSync(
-      `${sourceRoot}/pages/ArchivePage.tsx`,
-      'utf8',
-    )
-
-    expect(homeHero).toContain('copy.home.openAgentDemo')
-    expect(homeHero.indexOf('copy.home.viewSelectedCase')).toBeLessThan(
-      homeHero.indexOf('copy.home.openAgentDemo'),
-    )
-    expect(archivePage).toContain('<DemoDirectory')
-    expect(archivePage.indexOf('<DemoDirectory')).toBeLessThan(
-      archivePage.indexOf('className="archive-list"'),
-    )
+  it('offers one case link per archive project and a registered demo where available', () => {
+    const archive = renderPortfolioRoute('/archive').body.split('<main')[1].split('</main>')[0]
+    for (const project of archiveProjects) {
+      expect(archive.split(`href="/archive/${project.slug}"`)).toHaveLength(2)
+      if (project.demo) {
+        expect(archive).toContain(`href="${demoPlayerPath(project.demo.experienceId)}"`)
+      }
+    }
   })
 
   it('does not render the phone number or email address in the site footer', () => {
@@ -1044,10 +1022,8 @@ describe('portfolio acceptance contracts', () => {
       expect(JSON.stringify(project), project.slug).not.toMatch(/[\p{Script=Han}]/u)
     }
     expect(JSON.stringify(englishProfile)).not.toMatch(/[\p{Script=Han}]/u)
-    expect(siteCopy.en.home.titleLines).toEqual([
-      'AI agent applications',
-      'and frontend architecture',
-    ])
+    expect(siteCopy.en.home.steps).toEqual(['Search', 'Client', 'Meal plan'])
+    expect(siteCopy.en.home.steps).toHaveLength(siteCopy.zh.home.steps.length)
     expect(siteCopy.zh.demo.player.startHere).toBe('建议体验时长')
     expect(siteCopy.en.demo.player.startHere).toBe('Start here')
 

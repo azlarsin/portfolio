@@ -493,43 +493,6 @@ export default function App({
     }
   }, []);
 
-  const closeUntilUid = useCallback(
-    (uid: string) => {
-      if (
-        leavingPresenterPathRef.current ||
-        leavingPushedPresenterIdRef.current ||
-        leavingModalIdRef.current
-      ) {
-        return;
-      }
-
-      const pushedPresenterIndex = presentersRef.current.findIndex(
-        (presenter) => presenter.id === uid,
-      );
-      if (pushedPresenterIndex >= 0) {
-        const targetDepth = pushedPresenterIndex + 1;
-        if (targetDepth < presentersRef.current.length) {
-          startPushedPresenterLeave(targetDepth, false);
-        }
-        return;
-      }
-
-      const targetRoute = buildRouteStack(pathnameRef.current).find(
-        (route) => route.path === uid,
-      );
-      if (!targetRoute) return;
-
-      if (presentersRef.current.length) {
-        pendingFocusedRouteRef.current = targetRoute.path;
-        startPushedPresenterLeave(0, false);
-        return;
-      }
-
-      navigate(targetRoute.path);
-    },
-    [navigate, startPushedPresenterLeave],
-  );
-
   const openModal = useCallback(() => {
     if (
       leavingModalIdRef.current ||
@@ -581,6 +544,50 @@ export default function App({
       setLeavingModalId(topModal.id);
     },
     [],
+  );
+
+  const closeUntilUid = useCallback(
+    (uid: string) => {
+      if (
+        leavingPresenterPathRef.current ||
+        leavingPushedPresenterIdRef.current ||
+        leavingModalIdRef.current
+      ) {
+        return;
+      }
+
+      // Finish removing the modal history entries before unwinding pages.
+      if (modalsRef.current.length) {
+        pendingFocusedRouteRef.current = uid;
+        startModalLeave(0, false);
+        return;
+      }
+
+      const pushedPresenterIndex = presentersRef.current.findIndex(
+        (presenter) => presenter.id === uid,
+      );
+      if (pushedPresenterIndex >= 0) {
+        const targetDepth = pushedPresenterIndex + 1;
+        if (targetDepth < presentersRef.current.length) {
+          startPushedPresenterLeave(targetDepth, false);
+        }
+        return;
+      }
+
+      const targetRoute = buildRouteStack(pathnameRef.current).find(
+        (route) => route.path === uid,
+      );
+      if (!targetRoute) return;
+
+      if (presentersRef.current.length) {
+        pendingFocusedRouteRef.current = targetRoute.path;
+        startPushedPresenterLeave(0, false);
+        return;
+      }
+
+      navigate(targetRoute.path);
+    },
+    [navigate, startModalLeave, startPushedPresenterLeave],
   );
 
   const closeTopModal = useCallback(() => {
@@ -806,7 +813,7 @@ export default function App({
           const focusedRoute = pendingFocusedRouteRef.current;
           if (focusedRoute) {
             pendingFocusedRouteRef.current = null;
-            navigate(focusedRoute);
+            closeUntilUid(focusedRoute);
           }
           return;
         }
@@ -863,7 +870,7 @@ export default function App({
           presentersRef.current.length === presenterDepth
         ) {
           pendingFocusedRouteRef.current = null;
-          navigate(focusedRoute);
+          closeUntilUid(focusedRoute);
         }
         return;
       }
@@ -881,8 +888,8 @@ export default function App({
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
   }, [
+    closeUntilUid,
     commitNavigation,
-    navigate,
     startModalLeave,
     startPresenterLeave,
     startPushedPresenterLeave,
@@ -991,7 +998,8 @@ export default function App({
         <RouteRail
           routeStack={routeStack}
           temporaryPresenters={temporaryPresenterLayers}
-          activeSurfaceCount={activeSurfaceCount}
+          modals={modals}
+          onSelectModal={selectModal}
           updatesPaused={agentRunning}
           collapsed={routeRailCollapsed}
           onToggleCollapsed={() => setRouteRailCollapsed((value) => !value)}

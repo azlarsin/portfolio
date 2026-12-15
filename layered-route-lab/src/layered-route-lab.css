@@ -3,10 +3,10 @@
   width: 100vw;
   height: 100svh;
   display: grid;
+  /* Switch tracks in one layout pass so the stacked pages don't resize mid-fold. */
   grid-template-columns: var(--route-rail-width) minmax(0, 1fr);
   overflow: hidden;
   background: var(--paper);
-  transition: grid-template-columns 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .route-rail {
@@ -22,6 +22,10 @@
   color: #f7f6ed;
   background: #171812;
   border-right: 1px solid #33342c;
+}
+
+.route-rail.is-menu-open {
+  z-index: 170;
 }
 
 .route-rail-brand {
@@ -73,13 +77,14 @@
   display: none;
 }
 
-.route-rail-collapsed-status {
+.route-rail-collapsed-status,
+.route-stack-popover {
   display: none;
 }
 
 .route-rail-brand strong {
   overflow: hidden;
-  font-size: 18px;
+  font-size: 16px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -301,7 +306,8 @@
   .route-rail.is-collapsed {
     align-items: center;
     gap: 14px;
-    padding: 14px 10px;
+    padding: 22px 10px;
+    overflow: visible;
   }
 
   .route-rail.is-collapsed .route-rail-brand {
@@ -324,12 +330,17 @@
   }
 
   .route-rail.is-collapsed .route-rail-collapsed-status {
+    width: 54px;
     display: grid;
-    gap: 5px;
+    gap: 7px;
     place-items: center;
-    color: #8b8c82;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 9px;
+    padding: 8px 0;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: #bfc1b4;
+    font-size: 11px;
+    cursor: pointer;
   }
 
   .route-rail.is-collapsed .route-rail-collapsed-status strong {
@@ -340,7 +351,65 @@
     color: var(--ink);
     background: var(--signal);
     border-radius: 50%;
+    font: 800 13px ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  .route-rail-collapse-toggle:hover,
+  .route-rail.is-collapsed .route-rail-collapsed-status:is(:hover, [aria-expanded="true"]) {
+    background: #2b2d24;
+    border-color: #525646;
+    color: var(--signal);
+  }
+
+  .route-rail.is-collapsed .route-stack-popover {
+    --stack-top: min(130px, 15svh);
+    position: absolute;
+    top: var(--stack-top);
+    left: calc(100% + 10px);
+    width: 324px;
+    max-height: calc(100% - var(--stack-top) - 12px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 12px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #171812;
+    border: 1px solid #414338;
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgb(0 0 0 / 24%);
+  }
+
+  .route-stack-popover .route-rail-section-label {
+    margin: 2px 8px 6px;
+    color: #bfc1b4;
+  }
+
+  .route-stack-popover .lab-route-link {
+    padding: 10px 8px;
+  }
+
+  .route-stack-popover .lab-route-link code {
     font-size: 11px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .route-stack-popover .lab-route-link:focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 1px;
+  }
+}
+
+@media (min-width: 721px) and (max-height: 520px) {
+  .route-rail.is-collapsed .route-stack-popover {
+    --stack-top: 10px;
+    gap: 2px;
+    padding: 8px;
+  }
+
+  .route-stack-popover .lab-route-link {
+    padding-block: 6px;
   }
 }
 

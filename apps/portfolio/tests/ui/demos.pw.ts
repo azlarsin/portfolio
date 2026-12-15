@@ -120,6 +120,81 @@ test('Agent route survives outer refresh and can be shared or opened separately'
   await expect(page).toHaveURL(current)
 })
 
+async function openCollapsedStack(page: Page, path: string) {
+  await page.goto(`/demo?experience=layered-route-agent&lab=${encodeURIComponent(path)}`)
+  const lab = page.frameLocator('.demo-player-stage > iframe')
+  await lab.locator('.agent-panel').getByRole('button', { name: '关闭 Agent' }).click()
+  await lab.getByRole('button', { name: '折叠 Routes' }).click()
+  return {
+    lab,
+    badge: lab.locator('.route-rail-collapsed-status'),
+    stack: lab.getByRole('group', { name: '当前页面栈' }),
+  }
+}
+
+test('the collapsed rail lists only the mounted pages and jumps without unfolding', async ({ page }) => {
+  const path = '/product/1/order/2/edit'
+  const { lab, badge, stack } = await openCollapsedStack(page, path)
+  await expect(badge).toContainText('05')
+  const before = await lab.locator('.content-shell').boundingBox()
+  await badge.click()
+  await expect(stack.locator('button > span:first-child')).toHaveText(['01', '02', '03', '04', '05'])
+  await expect(stack.locator('code')).toHaveText([
+    '/products', '/product/1', '/product/1/orders', '/product/1/order/2', path,
+  ])
+  await expect(stack.locator('[aria-current=page]')).toContainText('Edit order 2')
+  expect(await lab.locator('.content-shell').boundingBox()).toEqual(before)
+  await page.keyboard.press('Escape')
+  await expect(stack).toBeHidden()
+  await expect(badge).toBeFocused()
+  await badge.click()
+  await lab.locator('.crumb').click()
+  await expect(stack).toBeHidden()
+  await badge.click()
+  await stack.getByRole('button', { name: /03 Product 1/ }).click()
+  await expect(stack).toBeHidden()
+  await expect(badge).toContainText('03')
+  await expect.poll(() => new URL(page.url()).searchParams.get('lab')).toBe('/product/1/orders')
+  await lab.getByRole('button', { name: '展开 Routes' }).click()
+  await expect(lab.locator('.lab-route-list [aria-current=page] code')).toHaveText('/product/1/orders')
+})
+
+test('the stack follows the active branch and dismisses on resize without navigating', async ({ page }) => {
+  const { lab, badge, stack } = await openCollapsedStack(page, '/product/1/order/123')
+  await badge.click()
+  await expect(stack.locator('code')).toHaveText([
+    '/products', '/product/1', '/product/1/orders', '/product/1/order/123',
+  ])
+  await page.setViewportSize({ width: 390, height: 844 })
+  const mobile = lab.locator('.route-rail-menu-toggle')
+  await expect(mobile).toHaveAttribute('aria-expanded', 'false')
+  await mobile.click()
+  await expect(lab.locator('.lab-route-list')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(mobile).toHaveAttribute('aria-expanded', 'false')
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await expect(badge).toContainText('04')
+  await badge.click()
+  await stack.getByRole('button', { name: /03 Product 1/ }).click()
+  await expect.poll(() => new URL(page.url()).searchParams.get('lab')).toBe('/product/1/orders?manualPay=1')
+})
+
+test('stack jumps close modals and temporary presenters above the selected layer', async ({ page }) => {
+  const { lab, badge, stack } = await openCollapsedStack(page, '/product/1/order/2/edit/review/confirm')
+  await lab.getByRole('button', { name: /Push page/ }).click()
+  await lab.getByRole('button', { name: /Push page/ }).click()
+  await lab.getByRole('button', { name: /Derive modal/ }).click()
+  await expect(badge).toContainText('10')
+  await badge.click()
+  await expect(stack.getByRole('button')).toHaveCount(10)
+  await stack.getByRole('button', { name: /08 presenter-8/ }).click()
+  await expect(badge).toContainText('08')
+  await badge.click()
+  await stack.getByRole('button', { name: /05 Edit order 2/ }).click()
+  await expect(badge).toContainText('05')
+  await expect.poll(() => new URL(page.url()).searchParams.get('lab')).toBe('/product/1/order/2/edit')
+})
+
 test('the action graph opens a route from the actual Lab manifest', async ({ page }) => {
   const lab = await openDemo(page, 'layered-agent-action-graph')
   await expect(lab.getByRole('dialog', { name: 'Route Behavior Graph' })).toBeVisible()

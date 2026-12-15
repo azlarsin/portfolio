@@ -14,6 +14,11 @@
     --accent-soft: #eef2ff;
   }
 
+  .resume-page details::details-content,
+  .case-facts::details-content { content-visibility: visible; }
+
+  .resume-page summary,
+  .pdf-preview,
   .site-sidebar,
   .site-topbar,
   .site-navigation-dialog,

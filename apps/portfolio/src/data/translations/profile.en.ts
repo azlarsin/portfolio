@@ -5,7 +5,7 @@ export const profileEn: ProfileTranslation = {
   headline: 'AI Agent Engineer | Frontend Tech Lead · Full-Stack Delivery',
   headlineEn: 'AI Agent Engineer / Frontend Tech Lead',
   summary: [
-    'Frontend and full-stack engineer with 10+ years of experience and a long-term track record of leading frontend teams of 4–8 people. I built an internal AI chat tool at Meican in 2024 and began developing agent applications in early 2025. My work spans natural-language console operations, a multi-agent workspace, and a personal voice capture app.',
+    'I have over ten years of frontend and full-stack development experience and have led teams of 4–8 over multiple years. At Meican I led development of the internal AI chat tool in 2024 and began building the console operations agent in early 2025. I independently built the multi-agent workspace frontend, its local orchestration service, and Telliary, my voice capture app.',
     'Earlier roles covered end-to-end ownership across clients, services, databases, and deployment; later work focused on architecture and core development for large operations consoles, business SDKs, cross-platform applications, and internal platforms. React is my primary stack, complemented by hands-on Vue, Node.js, Python, PHP, Go, Swift, database, container, and deployment experience.',
   ],
   availability:
@@ -13,7 +13,7 @@ export const profileEn: ProfileTranslation = {
   strengths: [
     'Build agents for knowledge retrieval, business operations, and multi-agent workflows using retrieval-augmented generation (RAG), tool calling, structured output, and human confirmation.',
     'Taking over, analyzing, incrementally migrating, and modernizing large B2B systems.',
-    'Able to expand into adjacent technologies as product needs change: React work in a part-time travel project in 2015, a frontend-tool startup in 2017, then React Native, PHP / Python services, and spatial statistics during the Baidu period and concurrent team projects. Recent projects use AG-UI, A2UI, and SwiftUI.',
+    'In 2015 I developed a React frontend for a part-time travel project. In 2017 I was lead desktop and full-stack developer at a frontend-tool startup. At Baidu I led design and development of the spatial statistics system. Concurrent projects included React Native clients and PHP and Python services. Recent projects use AG-UI, A2UI, and SwiftUI.',
     'Hard problems: element targeting in stacked layers, SSE chunking and dropped streams, interrupt resumption, browser compatibility, and production stability.',
     'Design and development of React systems, micro-frontends, reusable components, and business SDKs.',
     'Long-term leadership of frontend teams of 4–8, including requirements breakdown, technical design, code review, and cross-team collaboration.',
@@ -26,7 +26,7 @@ export const profileEn: ProfileTranslation = {
       end: 'Present',
       period: '2026.09—Present',
       overview:
-        'Built the workspace frontend and local orchestration service, defined the team’s A2UI card specification, and designed an MCP service for integration testing.',
+        'Independently built the workspace frontend and local orchestration service, defined the team’s A2UI card specification, and designed an MCP service for integration testing.',
       highlights: [
         {
           title: 'General-purpose intelligent workspace',
@@ -203,7 +203,7 @@ export const profileEn: ProfileTranslation = {
   ],
   selfEvaluation: [
     'I value clear, maintainable code and prefer direct, easy-to-understand implementations.',
-    'I can take over legacy systems and complex problems, then decompose and improve them while the business remains live.',
-    'My technical decisions balance business goals, team cost, and long-term maintenance.',
+    'At Meican I led the migration of legacy console pages in batches. Old and new entry points ran alongside each other so teams could keep releasing changes.',
+    'I packaged payment, analytics, and finance pages as shared SDKs. Each console app can release and roll back independently.',
   ],
 }

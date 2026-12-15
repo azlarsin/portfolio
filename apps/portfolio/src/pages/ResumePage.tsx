@@ -22,10 +22,8 @@ export function ResumePage({ route }: { route: ResolvedRoute }) {
     <main className="page page-standard resume-page">
       <header className="page-intro resume-intro">
         <div>
-          <p className="eyebrow">{copy.resume.eyebrow}</p>
           <h1>{profile.name}</h1>
           <strong>{profile.headline}</strong>
-          <span>{profile.headlineEn}</span>
         </div>
         <div className="resume-actions">
           <a
@@ -84,19 +82,14 @@ export function ResumePage({ route }: { route: ResolvedRoute }) {
       ) : null}
 
       <section className="resume-summary" aria-labelledby="resume-summary-title">
+        <h2 id="resume-summary-title">{copy.resume.summary}</h2>
         <div>
-          <h2 id="resume-summary-title">{copy.resume.summary}</h2>
-          {profile.summary.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </div>
-        <div>
-          <h2>{copy.resume.strengths}</h2>
-          <ul>
-            {profile.strengths.map((strength) => (
-              <li key={strength}>{strength}</li>
-            ))}
-          </ul>
+          <p>{profile.summary[0]}</p>
+          <details>
+            <summary>{copy.resume.strengths}</summary>
+            {profile.summary.slice(1).map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+            <ul>{profile.strengths.map(item => <li key={item}>{item}</li>)}</ul>
+          </details>
         </div>
       </section>
 
@@ -109,7 +102,7 @@ export function ResumePage({ route }: { route: ResolvedRoute }) {
                 <h3>{experience.company}</h3>
                 <p>{experience.role}</p>
               </div>
-              <time>{experience.period}</time>
+              <span>{experience.period}</span>
               {experience.demoLink && (
                 <AppLink className="timeline-case-link" to={experience.demoLink.path}>
                   {experience.demoLink.label} <span aria-hidden="true">→</span>
@@ -117,11 +110,14 @@ export function ResumePage({ route }: { route: ResolvedRoute }) {
               )}
             </header>
             {experience.overview ? <p>{experience.overview}</p> : null}
-            <ul>
-              {flattenExperienceHighlights(experience).map((highlight) => (
-                <li key={highlight}>{highlight}</li>
-              ))}
-            </ul>
+            <details>
+              <summary>{copy.resume.details}</summary>
+              <ul>
+                {flattenExperienceHighlights(experience).map((highlight) => (
+                  <li key={highlight}>{highlight}</li>
+                ))}
+              </ul>
+            </details>
           </article>
         ))}
       </section>
@@ -137,7 +133,7 @@ export function ResumePage({ route }: { route: ResolvedRoute }) {
       </section>
 
       <section className="resume-website" aria-label="Portfolio website">
-        <span>Portfolio</span>
+        <span>{copy.resume.website}</span>
         <a href={profile.contact.website}>{profile.contact.website}</a>
       </section>
     </main>

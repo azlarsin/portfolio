@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import type { ModalRecord } from "./core/Modal";
 import {
   flattenDemoRouteTree,
   type ResolvedRoute,
@@ -19,7 +20,8 @@ export interface TemporaryPresenterLayer {
 interface RouteRailProps {
   routeStack: ResolvedRoute[];
   temporaryPresenters: TemporaryPresenterLayer[];
-  activeSurfaceCount: number;
+  modals: readonly ModalRecord[];
+  onSelectModal: (id: number) => void;
   updatesPaused: boolean;
   collapsed: boolean;
   onToggleCollapsed: () => void;
@@ -29,10 +31,15 @@ interface RouteRailProps {
 
 const routeNodes = flattenDemoRouteTree();
 
+function numberLabel(value: number) {
+  return String(value).padStart(2, "0");
+}
+
 export default function RouteRail({
   routeStack,
   temporaryPresenters,
-  activeSurfaceCount,
+  modals,
+  onSelectModal,
   updatesPaused,
   collapsed,
   onToggleCollapsed,
@@ -42,26 +49,73 @@ export default function RouteRail({
   const currentRoute = routeStack[routeStack.length - 1];
   const mountedPaths = new Set(routeStack.map((route) => route.path));
   const routeListRef = useRef<HTMLDivElement>(null);
-  const currentNodeIndex = routeNodes.findIndex(
-    (node) => node.path === currentRoute.path,
-  );
+  const stackRef = useRef<HTMLDivElement>(null);
+  const stackButtonRef = useRef<HTMLButtonElement>(null);
+  const mobileButtonRef = useRef<HTMLButtonElement>(null);
   const [menuOpenForPath, setMenuOpenForPath] = useState<string | null>(null);
   const routeMenuOpen = menuOpenForPath === currentRoute.path;
+  const toggleMenu = () =>
+    setMenuOpenForPath(routeMenuOpen ? null : currentRoute.path);
+  const layers = [
+    ...routeStack.map((route) => ({
+      uid: route.path,
+      title: route.title,
+      detail: route.path,
+    })),
+    ...temporaryPresenters.map((presenter) => ({
+      uid: presenter.uid,
+      title: presenter.label,
+      detail: "临时页面",
+    })),
+    ...modals.map((modal, index) => ({
+      uid: modal.id,
+      title: `modal-${index + 1}`,
+      detail: modal.full ? "全屏弹窗" : "弹窗",
+    })),
+  ];
+  const count = numberLabel(layers.length);
 
   useEffect(() => {
     if (updatesPaused) return;
-    routeListRef.current
+    const list = stackRef.current?.offsetHeight ? stackRef.current : routeListRef.current;
+    list
       ?.querySelector<HTMLElement>('[aria-current="page"]')
       ?.scrollIntoView({ block: "nearest", inline: "center" });
-  }, [currentRoute.path, updatesPaused]);
+  }, [currentRoute.path, updatesPaused, collapsed, routeMenuOpen, count]);
 
   useEffect(() => {
     if (!routeMenuOpen) return;
+    const mobile = window.matchMedia("(max-width: 720px)");
+    const close = () => setMenuOpenForPath(null);
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpenForPath(null);
+      if (event.key !== "Escape") return;
+      // Escape dismisses the menu before the workbench's Back shortcut.
+      event.preventDefault();
+      event.stopPropagation();
+      close();
+      (mobile.matches ? mobileButtonRef : stackButtonRef).current?.focus();
     };
-    window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
+    const closeOutside = (event: Event) => {
+      if (mobile.matches || !(event.target instanceof Node)) return;
+      if (
+        !stackRef.current?.contains(event.target) &&
+        !stackButtonRef.current?.contains(event.target)
+      ) {
+        close();
+      }
+    };
+    window.addEventListener("keydown", closeOnEscape, true);
+    window.addEventListener("blur", close);
+    document.addEventListener("pointerdown", closeOutside, true);
+    document.addEventListener("focusin", closeOutside);
+    mobile.addEventListener("change", close);
+    return () => {
+      window.removeEventListener("keydown", closeOnEscape, true);
+      window.removeEventListener("blur", close);
+      document.removeEventListener("pointerdown", closeOutside, true);
+      document.removeEventListener("focusin", closeOutside);
+      mobile.removeEventListener("change", close);
+    };
   }, [routeMenuOpen]);
 
   return (
@@ -84,17 +138,61 @@ export default function RouteRail({
           aria-label={collapsed ? "展开 Routes" : "折叠 Routes"}
           aria-expanded={!collapsed}
           aria-controls="route-rail-routes"
-          onClick={onToggleCollapsed}
+          onClick={() => {
+            setMenuOpenForPath(null);
+            onToggleCollapsed();
+          }}
         >
           <span aria-hidden="true">{collapsed ? "›" : "‹"}</span>
           <strong>{collapsed ? "Open" : "Fold"}</strong>
         </button>
       </header>
 
-      <div className="route-rail-collapsed-status" aria-label="折叠后的路由状态">
-        <span>{String(Math.max(0, currentNodeIndex) + 1).padStart(2, "0")}</span>
-        <strong>{String(activeSurfaceCount).padStart(2, "0")}</strong>
-      </div>
+      <button
+        type="button"
+        ref={stackButtonRef}
+        className="route-rail-collapsed-status"
+        aria-expanded={routeMenuOpen}
+        aria-controls={routeMenuOpen ? "route-stack-popover" : undefined}
+        onClick={toggleMenu}
+      >
+        <span>页面栈</span>
+        <strong>{count}</strong>
+      </button>
+      {collapsed && routeMenuOpen && (
+        <div
+          id="route-stack-popover"
+          ref={stackRef}
+          className="route-stack-popover"
+          role="group"
+          aria-label="当前页面栈"
+        >
+          <span className="route-rail-section-label">当前页面栈</span>
+          {layers.map(({ uid, title, detail }, index) => {
+            const active = index === layers.length - 1;
+            return (
+              <button
+                key={uid}
+                type="button"
+                className={`lab-route-link mounted${active ? " active" : ""}`}
+                aria-current={active ? "page" : undefined}
+                onClick={() => {
+                  setMenuOpenForPath(null);
+                  stackButtonRef.current?.focus({ preventScroll: true });
+                  if (typeof uid === "number") onSelectModal(uid);
+                  else onCloseUntilUid(uid);
+                }}
+              >
+                <span>{numberLabel(index + 1)}</span>
+                <span>
+                  <strong>{title}</strong>
+                  <code>{detail}</code>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       <section className="route-rail-current" aria-label="Current surface stack">
         <span className="route-rail-section-label">Current stack</span>
@@ -131,16 +229,13 @@ export default function RouteRail({
       <button
         type="button"
         className="route-rail-menu-toggle"
+        ref={mobileButtonRef}
         aria-expanded={routeMenuOpen}
         aria-controls="route-rail-routes"
-        onClick={() =>
-          setMenuOpenForPath((value) =>
-            value === currentRoute.path ? null : currentRoute.path,
-          )
-        }
+        onClick={toggleMenu}
       >
         <span>页面栈</span>
-        <strong>{String(activeSurfaceCount).padStart(2, "0")}</strong>
+        <strong>{count}</strong>
         <i aria-hidden="true" />
       </button>
 
@@ -178,7 +273,7 @@ export default function RouteRail({
                   else onNavigateRoute(route.path);
                 }}
               >
-                <span>{String(index + 1).padStart(2, "0")}</span>
+                <span>{numberLabel(index + 1)}</span>
                 <span>
                   <strong>{route.title}</strong>
                   <code>{route.path}</code>
@@ -193,7 +288,7 @@ export default function RouteRail({
         <span>Backend</span>
         <strong>None</strong>
         <span>Active surfaces</span>
-        <strong>{String(activeSurfaceCount).padStart(2, "0")}</strong>
+        <strong>{count}</strong>
       </footer>
     </aside>
   );

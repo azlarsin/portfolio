@@ -7,11 +7,9 @@ export const telliaryProject = {
   provenance: 'personal-product',
   title: 'Telliary：基于 LLM 的语音记录与问答应用',
   shortTitle: 'Telliary',
-  summary:
-    '独立开发的 iPhone / Mac / Watch 应用：语音或文字输入由模型解析为结构化记录与提醒；提问时基于已有记录回答，并列出来源。',
+  summary: '我独立开发的语音记事应用。说一遍护照放在哪儿，下次问起就能查到原始记录。',
   eyebrow: 'PERSONAL PRODUCT',
-  thesis:
-    'Telliary 将语音或文字输入解析为可检索的结构化记录，包括消费、待办提醒、日程、物品位置、人物偏好、健康与想法等。产品设计、iOS / macOS / watchOS 客户端与 LLM 网关均由本人独立开发，日常开发通过 Agent 任务、审查与测试流程进行。',
+  thesis: '对着手表说“护照在书房第二个抽屉”，下次问起，Telliary 会找出当时的记录。我独立设计了这款应用，写了 iPhone、Mac 和 Apple Watch 客户端，也搭建了模型网关。',
   period: '2026.05 起 · 个人产品',
   role: '产品设计 · 客户端与服务端 · 独立开发',
   status: 'TestFlight 测试中 · App Store 首次上架准备中',

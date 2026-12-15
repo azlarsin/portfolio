@@ -22,7 +22,7 @@ const englishRouteMeta: Record<RouteId, RouteMeta> = {
   'baijiahao-editor': {
     title: 'Baijiahao Editor Evolution | Chen Cheng Portfolio',
     description:
-      'Evolving a deeply customized UEditor codebase into an internal reusable editor package.',
+      'Plugin development, core modularization, and internal open-source work on the Baijiahao editor.',
   },
   'layered-agent': {
     title: 'Layered Route × Agent: Console Operations Agent | Chen Cheng Portfolio',
@@ -51,7 +51,7 @@ const englishRouteMeta: Record<RouteId, RouteMeta> = {
   experience: {
     title: 'Experience | Chen Cheng Portfolio',
     description:
-      'Chen Cheng’s career progression from end-to-end full-stack delivery and complex frontend leadership to AI agent application engineering.',
+      'Chen Cheng’s work on travel commerce, Baidu Maps and spatial statistics, operations consoles at Meican, and AI agents.',
   },
   archive: {
     title: 'Personal Projects | Chen Cheng Portfolio',

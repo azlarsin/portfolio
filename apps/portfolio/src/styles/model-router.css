@@ -1,9 +1,7 @@
-.model-case { max-width: 1080px; }
-.model-intro { padding-top: 24px; }
-.model-byline, .model-source small { font-size: .78rem; color: var(--text-tertiary); }
-.model-intro h1 { margin: .55rem 0 .7rem; font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.06; }
+.model-case { max-width: var(--content-width); }
+.model-source small { font-size: .8rem; color: var(--text-tertiary); }
 .model-outcome { font-size: 1.08rem; color: var(--text-secondary); }
-.model-case section { margin: 2.5rem 0; scroll-margin-top: 5rem; }
+.model-case section { margin: 0 0 2.5rem; padding-top: 28px; border-top: 1px solid var(--line); scroll-margin-top: 5rem; }
 .model-case h2 { margin: 0 0 1rem; font-size: 1.45rem; }
 .model-caption { max-width: 47em; color: var(--text-secondary); line-height: 1.75; margin: -.3rem 0 1.2rem; }
 .model-source { display: grid; gap: .3rem; width: fit-content; margin-bottom: 2rem; font-size: .86rem; }

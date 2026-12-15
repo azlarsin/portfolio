@@ -43,7 +43,7 @@ export const ROUTES = {
     path: '/work/baijiahao-editor',
     meta: {
       title: '百家号编辑器演进｜陈成作品集',
-      description: '从 UEditor 深度定制、业务插件迭代到内部复用包的存量编辑器演进实践。',
+      description: '百家号图文编辑器的插件开发、内核拆分和内部开源。',
     },
   },
   LAYERED_AGENT: {
@@ -91,7 +91,7 @@ export const ROUTES = {
     path: '/experience',
     meta: {
       title: '职业经历｜陈成作品集',
-      description: '陈成从前后端完整交付、复杂前端架构与团队管理，到 AI Agent 应用研发的职业经历。',
+      description: '陈成的工作经历，包括旅游电商前后端、百度地图与空间统计、美餐运营后台和 AI Agent 应用开发。',
     },
   },
   ARCHIVE: {

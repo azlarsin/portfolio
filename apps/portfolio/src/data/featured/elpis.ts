@@ -8,6 +8,7 @@ export const elpisProject = {
   title: 'Elpis：儿童作品记录与成长时间线',
   shortTitle: 'Elpis',
   eyebrow: 'PERSONAL PRODUCT',
+  summary: '给孩子的画配上一段讲述，按时间翻看。修过的图和原作分开保存。',
   thesis:
     'Elpis 是我独立设计与开发的 iOS 儿童作品相册，用于记录儿童作品、相关故事与成长时间线。产品支持拍摄或导入、语音与文字记录、分类整理、AI 美化、原图对比、私有同步及内容导出。',
   period: '独立产品 · 持续迭代',

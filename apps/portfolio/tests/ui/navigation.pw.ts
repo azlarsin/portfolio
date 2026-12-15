@@ -105,7 +105,8 @@ test('blocked browser storage does not prevent rendering or theme selection', as
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.goto('/')
-  await expect(page.locator('main h1')).toContainText('陈成')
+  await expect(page.locator('.site-wordmark')).toContainText('陈成')
+  await expect(page.locator('main h1')).toContainText('Layered Route')
   await page
     .locator('.topbar-preferences')
     .getByRole('button', { name: '深色', exact: true })
@@ -143,7 +144,7 @@ for (const width of [320, 390, 768, 1024, 1440]) {
         language,
       )
       await page.goto('/')
-      const selected = await page.locator('#selected-work-title').boundingBox()
+      const selected = await page.locator('.hero-actions button').boundingBox()
       expect(selected?.y).toBeLessThan(height - 20)
       for (const route of [
         '/',
@@ -173,3 +174,39 @@ for (const width of [320, 390, 768, 1024, 1440]) {
     }
   })
 }
+
+test('the three layers play on request and can pause, resume and replay', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference', colorScheme: 'light' })
+  await page.goto('/')
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+  const active = page.locator('.scene-layer.is-lit text')
+  await expect(active).toHaveText('用餐计划')
+  await page.getByRole('button', { name: '播放示意' }).click()
+  await page.getByRole('button', { name: '暂停' }).click()
+  await expect(active).toHaveText('查找客户')
+  await page.getByRole('button', { name: '继续' }).click()
+  await expect(active).toHaveText('客户详情')
+  await expect(active).toHaveText('用餐计划')
+  await page.getByRole('button', { name: '重新播放' }).click()
+  await expect(active).toHaveText('查找客户')
+  await page.getByRole('link', { name: '读案例' }).click()
+  await expect(page).toHaveURL(/work\/layered-agent$/)
+  await page.locator('.case-facts summary').click()
+  await expect(page.locator('.case-facts .tag-list')).toBeVisible()
+})
+
+test('reduced motion uses manual steps and explicit system preference survives reload', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'light' })
+  await page.goto('/')
+  await page.getByRole('button', { name: '播放示意' }).click()
+  await expect(page.locator('.scene-layer.is-lit text')).toHaveText('查找客户')
+  await page.getByRole('button', { name: '下一步' }).click()
+  await expect(page.locator('.scene-layer.is-lit text')).toHaveText('客户详情')
+  await page.getByRole('button', { name: '下一步' }).click()
+  await expect(page.locator('.scene-layer.is-lit text')).toHaveText('用餐计划')
+  await page.getByRole('button', { name: '系统', exact: true }).click()
+  await page.reload()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+})

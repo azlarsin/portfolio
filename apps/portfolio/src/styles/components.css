@@ -6,9 +6,9 @@
   gap: 8px;
   padding: 10px 17px;
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: var(--radius-small);
   font-size: 0.88rem;
-  font-weight: 690;
+  font-weight: 550;
   line-height: 1.2;
   cursor: pointer;
   transition:
@@ -55,7 +55,7 @@
   gap: 8px;
   color: var(--accent);
   font-size: 0.9rem;
-  font-weight: 700;
+  font-weight: 550;
 }
 
 .text-link span {
@@ -134,7 +134,7 @@
   gap: 2px;
   padding: 3px;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--radius-small);
   background: var(--surface-subtle);
 }
 
@@ -153,7 +153,7 @@
   min-height: 36px;
   place-items: center;
   padding: 4px 6px;
-  border-radius: 6px;
+  border-radius: var(--radius-small);
   background: transparent;
   color: var(--text-secondary);
   font-size: 0.7rem;
@@ -165,6 +165,23 @@
   background: var(--surface);
   color: var(--text);
   box-shadow: 0 1px 5px rgb(16 24 40 / 8%);
+}
+
+.topbar-preferences :is(.theme-toggle, .language-toggle) {
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+.topbar-preferences .theme-toggle {
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+  padding-left: 10px;
+}
+.topbar-preferences button { min-width: 30px; padding: 4px; color: var(--text-tertiary); }
+.topbar-preferences button[aria-pressed='true'], .topbar-preferences button:hover {
+  color: var(--accent);
+  box-shadow: none;
+  background: none;
 }
 
 /* System evolution — HTML/CSS only, deliberately schematic. */
@@ -220,7 +237,7 @@
   position: relative;
   display: grid;
   min-height: 82px;
-  grid-template-columns: 40px minmax(132px, 0.78fr) minmax(0, 1.22fr);
+  grid-template-columns: 40px minmax(0, 0.78fr) minmax(0, 1.22fr);
   align-items: center;
   gap: 16px;
   padding: 16px 8px;
@@ -481,7 +498,7 @@
   position: absolute;
   z-index: 1;
   top: 55px;
-  right: -5px;
+  right: 4px;
   width: 9px;
   height: 9px;
   border-top: 1px solid var(--accent);
@@ -534,7 +551,7 @@
 .editor-contracts span {
   padding: 6px 8px;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--radius-small);
   color: var(--text-secondary);
   font-size: 0.65rem;
 }
@@ -642,7 +659,7 @@
 .agent-pipeline-visual li::after {
   position: absolute;
   top: -4px;
-  right: -3px;
+  right: 3px;
   width: 7px;
   height: 7px;
   border-top: 1px solid var(--accent);
@@ -709,7 +726,7 @@
 .phone-timeline i {
   display: block;
   height: 28px;
-  border-radius: 6px;
+  border-radius: var(--radius-small);
   background: linear-gradient(90deg, var(--accent-soft) 38%, var(--line) 38%);
 }
 
@@ -929,7 +946,7 @@
 
 .demo-frame-heading > small {
   padding: 4px 7px;
-  border-radius: 6px;
+  border-radius: var(--radius-small);
   background: var(--accent-soft);
   color: var(--accent);
   font-size: 0.62rem;

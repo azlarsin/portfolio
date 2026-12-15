@@ -1,4 +1,4 @@
-import { flattenExperienceHighlights } from '../data/profile'
+import { ArrowRight } from 'lucide-react'
 import { AppLink } from '../components/common/AppLink'
 import { getLocalizedProfile } from '../data/localized'
 import { useLanguage } from '../i18n/LanguageContext'
@@ -23,8 +23,6 @@ const caseLinksByStart: Record<string, Array<{ to: string; label: ExperienceCase
   ],
 }
 
-const highlightLimit = [5, 6, 4]
-
 export function ExperiencePage() {
   const { language, copy } = useLanguage()
   const profile = getLocalizedProfile(language)
@@ -32,45 +30,22 @@ export function ExperiencePage() {
   return (
     <main className="page page-standard experience-page">
       <header className="page-intro">
-        <p className="eyebrow">{copy.experience.eyebrow}</p>
         <h1>{copy.experience.title}</h1>
-        <p className="page-lead">{copy.experience.lead}</p>
+        <AppLink className="text-link" to="/resume#pdf-preview">{copy.navigation.resume} <ArrowRight size={16} aria-hidden="true" /></AppLink>
       </header>
 
-      <ol className="growth-track" aria-label={copy.experience.growthLabel}>
-        {copy.experience.growth.map(([period, title, text]) => (
-          <li key={period}>
-            <span>{period}</span>
-            <strong>{title}</strong>
-            <p>{text}</p>
-          </li>
-        ))}
-      </ol>
-
       <section className="career-timeline" aria-label={copy.experience.timelineLabel}>
-        {profile.experience.map((experience, index) => {
-          const highlights = flattenExperienceHighlights(experience).slice(
-            0,
-            highlightLimit[index] ?? 3,
-          )
+        {profile.experience.map((experience) => {
           const caseLinks = caseLinksByStart[experience.start] || []
           return (
             <article key={`${experience.company}-${experience.start}`}>
               <div className="timeline-period">{experience.period}</div>
-              <div className="timeline-marker" aria-hidden="true" />
               <div className="timeline-content">
                 <header>
-                  <div>
-                    <h2>{experience.company}</h2>
-                    <p>{experience.role}</p>
-                  </div>
+                  <h2>{experience.company}</h2>
+                  <p>{experience.role}</p>
                 </header>
                 {experience.overview ? <p>{experience.overview}</p> : null}
-                <ul>
-                  {highlights.map((highlight) => (
-                    <li key={highlight}>{highlight}</li>
-                  ))}
-                </ul>
                 {experience.demoLink && (
                   <AppLink className="timeline-case-link" to={experience.demoLink.path}>
                     {experience.demoLink.label} <span aria-hidden="true">→</span>

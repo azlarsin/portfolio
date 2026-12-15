@@ -8,7 +8,7 @@ export const cocoWalletProject = {
   title: 'Coco Wallet：多链移动钱包与 DApp 容器',
   shortTitle: 'Coco Wallet',
   eyebrow: 'CROSS-PLATFORM WALLET DELIVERY',
-  summary: '覆盖助记词账户、资产收发、交易授权与 DApp 容器的 React Native 团队项目',
+  summary: '团队兼职项目。我负责移动端的资产收发、交易授权和部分原生功能。',
   thesis:
     'Coco Wallet 是 2018 年完成的团队兼职项目，覆盖 ETH、BCH 与 WHC 相关资产流程，以及运行链上应用的 DApp 容器。我是移动端核心贡献者之一，主要负责 React Native 钱包关键业务体验、交易授权状态流、WebView 联调和部分 iOS / Android 原生能力。',
   period: '2018 · 团队兼职项目',
@@ -74,7 +74,7 @@ export const cocoWalletProject = {
     },
     {
       id: 'native-capabilities',
-      title: '原生能力补齐',
+      title: '二维码识别、截图与分享',
       paragraphs: [
         '移动端还需要浏览器 JavaScript 之外的能力。我扩展了相册二维码识别、DApp 截图和微信、朋友圈、QQ 等分享能力，并持续处理 Android 状态栏、WebView 卡顿与 iOS 回调等双端问题。',
       ],

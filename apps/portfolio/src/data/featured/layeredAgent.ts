@@ -30,14 +30,12 @@ export const layeredAgentProject = {
   provenance: 'production',
   title: 'Layered Route × Agent：运营后台的自然语言操作 Agent',
   shortTitle: 'Layered Route × Agent',
-  summary:
-    '为美餐运营后台构建 Cmd+K 自然语言操作 Agent：操作图谱约束模型输出，执行器穿透叠层页面，自动生成的 E2E 用例负责回归；公开实验以合成数据重建了核心机制。',
+  summary: '输入自然语言指令，Agent 在客户端完成多步操作。',
   eyebrow: 'MEICAN AGENT PROTOTYPE / PUBLIC RECONSTRUCTION',
-  thesis:
-    '在美餐运营后台的叠层页面上，运营人员需要逐层点击才能到达深层配置。我设计并开发了一套自然语言操作 Agent：离线由 Agent 驱动浏览器爬取，生成描述页面与动作关系的 ActionGraph；在线时模型根据用户意图、操作图谱与当前页面动态生成 JSON 动作，前端提供页面操作并在当前叠层内逐步执行。公开仓库中的 Layered Route Lab 用合成数据重建了路由、行为清单与执行验证。',
-  period: '2026.03 美餐内部原型 · 公开重建持续研究',
+  thesis: '用户在 ⌘K 命令面板中输入自然语言指令。Agent 根据当前页面和操作图谱规划步骤，由客户端依次执行。',
+  period: '2026.03 · 美餐内部原型',
   role: '方案设计 · 核心开发 · 内部技术分享',
-  status: '内部原型已在沙箱环境验证 · 公开 Demo 全部使用合成数据',
+  status: '已在沙箱环境验证，未全量上线。公开演示使用合成订单。',
   technologies: [
     'LLM Structured Output',
     'ActionGraph',
@@ -104,19 +102,19 @@ export const layeredAgentProject = {
   chapters: [
     {
       id: 'problem',
-      title: '背景：叠层后台中的深层操作',
+      title: '地址没变，怎么找到下一层？',
       paragraphs: [
-        '美餐运营后台大量使用叠层页面（Presenter）：从客户详情进入用餐计划、人员或设置后，后续页面在原页面之上逐层叠加，较深的层级没有独立路由。完成一次配置检查，通常需要搜索客户、区分新旧两个系统版本、切换 Tab 并逐层点击。',
-        '目标是在不修改业务页面的前提下，让运营人员用一句自然语言直达目标页面或完成复合导航。前提是页面结构能被模型可靠理解，执行过程可观察、可回归。',
+        '从客户详情点进用餐计划，地址栏没变。新页面叠在旧页面上，底下的按钮也还在。只看网址，助手不知道已经到了哪一步。',
+        '我想在不改业务页面的前提下解决两个问题。助手得知道下一步能点什么，点完还得能判断自己有没有走对。',
       ],
       phase: '美餐 · 2026.03',
     },
     {
       id: 'action-graph',
-      title: 'ActionGraph：由 Agent 驱动爬取的操作图谱',
+      title: '把页面和点击顺序记成图',
       paragraphs: [
-        '最初方案通过截图与 OCR 生成平铺的 PageMap，只能识别可见文字，无法表达 Tab、Popover 与叠层之间的层级关系，维护成本也高。随后改为由 Puppeteer 自动登录并遍历页面，提取 DOM 状态，生成由节点和边组成的 ActionGraph。',
-        '爬取中的时序判断与异常处理交给 Agent：向它描述探索规则和约束，遇到叠层阻断、超时或内存问题时，由人工审核并补充规则。这比硬编码爬虫更容易迭代。',
+        '我最初用截图和 OCR 做了一张文字表。它能读出“设置”，却分不清这个按钮属于哪个标签或弹层。后来我用 Puppeteer 遍历页面，把每次点击和它打开的页面连成一张操作图谱（ActionGraph）。',
+        '我给 Agent 定好探索规则，由它判断页面何时加载完成。遇到弹层挡住操作、请求超时或内存不足，我再回看现场，补充规则。',
       ],
       bullets: [
         '页面节点：有路由变化，记录 URL 模板与子节点',
@@ -136,7 +134,7 @@ export const layeredAgentProject = {
     },
     {
       id: 'executor',
-      title: '执行器：限定作用域的文本寻址',
+      title: '只在最上层找按钮',
       paragraphs: [
         '叠层页面不会销毁下层 DOM，被遮盖的元素仍有真实布局尺寸，按 CSS 选择器或元素尺寸过滤都会命中旧页面。执行器先把作用域限定在最顶层叠层，再用 TreeWalker 扫描可见文本，找到目标后向上回溯到首次设置 cursor:pointer 的可点击容器。',
         '跨页面操作把指令序列化到 URL 参数，目标页由命令执行器解析、执行并清理参数。等待渲染时同时使用 MutationObserver 与轮询，以 settled 标志避免两条路径重复点击。',
@@ -150,7 +148,7 @@ export const layeredAgentProject = {
     },
     {
       id: 'share-url',
-      title: '逆向导航：无路由页面的分享链接',
+      title: '让分享链接重走一遍',
       paragraphs: [
         '深层叠层没有 URL，无法直接分享。分享时读取当前各层标题，在 ActionGraph 中反查得到“基础 URL + 点击序列”，编码为附带指令的链接；接收方打开后，由执行器逐步回放到目标页面。',
         '这一流程同样纳入 E2E：生成链接、在新页面加载、等待执行完成并截图对比。',
@@ -159,7 +157,7 @@ export const layeredAgentProject = {
     },
     {
       id: 'e2e',
-      title: '操作图谱驱动的动态 E2E 回归',
+      title: '从图谱生成回归测试',
       paragraphs: [
         '生成器读取操作图谱中的页面路径与目标动作，为切换标签、打开浮层、进入深层设置等操作生成自然语言指令和预期动作。测试运行器在浏览器中打开对应页面，通过 Cmd+K 输入指令，执行后记录结果和前后截图。',
         '当实际页面与预期不一致时，根据截图和执行结果复查动作定位与爬取路径。补全遗漏节点或修正路径后，从更新的图谱重新生成用例并回归，让测试覆盖随后台页面一起演进。',
@@ -168,7 +166,7 @@ export const layeredAgentProject = {
     },
     {
       id: 'lessons',
-      title: '方案演进与 AI 编码的边界',
+      title: '为什么搁置自动学习',
       paragraphs: [
         '方案经历 PageMap（OCR）→ Action System → ActionGraph → 模型接入 → 多步动作 → 分享链接六个阶段。“用户操作后自动提交 Skill”的学习机制实现了提交与人工审核服务，但操作路径缺乏规律、难以自动整理，最终搁置。',
         '图谱、提示词、命令面板、界面与测试代码的大部分由 AI 编码工具生成；方案调整、模型约束设计、边缘用例审核与优先级由我决定。例如工具最初建议按元素尺寸过滤隐藏元素，在叠层页面中无效，问题出在搜索范围。',
@@ -177,7 +175,7 @@ export const layeredAgentProject = {
     },
     {
       id: 'route-model',
-      title: '公开重建：分层路由与状态恢复',
+      title: '公开实验里的页面恢复',
       summary: 'URL 同时记录目标页面及可恢复的父子路径。',
       paragraphs: [
         '公开仓库中的 Layered Route Lab 以合成数据重建了这类问题。Lab 使用声明式路由树解析集合、实体、关系、记录和动作页面；刷新深链时，服务端按当前路径直接渲染完整父链，查询条件按路由模板保存。',
@@ -197,7 +195,7 @@ export const layeredAgentProject = {
     },
     {
       id: 'planning',
-      title: '受约束规划与类型化宿主命令',
+      title: '从指令到页面操作',
       paragraphs: [
         '本地索引先按实体、路由和动作缩小候选范围，再根据 Manifest 生成计划；公开 Demo 的主要流程不依赖在线模型。模型可辅助理解语义，但不能绕过参数与前置条件检查。',
         'Agent 不直接修改业务组件，也不伪造键盘事件，只发送 route.navigate、presenter.advance、modal.open 和 inspection.set 等类型化命令，由宿主按自身状态模型执行并返回结果。',
@@ -224,7 +222,7 @@ export const layeredAgentProject = {
     },
     {
       id: 'boundaries',
-      title: '公开边界',
+      title: '原型验证到了哪一步',
       paragraphs: [
         '美餐部分只描述本人负责的方案与工程结果，不展示内部页面、客户数据、接口或环境地址；内部原型未全量上线。公开 Demo 与行为图不连接美餐或任何真实系统。',
         '接入真实系统仍需处理权限、审计、写操作确认、失败补偿与模型成本。浏览器探索和 OCR 可以作为补充信息来源，但不能替代可验证的结构化行为清单。',
@@ -233,5 +231,5 @@ export const layeredAgentProject = {
     },
   ],
   provenanceNote:
-    '美餐部分来自本人负责的内部原型与技术分享，已脱敏。交互 Demo、行为图与统计来自本仓库的公开实验，数据全部为合成数据。',
+    '美餐部分来自本人负责的内部原型与技术分享，已脱敏。交互 Demo、行为图与统计来自公开实验，数据全部为合成数据。',
 } satisfies PortfolioProject

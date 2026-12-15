@@ -1,5 +1,5 @@
-import { ArrowLeft, ArrowUpRight } from 'lucide-react'
-import { AppLink } from '../components/common/AppLink'
+import { ArrowUpRight } from 'lucide-react'
+import { CaseHero } from '../components/case-study/CaseHero'
 import { ModelRouterDiagram } from '../components/case-study/ModelRouterDiagram'
 import { NextCase } from '../components/case-study/NextCase'
 import type { PortfolioProject } from '../data'
@@ -12,23 +12,16 @@ export function AgentModelRouterPage({ project }: { project: PortfolioProject })
 
   return (
     <main className="page model-case">
-      <header className="model-intro">
-        <AppLink className="case-breadcrumb" to="/#selected-work">
-          <ArrowLeft size={15} />{copy.navigation.selectedWork}
-        </AppLink>
-        <p className="model-byline">{project.period} · {project.status}</p>
-        <h1>{project.title}</h1>
-        <p className="model-outcome">{project.impact[0]}</p>
-      </header>
+      <CaseHero project={project} />
 
       <section id={design.id} data-case-section aria-labelledby="original-tree-title">
         <h2 id="original-tree-title">{design.title}</h2>
+        <p className="model-outcome">{project.impact[0]}</p>
         <ModelRouterDiagram original language={language} />
       </section>
 
       <section id={routing.id} data-case-section aria-labelledby="todo-flow-title">
         <h2 id="todo-flow-title">{routing.title}</h2>
-        <p className="model-caption">{project.thesis}</p>
         <ModelRouterDiagram language={language} />
       </section>
 

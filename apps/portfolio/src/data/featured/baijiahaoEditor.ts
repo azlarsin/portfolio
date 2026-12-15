@@ -7,20 +7,19 @@ export const baijiahaoEditorProject = {
   provenance: 'production',
   title: '百家号编辑器：从 UEditor 深度定制到内部复用包',
   shortTitle: '百家号编辑器',
-  summary: '将 UEditor 深度定制版本迁移为内部复用包，支持 React 与脚本接入，并保持既有插件兼容。',
+  summary: '我带领 3 位工程师把编辑器拆成独立的包，兼容旧插件，支持 React 和普通网页接入。',
   eyebrow: 'EDITOR PLATFORM EVOLUTION',
-  thesis:
-    '百家号图文编辑器基于 UEditor 1.4.3 深度定制。我担任内部开源负责人，设计整体方案与架构模块，带领 3 名工程师完成历史代码的迁移、清理和模块化，形成支持 React 与浏览器脚本接入的复用包。',
+  thesis: '百家号在 UEditor 1.4.3 上加了不少业务功能。我负责内部开源方案，带领 3 位工程师完成迁移、清理和模块化。旧插件可以继续用，其他团队也能单独接入编辑器。',
   period: '2019 · 百度生产项目',
   role: '开源负责人 · 整体方案与架构设计 · 带领 3 名工程师',
   status: '生产系统经历 · 内部复用方案 · 公开内容已脱敏',
   technologies: ['UEditor 1.4.3', 'React 16', 'JavaScript', 'Webpack 4', 'jQuery'],
   impact: [
     '作为内部开源负责人，设计整体方案、划分架构模块，并带领 3 名工程师完成相应模块开发。',
-    '在既有 UEditor 深度定制基础上持续交付话题插入、图片编辑与内容解析等业务能力。',
+    '在已有 UEditor 上开发和维护话题插入、图片编辑与内容解析插件。',
     '维护隔离的 BJH_UE 内核，并处理选区、粘贴、工具栏状态和多实例等富文本边界问题。',
-    '将业务仓库中的历史魔改代码迁移、裁剪和解耦，形成边界更清晰的 @baidu/bjh-editor 包。',
-    '保留既有 UEditor API 的兼容能力，同时支持 React import 与浏览器 script 两种接入形态。',
+    '迁移定制代码、清理产品依赖，将编辑器打包为 @baidu/bjh-editor。',
+    '兼容原有 UEditor API，支持 React import 和浏览器 script 接入。',
     '编写使用开源编辑器替换百家号线上图文编辑器的方案及代码。',
   ],
   scope: [
@@ -40,7 +39,7 @@ export const baijiahaoEditorProject = {
   chapters: [
     {
       id: 'legacy-baseline',
-      title: '从长期魔改的业务基线出发',
+      title: '已有的 UEditor 定制版本',
       paragraphs: [
         '百家号在 UEditor 1.4.3 上持续增加图文发布功能。编辑器已经包含图片、视频、音频、表格、话题、商品、小程序和内容辅助等业务扩展，同时存在多层样式覆盖、全局依赖和场景耦合。',
         '拆包前，我先把代码分成稳定内核、通用插件和业务专用模块，确定各自的迁移方式。',
@@ -52,7 +51,7 @@ export const baijiahaoEditorProject = {
       title: '富文本边界与业务插件',
       paragraphs: [
         '我参与话题插入、图片编辑和内容解析等能力的持续迭代。以话题插件为例，需要同时处理“#”触发搜索、浮层定位、选题插入、唯一性约束、粘贴过滤、选区恢复、工具栏状态和埋点。',
-        '这些工作沉淀了对光标、选区、焦点、异步浮层和不可编辑内容块的处理经验，也成为后来划分插件边界的重要依据。',
+        '后来划分插件职责时，我依据这些交互确定了光标、选区、焦点和不可编辑内容块的处理范围。',
       ],
       phase: '业务持续迭代',
     },

@@ -7,10 +7,9 @@ export const baiduMapWorkbenchProject = {
   provenance: 'production',
   title: '百度地图数据作业：复杂地图渲染与数据服务',
   shortTitle: '百度地图数据作业',
-  summary: '参与 SVG 地图作业前端开发，主导空间统计项目的整体设计、开发与持续迭代。',
+  summary: '我带领 5 名前端工程师开发地图作业工具，主导了空间统计系统的设计和开发。',
   eyebrow: 'MAP DATA WORKBENCH · PRODUCTION SYSTEM',
-  thesis:
-    '在百度带领 5 名前端工程师期间，我参与并负责地图数据作业方向的核心交付：前端侧在既有内部 SVG 地图体系上组织道路、轨迹、GPS 与业务标记等多类空间要素，处理图层装载、空间检索和复杂编辑交互；主导整个众源空间统计项目的设计、开发与持续迭代，并扩展 Python / PostgreSQL 作业与批量质检流程。',
+  thesis: '在百度，我带领 5 名前端工程师，在已有的 SVG 地图上开发道路编辑和质检工具。我还主导了空间统计系统的设计和开发，用它追踪从采集到验收各个环节的耗时。',
   period: '2017.11—2019.11 · 百度生产项目',
   role: '地图渲染与作业交互 · 数据服务设计 · 前端带队',
   status: '内部生产系统 · 公开内容已脱敏',
@@ -44,7 +43,7 @@ export const baiduMapWorkbenchProject = {
   ],
   facts: [
     { label: '系统', value: '百度地图内部数据采集与作业平台' },
-    { label: '两条主线', value: '复杂 SVG 地图渲染 · 后端与团队交付' },
+    { label: '负责范围', value: '地图编辑与质检 · 空间统计 · 前端团队管理' },
     { label: '职责', value: '核心开发 · 数据服务设计 · 5 人前端团队负责人' },
     { label: '时期', value: '2017.11—2019.11 · 百度' },
   ],
@@ -54,7 +53,7 @@ export const baiduMapWorkbenchProject = {
       title: '地图数据采集与质检',
       paragraphs: [
         '这段经历面向百度地图内部的数据采集、标注、质检与空间统计，不是消费端地图页面。系统需要把道路、轨迹、GPS、照片和多类业务标记放进同一作业上下文，同时把任务状态和统计结果连接到后端流程。',
-        '我的工作分为两条清晰主线：参与复杂地图作业前端的核心开发并带领前端团队交付；主导空间统计项目的整体设计、开发与持续迭代，并在既有 Python / PostgreSQL 作业平台中持续扩展批量质检与数据流程。',
+        '我带领地图作业前端团队，参与核心交互开发。我还主导空间统计系统的设计、开发和后续迭代，在已有的 Python / PostgreSQL 作业平台上扩展批量质检与数据处理。',
       ],
       phase: '百度生产项目',
     },
@@ -64,7 +63,7 @@ export const baiduMapWorkbenchProject = {
       summary: '在既有内部 SVG 地图体系上，以 Map、Layer、Feature、Element 分离地图状态、图层、业务语义与图形元素。',
       paragraphs: [
         '地图能力按 Map、Layer、Feature、Element 分层：Map 处理视口与坐标，Layer 负责装载和可见性，Feature 表达道路、轨迹、车道与交通设施等业务语义，Element 负责折线、多边形、文字和图标等 SVG 图形。',
-        '我在这一既有体系中参与核心作业能力开发，把参考路网、公共轨迹、GPS、网格、标注和质检信息组织为可组合图层。',
+        '我在内部 SVG 地图上开发作业图层，将参考路网、公共轨迹、GPS、网格、标注和质检信息组合显示。',
       ],
       bullets: [
         '渲染结构：Map → Layer → Feature → Element',
@@ -123,23 +122,23 @@ export const baiduMapWorkbenchProject = {
     },
     {
       id: 'team-delivery',
-      title: '带队交付：5 人前端团队与跨栈协作',
+      title: '5 人前端团队的工作分工',
       paragraphs: [
         '百度期间我带领 5 名前端工程师，项目范围覆盖地图数据作业、统计运营页面和百家号编辑器。我的工作既包含任务拆分、技术方案和代码评审，也包含关键地图交互及疑难问题的直接实现。',
-        '整个统计项目由我主导设计、开发并持续迭代，并在既有作业平台上持续实现 Python / PostgreSQL 业务能力。',
+        '除前端团队工作外，我主导统计项目的设计、开发和后续迭代，也在 Python / PostgreSQL 作业平台上开发批量质检。',
       ],
       phase: '前端负责人 · 跨栈交付',
     },
     {
       id: 'boundaries',
-      title: '证据与技术边界',
+      title: '地图底层与作业系统的分工',
       paragraphs: [
-        '公开案例依据本人履历、保留工程源码及可核对的代码版本记录整理，不展示内部页面、真实地图数据或未授权截图。地图渲染源码能够说明系统分层与交互复杂度，但缺少完整的原始版本记录，因此不宣称我独立从零实现整套地图底层。',
-        '保留的后端代码覆盖 PHP / Yii2、Python / Tornado、PostgreSQL / JSONB、MySQL 与 Elasticsearch 查询接入。Kafka 仅属于项目使用经验，不列为本案例的设计或建设成果；也不把 Elasticsearch 的使用表述为集群建设。',
+        '底层地图由百度内部团队共用。我在其上开发道路、轨迹和质检交互，并负责作业前端团队。公开示意图使用脱敏数据。',
+        '作业与统计服务使用 PHP / Yii2、Python / Tornado、PostgreSQL / JSONB 和 MySQL。用 Elasticsearch 查询状态日志。项目中也使用过 Kafka。',
       ],
       phase: '公开说明',
     },
   ],
   provenanceNote:
-    '本案例依据本人百度工作经历、保留工程源码与可核对的代码版本记录整理。地图渲染部分仅陈述本人参与和负责的作业前端范围，不把缺少完整历史归属的内部地图底层整体视为个人独立成果；后端与团队职责依据保留代码和履历表述。',
+    '案例依据项目源码、版本记录和本人履历整理。地图底层沿用内部已有系统，作业前端由我带队开发，空间统计系统由我主导设计和开发。',
 } satisfies PortfolioProject

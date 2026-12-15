@@ -49,11 +49,11 @@ finishes leaving.
 Every presenter also exposes `presenter.push()`, which runs the same operation
 as `Shift + N`.
 
-The route rail keeps the current URL route and route-less Presenters visible as
-one stack. In tiled 3D mode, each Presenter owns its own hit target; selecting a
-route Presenter or temporary Presenter calls `closeUntilUid()` and closes only
-the surfaces above that UID. On narrow screens the rail becomes a horizontal
-route strip and the tiled overview switches to one readable column.
+The expanded rail lists the full route tree. Fold the rail and click the count
+to see the current stack in order, including temporary Presenters and modals.
+Choose a layer to close the surfaces above it while keeping the rail folded.
+Escape or a click outside dismisses the list. On narrow screens the menu opens
+the route tree above the page.
 
 The Products and Product Orders pages render deterministic large lists and
 subscribe to the Presenter `willAppear`, `didAppear`, `willDisappear`, and

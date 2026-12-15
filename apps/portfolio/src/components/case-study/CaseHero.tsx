@@ -1,66 +1,47 @@
-import type { PortfolioProject } from '../../data'
-import { ProvenanceBadge } from '../common/ProvenanceBadge'
-import { TagList } from '../common/TagList'
-import { useLanguage } from '../../i18n/LanguageContext'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
+import { demoPlayerPath, type PortfolioProject } from '../../data'
+import { useLanguage } from '../../i18n/LanguageContext'
 import { AppLink } from '../common/AppLink'
-import { demoPlayerPath } from '../../data/demoExperiences'
+import { ProvenanceBadge } from '../common/ProvenanceBadge'
+import { CaseCover } from '../home/CaseCover'
+import { LayerScene } from '../home/LayerScene'
 
-export function CaseHero({
-  project,
-  compact = false,
-}: {
-  project: PortfolioProject
-  compact?: boolean
-}) {
+export function CaseHero({ project }: { project: PortfolioProject }) {
   const { copy } = useLanguage()
+  const archive = project.tier === 'archive'
+  const isAgent = project.slug === 'layered-agent'
+  const illustrated = isAgent || ['intelligent-workspace', 'telliary', 'agent-model-router'].includes(project.slug)
 
   return (
-    <header className={`case-hero ${compact ? 'case-hero--compact' : ''}`}>
-      <AppLink
-        className="case-breadcrumb"
-        to={compact ? '/archive' : '/#selected-work'}
-      >
+    <header className="case-hero">
+      <AppLink className="case-breadcrumb" to={archive ? '/archive' : '/#selected-work'}>
         <ArrowLeft size={15} aria-hidden="true" />
-        {compact ? copy.navigation.projects : copy.navigation.selectedWork}
+        {archive ? copy.navigation.projects : copy.navigation.selectedWork}
       </AppLink>
-      <ProvenanceBadge
-        provenance={project.provenance}
-        displayOverride={project.provenanceDisplay}
-      />
-      <p className="eyebrow">{project.eyebrow}</p>
-      <h1>{project.title}</h1>
-      <p className="case-thesis">{project.thesis}</p>
-      {project.demo ? (
-        <AppLink
-          className="button button-primary case-hero-demo"
-          to={demoPlayerPath(project.demo.experienceId)}
-        >
-          {copy.demo.openDemo}
-          <ArrowUpRight size={17} aria-hidden="true" />
-        </AppLink>
-      ) : null}
-      <dl className="case-meta">
+      <div className={illustrated ? 'case-opening illustrated' : 'case-opening'}>
         <div>
-          <dt>{copy.caseStudy.time}</dt>
-          <dd>{project.period}</dd>
+          <div className="case-byline">
+            <span>{project.period}</span>
+            <ProvenanceBadge
+              provenance={project.provenance}
+              displayOverride={project.provenanceDisplay}
+            />
+          </div>
+          <h1>
+            {isAgent ? <>Layered Route <span>× Agent</span></> :
+              illustrated ? project.shortTitle : project.title}
+          </h1>
+          <p className="case-thesis">{project.thesis}</p>
+          {project.demo && (
+            <AppLink className="button button-primary" to={demoPlayerPath(project.demo.experienceId)}>
+              {copy.demo.openDemo}
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </AppLink>
+          )}
+          <p className="case-status">{project.status}</p>
         </div>
-        <div>
-          <dt>{copy.caseStudy.role}</dt>
-          <dd>{project.role}</dd>
-        </div>
-        <div>
-          <dt>{copy.caseStudy.status}</dt>
-          <dd>{project.status}</dd>
-        </div>
-        <div>
-          <dt>{copy.caseStudy.scope}</dt>
-          <dd>{project.scope.slice(0, 2).join(' / ')}</dd>
-        </div>
-      </dl>
-      {project.technologies?.length ? (
-        <TagList tags={project.technologies} />
-      ) : null}
+        {isAgent ? <LayerScene /> : illustrated ? <CaseCover slug={project.slug} /> : null}
+      </div>
     </header>
   )
 }

@@ -1,74 +1,34 @@
+import { ArrowRight } from 'lucide-react'
 import { agentProjects, foundationProjects } from '../data'
-import { CapabilityList } from '../components/home/CapabilityList'
+import { getLocalizedProjects } from '../data/localized'
+import { AppLink } from '../components/common/AppLink'
 import { FeaturedCase } from '../components/home/FeaturedCase'
 import { HomeHero } from '../components/home/HomeHero'
-import { ProjectPlayground } from '../components/home/ProjectPlayground'
-import { getLocalizedProjects } from '../data/localized'
 import { useLanguage } from '../i18n/LanguageContext'
-
-function countLabel(start: number, length: number) {
-  const format = (value: number) => String(value).padStart(2, '0')
-  return `${format(start)} — ${format(start + length - 1)}`
-}
 
 export function HomePage() {
   const { language, copy } = useLanguage()
-  const agentWork = getLocalizedProjects(agentProjects, language)
-  const foundationWork = getLocalizedProjects(foundationProjects, language)
+  const others = getLocalizedProjects(agentProjects.slice(1), language)
+  const engineering = getLocalizedProjects(foundationProjects, language)
 
   return (
     <main className="page page-home">
       <HomeHero />
-      <section
-        id="selected-work"
-        className="home-section selected-work"
-        aria-labelledby="agent-work-title"
-      >
-        <div className="section-heading section-heading--split">
-          <div>
-            <p className="eyebrow">{copy.home.selectedEyebrow}</p>
-            <h2 id="agent-work-title">{copy.home.selectedTitle}</h2>
-          </div>
-          <span className="section-count">{countLabel(1, agentWork.length)}</span>
-        </div>
-        <div className="featured-work-list featured-work-list--agent">
-          {agentWork.map((project, index) => (
-            <FeaturedCase
-              key={project.slug}
-              project={project}
-              index={index + 1}
-              variant={index === 0 ? 'lead' : 'standard'}
-            />
-          ))}
-        </div>
+      <section className="home-section" aria-labelledby="agent-work-title">
+        <h2 id="agent-work-title">{copy.home.selectedTitle}</h2>
+        <ul className="project-grid">
+          {others.map(project => <FeaturedCase key={project.slug} project={project} />)}
+        </ul>
       </section>
-      <section
-        id="engineering-work"
-        className="home-section selected-work"
-        aria-labelledby="engineering-work-title"
-      >
-        <div className="section-heading section-heading--split">
-          <div>
-            <p className="eyebrow">{copy.home.foundationEyebrow}</p>
-            <h2 id="engineering-work-title">{copy.home.foundationTitle}</h2>
-          </div>
-          <span className="section-count">
-            {countLabel(agentWork.length + 1, foundationWork.length)}
-          </span>
-        </div>
-        <div className="featured-work-list featured-work-list--compact">
-          {foundationWork.map((project, index) => (
-            <FeaturedCase
-              key={project.slug}
-              project={project}
-              index={agentWork.length + index + 1}
-              variant="compact"
-            />
-          ))}
-        </div>
+      <section className="home-section" id="engineering-work" aria-labelledby="engineering-work-title">
+        <h2 id="engineering-work-title">{copy.home.foundationTitle}</h2>
+        <ul className="project-list">
+          {engineering.map(project => <FeaturedCase key={project.slug} project={project} compact />)}
+        </ul>
       </section>
-      <ProjectPlayground />
-      <CapabilityList />
+      <AppLink className="text-link archive-link" to="/archive">
+        {copy.home.allProjects} <ArrowRight size={16} aria-hidden="true" />
+      </AppLink>
     </main>
   )
 }

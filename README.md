@@ -13,14 +13,14 @@
 
 主站按阅读目的分成五层：
 
-1. **Overview**：定位、两组精选案例入口、个人项目 Demo 与能力范围。
+1. **Overview** 展示美餐后台的操作示意、其他三个 AI 项目及三个工程案例。
 2. **Selected Work**：七个完整案例，分两组。
    - **AI Agent 案例**（`agentProjects`，首页第一个案例通栏展示）
      - Layered Route × Agent：美餐运营后台自然语言操作 Agent 内部原型（ActionGraph、受约束模型输出、叠层执行器、E2E 回归），以及基于合成数据的公开重建 Demo。
      - 通用智能工作台：独立开发的多智能体对话前端与本地编排服务（AG-UI 事件适配、SSE 分层处理、待确认节点续跑），以及正在落地的 A2UI 规范。项目与公司名称不公开。
      - Telliary：独立开发的语音记录与问答应用（iOS / macOS / watchOS、LLM 网关、Agent 研发流程）。
      - Agent Model Router：自用的 Codex 模型路由器，按开发任务选择规划与实现模型。
-   - **工程案例**（`foundationProjects`，首页以紧凑卡片展示）
+   - **工程案例**（`foundationProjects`，首页按行展示）
      - 企业后台平台化：公开脱敏后的生产系统经历。
      - 百度地图数据作业：复杂 SVG 地图渲染、数据服务与团队交付。
      - 百家号编辑器：从 UEditor 深度定制到内部复用包的生产系统演进。
@@ -60,7 +60,9 @@
 | `/resume` | HTML / PDF 简历 | `pages/ResumePage.tsx`、`data/profile.json` |
 | `/not-found` | Not Found | `pages/NotFoundPage.tsx` |
 
-首页和项目档案中的交互入口统一进入 `/demo?experience=<typed-id>`。播放器只接受 `data/demoExperiences.ts` 中登记的有限 ID，不接受任意 `src` 或 `url` 查询参数；菜单、Guide、加载态和失败回退由 Portfolio 外层负责。Layered Route 的登记源会携带 `agent_demo=1&embed=1`，隐藏实验内部的重复 Guide，但保留 RouteRail 和实验控件。未知 ID 只显示安全状态，不加载 iframe。
+首页的三层操作示意用本地 SVG 绘制，可以暂停和重播。开启减少动态效果后，访客可以逐步查看。初次访问使用深色主题，也可选择浅色或跟随系统。
+
+首页和项目档案中的公开 Demo 链接统一进入 `/demo?experience=<typed-id>`。播放器只接受 `data/demoExperiences.ts` 中登记的有限 ID，不接受任意 `src` 或 `url` 查询参数；菜单、Guide、加载态和失败回退由 Portfolio 外层负责。Layered Route 的登记源会携带 `agent_demo=1&embed=1`，隐藏实验内部的重复 Guide，但保留 RouteRail 和实验控件。未知 ID 只显示安全状态，不加载 iframe。
 
 案例章节使用 `chapters[].id` 作为页内锚点，例如 `/work/layered-agent#behavior-manifest`。锚点也是侧边目录和历史链接迁移的稳定标识，修改时需要同步检查外部链接。
 
@@ -121,7 +123,7 @@ GitHub Pages 使用目录形式提供详情页，因此公开 canonical 与 site
 3. 在 `data/index.ts` 导入并加入 `agentProjects` 或 `foundationProjects`（`featuredProjects` 由二者拼接）；增减项目时同步调整 `order`。在 `data/navigation.ts` 加入精选案例顺序。
 4. 在 `app/router.ts` 添加 `/work/<slug>` 的路由和页面 metadata，并在主应用的路由渲染映射中接入该项目。
 5. 在 `components/layout/Sidebar.tsx` 更新对应分组（`agentWork` / `foundationWork`）与 `copy.navigation.selectedCases`；在 `components/case-study/NextCase.tsx` 的 `readingOrder` 更新案例阅读顺序。
-6. 为首页卡片提供明确视觉，并在 `components/home/FeaturedCase.tsx` 中按 slug 映射。不要让未知 slug 误用其他项目的视觉。
+6. 为首页卡片提供明确视觉，并在 `components/home/CaseCover.tsx` 中按 slug 映射。不要让未知 slug 误用其他项目的视觉。
 7. 如果项目曾使用旧 hash 地址，在 `app/legacyRoutes.ts` 增加精确迁移规则。
 8. 运行 `pnpm verify:local`，并逐一打开新路径、章节锚点、侧栏和下一案例链接。
 

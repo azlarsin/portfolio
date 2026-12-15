@@ -7,12 +7,12 @@ type ThemePreference = 'system' | 'light' | 'dark'
 const storageKey = 'portfolio-theme'
 const preferenceEvent = 'portfolio-theme-change'
 function readPreference(): ThemePreference {
-  if (typeof window === 'undefined') return 'system'
+  if (typeof window === 'undefined') return 'dark'
   try {
     const stored = window.localStorage.getItem(storageKey)
-    return stored === 'light' || stored === 'dark' ? stored : 'system'
+    return stored === 'light' || stored === 'system' ? stored : 'dark'
   } catch {
-    return 'system'
+    return 'dark'
   }
 }
 
@@ -29,7 +29,7 @@ function applyTheme(preference: ThemePreference) {
     'meta[name="theme-color"]',
   )
   if (themeColor)
-    themeColor.content = resolved === 'dark' ? '#151716' : '#fcfcfa'
+    themeColor.content = resolved === 'dark' ? '#121314' : '#faf9f7'
 }
 
 export function ThemeToggle() {
@@ -43,9 +43,9 @@ export function ThemeToggle() {
     const syncStorage = (event: StorageEvent) => {
       if (event.key !== storageKey && event.key !== null) return
       setPreference(
-        event.newValue === 'light' || event.newValue === 'dark'
+        event.newValue === 'light' || event.newValue === 'system'
           ? event.newValue
-          : 'system',
+          : 'dark',
       )
     }
     window.addEventListener(preferenceEvent, syncLocal)
@@ -67,8 +67,7 @@ export function ThemeToggle() {
   const setTheme = (next: ThemePreference) => {
     setPreference(next)
     try {
-      if (next === 'system') window.localStorage.removeItem(storageKey)
-      else window.localStorage.setItem(storageKey, next)
+      window.localStorage.setItem(storageKey, next)
     } catch {
       // The in-memory preference remains usable when storage is unavailable.
     }

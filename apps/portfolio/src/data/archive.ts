@@ -12,7 +12,7 @@ const pokeProject = {
   title: 'Poke：高保真移动原型编辑器',
   shortTitle: 'Poke',
   eyebrow: 'EARLY PRODUCT WORK',
-  summary: '高保真移动原型编辑器，支持图层编辑、交互配置、项目序列化与移动端预览。',
+  summary: '画出页面，给图层加上手势和跳转，拿手机试一遍。',
   thesis:
     'Poke 是我在 2016–2018 年独立设计和开发的高保真移动原型编辑器。用户可以绘制页面、管理图层，为点击或滑动配置状态变化和页面跳转，并在网页或 Electron 桌面端实时预览。',
   period: '2016–2018 · 早期个人作品',
@@ -123,7 +123,7 @@ const dataViewProject = {
   title: '32:9 实时数据大屏',
   shortTitle: 'DataView',
   eyebrow: 'DATA VISUALIZATION DELIVERY',
-  summary: '纯前端实现的超宽屏监测、筛选与动态图形系统',
+  summary: '为 32∶9 大屏开发的监测界面。筛选数据时，地图和图表同步更新。',
   thesis:
     '该项目由本人独立完成前端开发，面向 7680 × 2160 双宽屏展示监测指标、排行、趋势和节点分布。首版读取本地数据，可直接部署为静态页面；公开 Demo 使用合成数据重建主要交互。',
   period: '2020–2021 · 独立兼职项目',
@@ -208,7 +208,7 @@ const turntableProject = {
   title: 'Turntable Motion Lab',
   shortTitle: 'Turntable',
   eyebrow: 'MOTION EXPERIMENT',
-  summary: '基于 SVG 几何与弹簧模型的数据驱动转盘动效',
+  summary: '用 SVG 和弹簧模型让转盘在数据变化时平滑过渡。',
   thesis:
     '一个用 SVG 和弹簧模型驱动的转盘动效实验。数据变化时，扇区会重新计算并连续过渡；新增、删除或用户打断动画后，整体运动仍保持连贯。',
   period: '2018 · 个人技术作品',
@@ -274,7 +274,7 @@ const merchantCommerceProject = {
   title: '移动电商系统：Android 客户端、运营后台与订单服务',
   shortTitle: '移动电商系统',
   eyebrow: 'INDEPENDENT FULL-STACK PROJECT / ARCHIVE',
-  summary: '独立实现的 Flutter Android 客户端、React 运营后台与 Go 订单服务全栈项目',
+  summary: '我独立开发了 Android 客户端、运营后台和订单服务。',
   thesis:
     '这是一个 2024.07—2025.06 的独立全栈项目归档。公开内容仅根据保留源码与提交历史说明 Flutter Android 购物端、React 运营后台、Go 服务及容器化运行组合的实现范围；不连接历史服务，也不公开真实记录或部署细节。',
   period: '2024.07—2025.06 · 独立全栈项目（仓库记录）',
@@ -295,9 +295,9 @@ const merchantCommerceProject = {
     'Nginx',
   ],
   impact: [
-    '独立实现 Flutter Android 购物端、React 运营后台与 Go API 的端到端协作边界。',
-    '覆盖商品目录、搜索、商品、购物车、地址、账号与订单流程，以及运营管理、物流、短信和 WebSocket 支持等已留存实现范围。',
-    '保留实现使用 Docker Compose、MySQL、Redis 与 Nginx 组成容器化运行组合；公开案例不披露环境配置。',
+    '独立开发 Flutter Android 购物端、React 运营后台和 Go API，并完成三端联调。',
+    '实现商品目录与搜索、购物车、收货地址、账号和订单管理，并接入物流查询、短信和 WebSocket 客服。',
+    '用 Docker Compose 部署服务，使用 MySQL、Redis 和 Nginx。',
   ],
   scope: [
     'Android 端商品目录、搜索、商品、购物车、地址、账号与订单流程',
@@ -389,7 +389,7 @@ const bezierProject = {
   title: 'Bezier Easing Picker',
   shortTitle: 'Bezier',
   eyebrow: 'REUSABLE COMPONENT',
-  summary: '可视化编辑和预览 cubic-bezier 缓动曲线',
+  summary: '从 Poke 里拆出的曲线编辑器。拖动控制点，实时预览速度变化。',
   thesis:
     '一个可视化 cubic-bezier 编辑器。选择预设或拖动控制点后，曲线、参数和运动预览会同步变化，结果通过 onChange 返回。',
   period: '2017 · 从 Poke 抽离',
@@ -460,9 +460,9 @@ const irregularShapeLayoutProject = {
   title: '不规则形状布局：采样几何与有界搜索实验',
   shortTitle: '不规则形状布局',
   eyebrow: 'PUBLIC RECONSTRUCTION / GEOMETRY STUDY',
-  summary: '以合成 SVG 轮廓检查边界采样、径向距离搜索与邻角细化的公开重建实验',
+  summary: '用合成轮廓重做餐品排版实验，观察间距和角度如何影响布局。',
   thesis:
-    '2025.04—2025.05 的未完成内部原型中，我实现了计算部分的探索：沿预期由上游提供的裁切 SVG 边界采样，估计最小距离，以有界距离搜索进行径向放置，再以有界的粗到细搜索细化相邻角度。当前页面是全新、独立的公开重建实验，只使用确定性合成形状，不复现历史实现或声称产品算法、上游裁切或模型能力。',
+    '2025 年 4 至 5 月，我在餐品排版原型中负责几何计算。以上游裁切的 SVG 为输入，采样边界、估算间距、搜索径向位置，再细调相邻形状的角度。原型未完成，公开版按相同思路重新实现，使用合成轮廓演示。',
   period: '2025.04—2025.05 · 未完成内部原型 / 公开重建',
   role: '计算部分探索 · SVG 边界采样 · 径向放置与角度细化',
   status: '未完成内部原型 · 当前为独立 clean-room 公开实验',
@@ -505,8 +505,8 @@ const irregularShapeLayoutProject = {
       id: 'problem-input-contract',
       title: '问题与输入契约',
       paragraphs: [
-        '原始概念假定上游模型提供裁切后的 SVG 路径；计算层再根据这些轮廓安排位置。我只实现和探索了后者，不将上游裁切、模型层或完整 UX / 产品算法归为本人工作。',
-        '公开 Lab 从中心形状预设出发，以外轮廓种子确定地生成合成异形轮廓，仅用于展示上述采样几何与摆放研究，不将抽象轮廓冒充真实餐盘或包装，也不生成最终宣传图。它不包含上游裁切、模型实现或产品算法，也不复现历史素材、界面或代码。',
+        '原始概念假定上游模型提供裁切后的 SVG 路径；计算层再根据这些轮廓安排位置。我负责轮廓摆放的计算，图像裁切由上游提供。',
+        '公开实验根据中心形状和随机种子生成合成轮廓，演示采样、摆放和角度调整。同一种子生成相同轮廓。原型所需的上游图像裁切不在实验范围内。',
       ],
       phase: '计算探索 / 公开重建',
     },
@@ -541,23 +541,23 @@ const irregularShapeLayoutProject = {
       id: 'diagnostics-public-reconstruction',
       title: '诊断与公开重建',
       paragraphs: [
-        '实验报告实测最小间隙、迭代次数、耗时与诚实的收敛状态。调试叠层显示边界样本、最近点对、径向射线与界限，以及 SVG 视口和裁切提示。',
+        '实验报告实测最小间隙、迭代次数、耗时和收敛状态。调试叠层显示边界样本、最近点对、径向射线与界限，以及 SVG 视口和裁切提示。',
         '可选开启计算 / 搜索动画，按所选速度显示当前公开算法的搜索检查点；动画是全新的 clean-room 可视化，和即时模式共享同一确定性计算与结果，不复现或还原历史内部代码、界面、节奏或速度。',
       ],
       phase: '公开实验',
     },
     {
       id: 'unfinished-boundary',
-      title: '未完成边界',
+      title: '原型进度',
       paragraphs: [
-        '历史跟踪的工作在未完成状态停止；这里不推测原因，也不把探索性计算描述为已交付的完整系统。',
+        '原型完成了轮廓采样和摆放计算，完整的宣传图制作流程未完成。',
         '可见布局即使没有完全收敛仍可用于检查近似几何，但应结合采样密度、重叠守卫、裁切提示和迭代上限理解其结果。',
       ],
       phase: '边界说明',
     },
   ],
   provenanceNote:
-    '此条目区分 2025.04—2025.05 未完成内部原型中的计算探索与当前原创 clean-room 公开重建。公开 Lab 仅使用确定性合成 SVG 形状，保留采样、径向搜索和角度细化的研究性说明；不包含或暗示历史界面、代码、品牌、素材、上游裁切或模型能力，也不宣称完整 UX / 产品算法或全局最优结果。',
+    '内部原型未完成。我负责其中的轮廓采样和位置、角度搜索。公开版独立重建这部分计算，只展示合成 SVG 形状。',
 } satisfies PortfolioProject
 
 export const archiveProjects: PortfolioProject[] = [
