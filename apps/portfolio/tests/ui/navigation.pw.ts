@@ -1,18 +1,57 @@
 import { test, expect } from '@playwright/test'
+import { readFile } from 'node:fs/promises'
 
-test('the résumé preview and contact download use their respective PDFs', async ({ page }) => {
+const resumeFiles = {
+  contact: '陈成-AI-Agent应用研发工程师-简历.pdf',
+  preview: 'chen-cheng-ai-agent-preview.pdf',
+  previous: 'resume-public.pdf',
+}
+
+const resumeBytes = (file: string) =>
+  readFile(new URL(`../../../../output/pdf/${file}`, import.meta.url))
+
+test('the résumé opens the new redacted preview and keeps both downloads distinct', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'pdfViewerEnabled', { value: true }))
   await page.goto('/resume#pdf-preview')
   const previewLink = page.getByRole('link', { name: '新窗口预览' })
-  await expect(previewLink).toHaveAttribute('href', /resume-preview[^/]*\.pdf$/)
   const previewUrl = await previewLink.getAttribute('href')
   const embedded = page.locator('#pdf-preview-content object')
   await expect(embedded).toHaveAttribute('data', `${previewUrl}#zoom=page-width`)
   await expect(embedded.locator('a')).toHaveAttribute('href', previewUrl!)
+  const response = await page.request.get(previewUrl!)
+  expect(await response.body()).toEqual(await resumeBytes(resumeFiles.preview))
 
-  const download = page.getByRole('link', { name: '下载含联系方式的简历' })
-  await expect(download).toHaveAttribute('href', /resume-public[^/]*\.pdf$/)
-  const [file] = await Promise.all([page.waitForEvent('download'), download.click()])
-  expect(await file.failure()).toBeNull()
+  for (const [name, file, filename] of [
+    ['下载简历 PDF', resumeFiles.contact, resumeFiles.contact],
+    ['下载旧版（前端与全栈）', resumeFiles.previous, '陈成-前端技术负责人-全栈工程师-简历.pdf'],
+  ]) {
+    const link = page.getByRole('link', { name, exact: true })
+    await expect(link).toBeInViewport()
+    const [download] = await Promise.all([page.waitForEvent('download'), link.click()])
+    expect(download.suggestedFilename()).toBe(filename)
+    expect(await readFile(await download.path())).toEqual(await resumeBytes(file))
+  }
+  await page.getByRole('button', { name: '在线阅读' }).click()
+  await expect(embedded).toHaveCount(0)
+  await expect(page.locator('#resume-text')).toContainText('独立设计并开发对话前端、多智能体编排与任务调度服务')
+  await page.getByRole('button', { name: 'PDF 预览' }).click()
+  await expect(embedded).toBeVisible()
+})
+
+test('the mobile résumé and browsers without a PDF viewer open the current web edition', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'pdfViewerEnabled', { value: false }))
+  await page.goto('/resume#pdf-preview')
+  await expect(page.locator('#resume-text')).toBeVisible()
+  await expect(page.locator('object')).toHaveCount(0)
+  await page.setViewportSize({ width: 375, height: 812 })
+  await expect(page.getByRole('link', { name: '预览 PDF' })).toHaveAttribute('href', /chen-cheng-ai-agent-preview/)
+  await expect(page.locator('.resume-actions a')).toHaveCount(2)
+  await expect(page.locator('.resume-previous')).toBeInViewport()
+  await page.addInitScript(() => localStorage.setItem('portfolio-language', 'en'))
+  await page.goto('/resume')
+  await expect(page.getByRole('link', { name: 'Download résumé PDF' })).toHaveAttribute('download', 'Chen-Cheng-AI-Agent-Engineer-Resume-CN.pdf')
+  await expect(page.getByRole('link', { name: /Earlier PDF/ })).toHaveAttribute('download', 'Chen-Cheng-Frontend-Tech-Lead-Resume-CN.pdf')
+  await expect(page.locator('#resume-text')).toContainText('task scheduling')
 })
 
 test('mobile navigation contains focus, restores it on dismissal, and closes on resize', async ({

@@ -18,7 +18,7 @@
     "dev:portfolio": "pnpm --filter @portfolio/web dev",
     "dev:blog": "pnpm --filter @azlar/blog dev",
     "dev:layered-route-lab": "pnpm --filter layered-route-lab dev",
-    "resume:generate": "python3 scripts/generate_public_resume.py",
+    "resume:generate": "python3 -B scripts/generate_agent_resume.py",
     "build": "pnpm --recursive --if-present run build",
     "build:static-site": "pnpm --filter layered-route-lab build:static && node scripts/stage-static-demo.mjs && pnpm --filter @portfolio/web build && node scripts/create-spa-fallback.mjs && pnpm --filter @portfolio/web test:built",
     "build:github-pages": "VITE_LAYERED_ROUTE_LAB_URL=https://me.azlar.cc/demos/layered-route-lab pnpm run build:static-site",

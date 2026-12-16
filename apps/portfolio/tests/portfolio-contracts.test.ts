@@ -309,13 +309,9 @@ describe('portfolio acceptance contracts', () => {
     const resumePagePath = fileURLToPath(
       new URL('../src/pages/ResumePage.tsx', import.meta.url),
     )
-    const generatorPath = fileURLToPath(
-      new URL('../../../scripts/generate_public_resume.py', import.meta.url),
-    )
     const home = renderPortfolioRoute('/').body
     const sidebar = readFileSync(sidebarPath, 'utf8')
     const resumePage = readFileSync(resumePagePath, 'utf8')
-    const generator = readFileSync(generatorPath, 'utf8')
 
     expect(profile.contact.website).toBe('https://me.azlar.cc')
     expect(home).toContain('href="/resume#pdf-preview"')
@@ -333,9 +329,22 @@ describe('portfolio acceptance contracts', () => {
       resumePage.lastIndexOf('resume-website'),
     )
     expect(resumePage).toContain('profile.contact.website')
-    expect(generator).toContain('contact["website"]')
-    expect(generator).not.toContain('More:')
-    expect(generator).toContain('drawCentredString(A4[0] / 2, 13 * mm, website)')
+  })
+
+  it('renders the current AI Agent résumé, keeps the previous download quiet and omits contact details', () => {
+    const body = renderPortfolioRoute('/resume').body.split('<main')[1].split('</main>')[0]
+    expect(body).toContain('AI Agent 应用研发工程师')
+    expect(body).toContain('独立设计并开发对话前端、多智能体编排与任务调度服务')
+    expect(body).toContain('并行调度')
+    expect(body).toContain('向量检索')
+    expect(body).toContain('多智能体自测框架')
+    expect(body).not.toContain('**')
+    expect(body).not.toContain(profile.contact.email)
+    expect(body).not.toContain(profile.contact.phone)
+    expect(body.match(/ download=/g)).toHaveLength(2)
+    expect(body.match(/button-primary/g)).toHaveLength(1)
+    expect(body).toContain('download="陈成-AI-Agent应用研发工程师-简历.pdf"')
+    expect(body).toContain('下载旧版（前端与全栈）')
   })
 
   it('2. resolves every unknown path to an explicit NotFound route', () => {
@@ -453,6 +462,8 @@ describe('portfolio acceptance contracts', () => {
     const repoRoot = fileURLToPath(new URL('../../../', import.meta.url))
     const publicSources = [
       'apps/portfolio/src/data/profile.json',
+      'apps/portfolio/src/data/agentResume.json',
+      'apps/portfolio/src/data/translations/agentResume.en.ts',
       'apps/portfolio/src/data/translations/profile.en.ts',
       'apps/portfolio/src/data/translations/projects.en.ts',
       'apps/portfolio/src/data/featured/intelligentWorkspace.ts',

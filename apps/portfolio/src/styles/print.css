@@ -14,10 +14,11 @@
     --accent-soft: #eef2ff;
   }
 
-  .resume-page details::details-content,
   .case-facts::details-content { content-visibility: visible; }
 
-  .resume-page summary,
+  .resume-toolbar,
+  .resume-website,
+  .resume-kicker,
   .pdf-preview,
   .site-sidebar,
   .site-topbar,
@@ -51,6 +52,11 @@
   .case-body-layout {
     display: block;
   }
+
+  .resume-page, #resume-text[hidden] { display: block; }
+  .resume-page .resume-intro { position: static; }
+  .resume-page h2, .resume-entry { break-after: avoid; }
+  .resume-project, .resume-page li { break-inside: avoid; }
 
   .case-chapter,
   .career-timeline article,

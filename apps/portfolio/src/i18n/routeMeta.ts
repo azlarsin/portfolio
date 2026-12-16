@@ -105,7 +105,7 @@ const englishRouteMeta: Record<RouteId, RouteMeta> = {
   resume: {
     title: 'Résumé | Chen Cheng',
     description:
-      'Chen Cheng’s AI agent engineering, frontend leadership, full-stack delivery experience, core strengths, and public résumé.',
+      'Chen Cheng’s résumé covers chat interfaces, multi-agent orchestration, task scheduling and enterprise applications. Read online or download the Chinese PDF.',
   },
   'not-found': {
     title: 'Page Not Found | Chen Cheng Portfolio',

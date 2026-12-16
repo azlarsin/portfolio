@@ -179,7 +179,7 @@ export const ROUTES = {
     path: '/resume',
     meta: {
       title: '个人简历｜陈成',
-      description: '陈成的 AI Agent 应用研发、前端技术负责人与全栈交付经历、核心能力与公开版简历。',
+      description: '陈成的 AI Agent 应用研发简历，介绍对话前端、多智能体编排、任务调度与企业后台架构经验，提供在线阅读和 PDF 下载。',
     },
   },
   NOT_FOUND: {

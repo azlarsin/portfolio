@@ -57,7 +57,7 @@
 | `/archive/merchant-commerce` | 移动电商独立全栈项目档案（公开脱敏） | `data/archive.ts` |
 | `/archive/irregular-shape-layout` | 不规则形状布局实验（公开 clean-room 重建） | `data/archive.ts` |
 | `/demo?experience=<typed-id>` | 统一全窗口交互体验播放器 | `pages/DemoPlayerPage.tsx`、`data/demoExperiences.ts` |
-| `/resume` | HTML / PDF 简历 | `pages/ResumePage.tsx`、`data/profile.json` |
+| `/resume` | AI Agent 应用研发简历与旧版下载 | `pages/ResumePage.tsx`、`data/agentResume.json`、`data/resume.ts` |
 | `/not-found` | Not Found | `pages/NotFoundPage.tsx` |
 
 首页演示使用 Layered Route Lab 的合成餐单。悬停在播放按钮上或点下拉箭头，可选择查午餐、合计餐费或核对退款。选中后自动播放，点主按钮可重播。三条路径分别有三层、两层和四层，第二层切换餐次，第三层切换订单相关页面。下方三个 AI 项目的封面默认暂停，悬停播放，触屏可点按控制。开启减少动态效果后，主示意图改为逐步查看，封面只在手动播放时动起来。
@@ -184,14 +184,12 @@ Featured 的数量和首页叙事是有意控制的。新增前应确认它是�
 
 ## Profile 与公开版 PDF
 
-`apps/portfolio/src/data/profile.json` 是个人资料、职业经历和技能的单一事实源：
+网站默认展示 AI Agent 应用研发版。手机和不支持内嵌 PDF 的浏览器优先显示网页正文，桌面端可切换在线阅读和 PDF 预览。预览文件隐藏手机和邮箱，下载文件包含联系方式。
 
-- `data/profile.ts` 提供 TypeScript 类型与经历要点展开函数。
-- Experience、Resume 和全站页脚直接读取同一份 JSON。
-- `scripts/generate_public_resume.py` 读取同一 JSON，应用 `scripts/resume-additions.json` 中仅用于投递的核心能力表述、经历要点与近期经历，生成网页预览和下载用的两份 PDF。
-- `data/resume.ts` 将内嵌与新窗口预览指向 `resume-preview.pdf`，下载按钮指向含联系方式的 `resume-public.pdf`。
-
-公开页面履历维护在 `profile.json`；仅用于 PDF 的履历补充维护在 `scripts/resume-additions.json`，不修改 portfolio 页面内容。修改后重新生成 PDF 并检查排版，不直接编辑 PDF 产物。
+- `apps/portfolio/src/data/profile.json` 提供姓名、教育背景、任职信息与联系方式。
+- `apps/portfolio/src/data/agentResume.json` 是中文网页正文与两份新版 PDF 共用的内容。`data/translations/agentResume.en.ts` 提供英文网页正文。
+- `scripts/generate_agent_resume.py` 生成新版 PDF。`data/resume.ts` 登记预览、下载和旧版入口。
+- 旧版前端与全栈简历保留在 `output/pdf/resume-public.pdf`。常规生成命令不修改旧版，旧脚本 `scripts/generate_public_resume.py` 和 `scripts/resume-additions.json` 仅供历史版本维护。
 
 生成 PDF 需要 Python 3、ReportLab 和可用的中文字体：
 
@@ -205,11 +203,11 @@ RESUME_FONT_BOLD=/absolute/path/to/bold.ttf \
 pnpm resume:generate
 ```
 
-环境变量未设置时，脚本会依次检查内置的 macOS 和常见 Linux 字体候选；全部不可用时会列出检查过的路径并退出。生成结果固定写入：
+环境变量未设置时，脚本会依次检查内置的 macOS 和常见 Linux 字体候选；全部不可用时会列出检查过的路径并退出。新版生成结果保存在以下路径。
 
 ```text
-output/pdf/resume-preview.pdf
-output/pdf/resume-public.pdf
+output/pdf/chen-cheng-ai-agent-preview.pdf
+output/pdf/陈成-AI-Agent应用研发工程师-简历.pdf
 ```
 
 生成后应把 PDF 渲染为图片检查分页、字体、重叠和裁切，再提交稳定产物。Server 只部署仓库中的 PDF，不在启动或请求期间运行生成脚本。
