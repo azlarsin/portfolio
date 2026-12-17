@@ -85,9 +85,14 @@ runtime verifies the complete URL, top Presenter, reconstructed depth,
 inspection mode, aggregation invariants, employee-order relationship, and
 focused item before reporting success.
 
-During execution, every plan step remains active for at least 500 ms. Deep-link
-actions traverse the computed parent route chain one level at a time, so each
-Presenter completes its entrance before the next Presenter is mounted.
+Confirming a navigation task clears the previous stack, temporary pages,
+modals and cached filters. The new run starts at its own root (Products or
+Employees), even when repeating a task. Reviewing a plan, clarifying a
+command or inspecting the current stack leaves the pages in place.
+
+With step animation enabled, each step stays active for at least 500 ms.
+Deep links open one layer at a time. The run shares one browser history
+entry across the intermediate pages.
 
 The sidecar never mutates the host's route or surface arrays directly. It sends
 typed route, Presenter, Modal, and inspection commands over a narrow in-page

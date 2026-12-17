@@ -193,6 +193,7 @@ export default function App({
   const [agentPlaybackMode, setAgentPlaybackMode] =
     useState<AgentPlaybackMode>("paced");
   const [agentRunning, setAgentRunning] = useState(false);
+  const [taskStackKey, setTaskStackKey] = useState("initial");
   const [behaviorGraphOpen, setBehaviorGraphOpen] = useState(false);
   useEffect(connectPlayerLocation, []);
   useEffect(() => {
@@ -729,6 +730,32 @@ export default function App({
         : APP_NORMAL_SETTLE_MS;
       try {
         switch (request.command.type) {
+          case "task.start": {
+            const { target } = request.command;
+            if (!resolveRoute(target)) {
+              throw new Error("宿主 App 无法解析任务目标");
+            }
+            // Cancel any pending close before remounting even a shared root.
+            pendingPresenterNavigationRef.current = null;
+            leavingPresenterPathRef.current = null;
+            leavingPushedPresenterIdRef.current = null;
+            pendingPresenterDepthRef.current = null;
+            pendingPresenterHistoryStepsRef.current = 0;
+            presenterCloseCameFromPopRef.current = false;
+            ignoreNextOverlayPopRef.current = false;
+            setLeavingPresenterPath(null);
+            setLeavingPushedPresenterId(null);
+            queryStringCacheMapRef.current = {};
+            setInspectionMode("off");
+            setTaskStackKey(request.requestId);
+
+            // Reserve one history entry for the whole run, including its root.
+            const [root] = buildRouteStack(target);
+            const replay = getRouteLocationFromBrowserUrl() === target;
+            commitNavigation(root.path, replay ? "replace" : "push");
+            settleDuration = 0;
+            break;
+          }
           case "route.navigate": {
             if (!resolveRoute(request.command.target)) {
               throw new Error("宿主 App 无法解析目标路由");
@@ -1092,6 +1119,7 @@ export default function App({
           )}
 
           <div
+            key={taskStackKey}
             className="stage"
             data-d3={d3}
             data-d3-mode={inspectionMode}

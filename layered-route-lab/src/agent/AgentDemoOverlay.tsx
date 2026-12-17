@@ -75,33 +75,12 @@ function readRuntimeSnapshot() {
 function buildProgressiveNavigationTargets(target: string) {
   const url = new URL(target, window.location.origin);
   const routeStack = buildRouteStack(url.pathname);
-  const mountedPaths = Array.from(
-    document.querySelectorAll<HTMLElement>(
-      '.presenter[data-reconstructible="true"]:not([data-leaving="true"])',
-    ),
-  ).map((presenter) => presenter.dataset.surfaceId || "");
-  let sharedDepth = 0;
-  while (
-    sharedDepth < routeStack.length &&
-    mountedPaths[sharedDepth] === routeStack[sharedDepth].path
-  ) {
-    sharedDepth += 1;
-  }
-  const pendingRoutes = routeStack.slice(sharedDepth);
-  const routesToReveal = pendingRoutes.length
-    ? pendingRoutes
-    : [routeStack[routeStack.length - 1]];
-
-  return routesToReveal.map((route, index) =>
-    index === routesToReveal.length - 1
-      ? `${route.path}${url.search}`
-      : route.path,
-  );
+  // task.start already mounted this branch's root. Only the final page gets filters.
+  return [...routeStack.slice(1, -1).map((route) => route.path), target];
 }
 
 async function dispatchSingleLabNavigation(
   target: string,
-  mode: "push" | "replace",
   getStepDelay: () => number,
 ) {
   const startedAt = window.performance.now();
@@ -121,7 +100,7 @@ async function dispatchSingleLabNavigation(
   await sendLabAppCommand({
     type: "route.navigate",
     target: expectedLocation,
-    mode,
+    mode: "replace",
   });
   let snapshot = readRuntimeSnapshot();
   const convergenceDeadline = window.performance.now() + 1_200;
@@ -158,12 +137,8 @@ async function dispatchLabNavigation(
   getStepDelay: () => number,
 ) {
   const routeTargets = buildProgressiveNavigationTargets(target);
-  for (let index = 0; index < routeTargets.length; index += 1) {
-    await dispatchSingleLabNavigation(
-      routeTargets[index],
-      index === 0 ? "push" : "replace",
-      getStepDelay,
-    );
+  for (const routeTarget of routeTargets) {
+    await dispatchSingleLabNavigation(routeTarget, getStepDelay);
   }
 }
 
@@ -406,6 +381,14 @@ export default function AgentDemoOverlay({
       setTab("trace");
 
       try {
+        // Inspection plans need the existing stack. Navigation starts fresh only
+        // after confirmation, before any paced planning steps are displayed.
+        const firstNavigation = nextPlan.steps.find(
+          (step) => step.action?.type === "navigate",
+        )?.action;
+        if (firstNavigation?.type === "navigate") {
+          await sendLabAppCommand({ type: "task.start", target: firstNavigation.target });
+        }
         for (let index = 0; index < nextPlan.steps.length; index += 1) {
           if (runSequence.current !== sequence) return;
           setActiveStep(index);
@@ -622,7 +605,7 @@ export default function AgentDemoOverlay({
                 <div className="agent-run-view">
                   <section className="agent-role-guide" aria-labelledby="agent-role-title">
                     <h2 id="agent-role-title">订单导航与状态恢复</h2>
-                    <p>选择任务并确认执行计划，观察页面层级变化。执行后可通过返回、刷新或分享链接验证状态恢复。</p>
+                    <p>点击示例生成计划，确认后才会执行。每次导航都从对应的列表页重新开始。</p>
                     {onOpenGuide ? <button type="button" onClick={() => { setOpen(false); onOpenGuide(); }}>了解页面操作</button> : null}
                   </section>
 

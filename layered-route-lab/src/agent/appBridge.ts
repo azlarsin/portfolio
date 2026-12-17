@@ -6,6 +6,7 @@ export const APP_INSPECTION_SETTLE_MS = 620;
 export const APP_NORMAL_SETTLE_MS = 80;
 
 export type LabAppCommand =
+  | { type: "task.start"; target: string }
   | {
       type: "route.navigate";
       target: string;

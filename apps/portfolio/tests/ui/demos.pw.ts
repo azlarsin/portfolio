@@ -117,6 +117,79 @@ test('Agent asks for the missing product and opens the chosen product', async ({
   await expect(lab.locator('[data-surface-id="/product/2/order/2"][data-reconstructible="true"]')).toBeVisible()
 })
 
+test('running an order task clears the previous stack before the first planning steps', async ({ page }) => {
+  const edit = '/product/1/order/2/edit'
+  const paid = '/product/1/orders/paid/order/1'
+  await page.goto(`/demo?experience=layered-route-agent&lab=${encodeURIComponent(edit)}`)
+  const lab = page.frameLocator('.demo-player-stage > iframe')
+  const layers = lab.locator('.presenter[data-reconstructible="true"]')
+  const stack = () => layers.evaluateAll(nodes => nodes.map(node => node.getAttribute('data-surface-id')))
+  await lab.locator('.agent-suggestions button').filter({ hasText: '已支付订单 1' }).click()
+  await expect(layers).toHaveCount(5)
+  await expect(layers.last()).toHaveAttribute('data-surface-id', edit)
+  const runAndCheck = async () => {
+    const previousRoot = await layers.first().elementHandle()
+    await lab.getByRole('button', { name: '运行任务', exact: true }).click()
+    await expect.poll(stack, { timeout: 1200 }).toEqual(['/products'])
+    expect(await previousRoot.evaluate(node => node.isConnected)).toBe(false)
+    await expect.poll(() => new URL(page.url()).searchParams.get('lab')).toBe('/products')
+    await expect(lab.locator('.agent-verification')).toContainText('VERIFIED', { timeout: 15_000 })
+    expect(await stack()).toEqual(['/products', '/product/1', '/product/1/orders/paid', paid])
+    await expect.poll(() => new URL(page.url()).searchParams.get('lab')).toBe(paid)
+  }
+  await runAndCheck()
+
+  const historyLength = await page.evaluate(() => history.length)
+  await lab.getByRole('button', { name: '再试一个任务' }).click()
+  await lab.locator('.agent-suggestions button').filter({ hasText: '已支付订单 1' }).click()
+  await runAndCheck()
+  expect(await page.evaluate(() => history.length)).toBe(historyLength)
+})
+
+test('inspection keeps existing layers, then an employee lookup starts at a clean employee list', async ({ page }) => {
+  const { lab, badge } = await openCollapsedStack(page, '/product/1/order/2/edit/review/confirm')
+  await lab.getByRole('button', { name: /Push page/ }).click()
+  await lab.getByRole('button', { name: /Derive modal/ }).click()
+  await expect(badge).toContainText('09')
+  await lab.getByRole('button', { name: '打开 Agent Demo' }).click()
+  const prepare = async (command: string) => {
+    await lab.locator('#agent-command').fill(command)
+    await lab.getByRole('button', { name: '查看步骤' }).click()
+  }
+  const run = lab.getByRole('button', { name: '运行任务', exact: true })
+  await prepare('切换到网格')
+  await run.click()
+  await expect(lab.locator('.agent-verification')).toContainText('VERIFIED')
+  await expect(lab.locator('.stage')).toHaveAttribute('data-d3-mode', 'grid')
+  await expect(badge).toContainText('09')
+
+  await lab.getByRole('button', { name: '再试一个任务' }).click()
+  await prepare('查看示例员工 A-17 在 2026-08-06 午餐订单中的香草烩饭')
+  await expect(badge).toContainText('09')
+  await run.click()
+  await expect(badge).toContainText('01', { timeout: 1200 })
+  await expect(lab.locator('.stage')).toHaveAttribute('data-d3-mode', 'off')
+  await expect(lab.locator('.presenter')).toHaveAttribute('data-surface-id', '/employees')
+  await expect(lab.locator('.modal-layer')).toHaveCount(0)
+  await expect(lab.locator('.agent-verification')).toContainText('VERIFIED', { timeout: 12_000 })
+  await expect(badge).toContainText('04')
+  await expect(lab.locator('[data-item-name="香草烩饭"]')).toHaveAttribute('data-focused', 'true')
+})
+
+test('fast playback drops stale parent filters without breaking Back', async ({ page }) => {
+  const { lab, badge } = await openCollapsedStack(page, '/product/1/order/123')
+  await lab.getByRole('button', { name: '打开 Agent Demo' }).click()
+  await lab.locator('.agent-pace-switch').click()
+  await lab.locator('.agent-suggestions button').filter({ hasText: '进入编辑页' }).click()
+  await lab.getByRole('button', { name: '运行任务', exact: true }).click()
+  await expect(lab.locator('.agent-verification')).toContainText('VERIFIED')
+  await lab.getByRole('button', { name: '查看页面' }).click()
+  await expect(badge).toContainText('05')
+  await badge.click()
+  await lab.getByRole('button', { name: /03 Product 1/ }).click()
+  await expect.poll(() => new URL(page.url()).searchParams.get('lab')).toBe('/product/1/orders')
+})
+
 test('Agent route survives outer refresh and can be shared or opened separately', async ({ page }) => {
   const lab = await openDemo(page, 'layered-route-agent')
   await lab.locator('.agent-suggestions button').filter({ hasText: '进入编辑页' }).click()

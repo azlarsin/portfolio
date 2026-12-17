@@ -205,7 +205,9 @@ test("agent execution keeps every step visible and reveals deep routes progressi
     overlay,
     /const routeTargets = buildProgressiveNavigationTargets\(target\)/,
   );
-  assert.match(overlay, /index === 0 \? "push" : "replace"/);
+  assert.match(overlay, /type: "task\.start", target: firstNavigation\.target/);
+  assert.match(app, /commitNavigation\(root\.path, replay \? "replace" : "push"\)/);
+  assert.match(overlay, /type: "route\.navigate",\s*target: expectedLocation,\s*mode: "replace"/);
   assert.match(overlay, /snapshot\.topEntered/);
   assert.match(overlay, /function waitForPacingFloor/);
   assert.match(overlay, /Math\.min\(remaining, 32\)/);
@@ -235,6 +237,7 @@ test("agent commands are acknowledged by the host App bridge without conflicting
 
   assert.match(bridge, /layered-route-lab:agent-command/);
   assert.match(bridge, /layered-route-lab:agent-result/);
+  assert.match(bridge, /type: "task\.start"/);
   assert.match(bridge, /type: "route\.navigate"/);
   assert.match(bridge, /type: "presenter\.advance"/);
   assert.match(bridge, /type: "modal\.open"/);
@@ -267,14 +270,13 @@ test("route navigation preserves only explicit shell query parameters", async ()
     "utf8",
   );
 
-  assert.match(browserLocation, /PRESERVED_SHELL_QUERY_PARAMS = \["embed", "agent_demo"\]/);
+  assert.match(browserLocation, /PRESERVED_SHELL_QUERY_PARAMS = \["embed", "agent_demo", "graph", "guide", "agent_cmd"\]/);
   assert.match(
     browserLocation,
     /PRESERVED_SHELL_QUERY_PARAMS\.forEach\(\(key\) => params\.delete\(key\)\)/,
   );
   assert.match(browserLocation, /if \(!targetParams\.has\(key\) && browserParams\.has\(key\)\)/);
   assert.match(browserLocation, /targetParams\.delete\(STATIC_ROUTE_QUERY_PARAM\)/);
-  assert.doesNotMatch(browserLocation, /agent_cmd/);
 });
 
 test("modal leave fallback remains later than the CSS transform transition", async () => {
